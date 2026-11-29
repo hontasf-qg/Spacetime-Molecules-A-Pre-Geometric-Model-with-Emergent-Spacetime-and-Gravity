@@ -1065,6 +1065,123 @@ Proof. intros N M Mp HN HM HP As; subst As. pose proof PI_RGT_0. field; repeat s
 End FieldIdentities.
 
 (* ===================================================================== *)
+(** * Tint and curvature molecules (Secs. II G, II H, III F)               *)
+(* ===================================================================== *)
+Module TintCurvature.
+Open Scope Z_scope.
+(* [eq:schurweyl], k = 2 and k = 4, and two molecules; cleared by 2, 24, 4 *)
+Theorem two_atom_dims : forall n : Z, n*(n+1) + 3*(n*(n-1)) = 2*n*(2*n-1).
+Proof. intros; ring. Qed.
+Theorem two_molecule_dims : forall n : Z,
+  (n*(n+1))*(n*(n+1)) + 2*3*((n*(n+1))*(n*(n-1))) + 9*((n*(n-1))*(n*(n-1)))
+    = (2*n*(2*n-1))*(2*n*(2*n-1)).
+Proof. intros; ring. Qed.
+Theorem four_atom_dims : forall n : Z,
+  (2*n)*(2*n-1)*(2*n-2)*(2*n-3)
+    = 5*(n*(n-1)*(n-2)*(n-3)) + 9*(n*(n+1)*(n-1)*(n-2)) + 2*(n*n*(n+1)*(n-1)).
+Proof. intros; ring. Qed.
+Close Scope Z_scope.
+Open Scope nat_scope.
+(* [prop:curvmol]: tint thresholds over nat (truncated subtraction) *)
+Theorem spin1_needs_two_tints : forall n : nat, n < 2 -> n*(n-1) = 0.
+Proof. intros n H; destruct n as [|[|n]]; [reflexivity|reflexivity|exfalso; lia]. Qed.
+Theorem spin1_present : forall n : nat, 2 <= n -> 0 < n*(n-1).
+Proof. intros n H. apply Nat.mul_pos_pos; lia. Qed.
+Theorem spin2_needs_four_tints : forall n : nat, n < 4 -> n*(n-1)*(n-2)*(n-3) = 0.
+Proof.
+  intros n H; destruct n as [|[|[|[|n]]]];
+    [reflexivity|reflexivity|reflexivity|reflexivity|exfalso; lia].
+Qed.
+Theorem spin2_present : forall n : nat, 4 <= n -> 0 < n*(n-1)*(n-2)*(n-3).
+Proof.
+  intros n H.
+  assert (H0 : 0 < n) by lia. assert (H1 : 0 < n-1) by lia.
+  assert (H2 : 0 < n-2) by lia. assert (H3 : 0 < n-3) by lia.
+  apply Nat.mul_pos_pos; [|exact H3].
+  apply Nat.mul_pos_pos; [|exact H2].
+  apply Nat.mul_pos_pos; [exact H0|exact H1].
+Qed.
+Theorem spin2_unique_at_four : 4*(4-1)*(4-2)*(4-3) = 24.
+Proof. reflexivity. Qed.
+Theorem weyl_copies_at_four : 2 * ((4*3*2*1)/24 * ((4*4*(4*4-1))/12)) = 40.
+Proof. reflexivity. Qed.
+Theorem riemann_components : 4*4*(4*4-1)/12 = 20.
+Proof. reflexivity. Qed.
+Theorem spinor_split : 2*5 + 9 + 1 = 20 /\ 4*(4+1)/2 = 9 + 1.
+Proof. split; reflexivity. Qed.
+(* partner exchange [0;3;2;1] is odd *)
+Fixpoint inversions (l : list nat) : nat :=
+  match l with
+  | nil => 0
+  | x :: xs => length (filter (fun y => Nat.ltb y x) xs) + inversions xs
+  end.
+Theorem exchange_is_odd : inversions (0 :: 3 :: 2 :: 1 :: nil) = 3 /\ Nat.modulo (inversions (0 :: 3 :: 2 :: 1 :: nil)) 2 = 1.
+Proof. split; reflexivity. Qed.
+(* [prop:tintcontent], [prop:weylstring]: SU(4) dimension bookkeeping (dimensions only) *)
+Theorem tint_dims_at_four :
+  4*3/2 = 6 /\ 4*5/2 = 10 /\ 4*3*2*1/24 = 1 /\ 4*4*(4*4-1)/12 = 20 /\
+  6*6 = 1+15+20 /\ 10*10 = 20+45+35 /\ 10*10 = 1+15+84 /\ 6*10 = 15+45 /\
+  20*20 = 1+15+20+84+175+105.
+Proof. repeat split; reflexivity. Qed.
+Close Scope nat_scope.
+Open Scope Z_scope.
+(* [prop:tintmetric] at N_t = 2: eps^{ab} eps^{cd} = delta^{ac} delta^{bd} - delta^{ad} delta^{bc} *)
+Definition eps2 (a b : bool) : Z := match a, b with false, true => 1 | true, false => -1 | _, _ => 0 end.
+Definition del2 (a b : bool) : Z := if Bool.eqb a b then 1 else 0.
+Theorem eps_delta_identity : forall a b c d : bool,
+  eps2 a b * eps2 c d = del2 a c * del2 b d - del2 a d * del2 b c.
+Proof. intros [] [] [] []; reflexivity. Qed.
+(* [eq:tintmetric]: Cauchy-Binet normalization at N_t = 4 in real and imaginary parts *)
+Theorem tint_metric_norm : forall ur0 ui0 vr0 vi0 ur1 ui1 vr1 vi1 ur2 ui2 vr2 vi2 ur3 ui3 vr3 vi3 : Z,
+  (ui0^2 + ui1^2 + ui2^2 + ui3^2 + ur0^2 + ur1^2 + ur2^2 + ur3^2)*(vi0^2 + vi1^2 + vi2^2 + vi3^2 + vr0^2 + vr1^2 + vr2^2 + vr3^2) - (ui0*vi0 + ui1*vi1 + ui2*vi2 + ui3*vi3 + ur0*vr0 + ur1*vr1 + ur2*vr2 + ur3*vr3)^2 - (ui0*vr0 + ui1*vr1 + ui2*vr2 + ui3*vr3 - ur0*vi0 - ur1*vi1 - ur2*vi2 - ur3*vi3)^2 = (-ui0*vi1 + ui1*vi0 + ur0*vr1 - ur1*vr0)^2 + (-ui0*vi2 + ui2*vi0 + ur0*vr2 - ur2*vr0)^2 + (-ui0*vi3 + ui3*vi0 + ur0*vr3 - ur3*vr0)^2 + (ui0*vr1 - ui1*vr0 + ur0*vi1 - ur1*vi0)^2 + (ui0*vr2 - ui2*vr0 + ur0*vi2 - ur2*vi0)^2 + (ui0*vr3 - ui3*vr0 + ur0*vi3 - ur3*vi0)^2 + (-ui1*vi2 + ui2*vi1 + ur1*vr2 - ur2*vr1)^2 + (-ui1*vi3 + ui3*vi1 + ur1*vr3 - ur3*vr1)^2 + (ui1*vr2 - ui2*vr1 + ur1*vi2 - ur2*vi1)^2 + (ui1*vr3 - ui3*vr1 + ur1*vi3 - ur3*vi1)^2 + (-ui2*vi3 + ui3*vi2 + ur2*vr3 - ur3*vr2)^2 + (ui2*vr3 - ui3*vr2 + ur2*vi3 - ur3*vi2)^2.
+Proof. intros; ring. Qed.
+(* Sec. III F: anomaly bookkeeping *)
+Theorem tint_anomaly_counts : 1 + 1 = 2 /\ 1 + (-1) = 0 /\ 4*1 + 4*1 = 8 /\ 4*1 + 4*(-1) = 0.
+Proof. repeat split; reflexivity. Qed.
+Close Scope Z_scope.
+End TintCurvature.
+
+(* ===================================================================== *)
+(** * Gravity models (Sec. X)                                              *)
+(* ===================================================================== *)
+Module GravityModels.
+Open Scope Z_scope.
+Theorem quad_reduction : forall k0 k1 k2 R2 S2 C2 : Z,
+  12*(k0*R2 + k1*S2 + k2*C2) = (12*k0 + k1)*R2 + (6*k1 + 12*k2)*C2 - k1*(6*C2 - 12*S2 + R2).
+Proof. intros; ring. Qed.
+Theorem stelle_molecular : forall k0 k1 k2 a12 b : Z,
+  a12 = 12*k0 - 3*k1 - 8*k2 -> b = k1 + 2*k2 -> 3*a12 + 12*b = 36*k0 + 3*k1.
+Proof. intros; subst; ring. Qed.
+Theorem stelle_paper_case : forall c k0 k1 k2 : Z,
+  3*k0 = c -> k1 = 0 -> k2 = 2*c -> 12*k0 + k1 = 4*c /\ k1 + 2*k2 = 4*c.
+Proof. intros; lia. Qed.
+Theorem positivity_forces_R2 : forall a b c d : Z,
+  (forall r s w p : Z, 0 <= a*(r*r) + b*s + c*w + d*p) -> b = 0 /\ c = 0 /\ d = 0 /\ 0 <= a.
+Proof.
+  intros a b c d H.
+  pose proof (H 0 1 0 0) as H1. pose proof (H 0 (-1) 0 0) as H2.
+  pose proof (H 0 0 1 0) as H3. pose proof (H 0 0 (-1) 0) as H4.
+  pose proof (H 0 0 0 1) as H5. pose proof (H 0 0 0 (-1)) as H6.
+  pose proof (H 1 0 0 0) as H7.
+  lia.
+Qed.
+Theorem fR_dS_condition : forall R L b : Z, (1 + 2*b*R)*R - 2*(R - 2*L + b*R*R) = 4*L - R.
+Proof. intros; ring. Qed.
+Theorem fR_scalaron_at_dS : forall L b : Z, (1 + 2*b*(4*L)) - (4*L)*(2*b) = 1.
+Proof. intros; ring. Qed.
+Theorem pure_R2_scale_free : forall R c : Z, (2*c*R)*R - 2*(c*R*R) = 0.
+Proof. intros; ring. Qed.
+Theorem emri_static_vacuum : forall R L b xi P m2 : Z, m2 = -(xi*R) ->
+  ((1 + 2*b*R - xi*P)*R - 2*(R - 2*L + b*R*R - xi*R*P) + 2*m2*P = 0 <-> R*(1 + xi*P) = 4*L).
+Proof.
+  intros R L b xi P m2 Hm; subst m2.
+  assert (E : (1 + 2*b*R - xi*P)*R - 2*(R - 2*L + b*R*R - xi*R*P) + 2*(-(xi*R))*P = 4*L - R*(1 + xi*P)) by ring.
+  rewrite E; split; intro H; lia.
+Qed.
+Close Scope Z_scope.
+End GravityModels.
+
+(* ===================================================================== *)
 (** * Audit                                                                *)
 (* ===================================================================== *)
 Print Assumptions FockSpace.car_c.
@@ -1110,3 +1227,27 @@ Print Assumptions FieldIdentities.stelle_no_stable_c.
 Print Assumptions FieldIdentities.desitter_entropy.
 Print Assumptions FieldIdentities.starobinsky_potential.
 Print Assumptions FieldIdentities.R2_coefficient.
+Print Assumptions TintCurvature.two_atom_dims.
+Print Assumptions TintCurvature.two_molecule_dims.
+Print Assumptions TintCurvature.four_atom_dims.
+Print Assumptions TintCurvature.spin1_needs_two_tints.
+Print Assumptions TintCurvature.spin1_present.
+Print Assumptions TintCurvature.spin2_needs_four_tints.
+Print Assumptions TintCurvature.spin2_present.
+Print Assumptions TintCurvature.spin2_unique_at_four.
+Print Assumptions TintCurvature.weyl_copies_at_four.
+Print Assumptions TintCurvature.riemann_components.
+Print Assumptions TintCurvature.spinor_split.
+Print Assumptions TintCurvature.exchange_is_odd.
+Print Assumptions TintCurvature.tint_dims_at_four.
+Print Assumptions TintCurvature.eps_delta_identity.
+Print Assumptions TintCurvature.tint_metric_norm.
+Print Assumptions TintCurvature.tint_anomaly_counts.
+Print Assumptions GravityModels.quad_reduction.
+Print Assumptions GravityModels.stelle_molecular.
+Print Assumptions GravityModels.stelle_paper_case.
+Print Assumptions GravityModels.positivity_forces_R2.
+Print Assumptions GravityModels.fR_dS_condition.
+Print Assumptions GravityModels.fR_scalaron_at_dS.
+Print Assumptions GravityModels.pure_R2_scale_free.
+Print Assumptions GravityModels.emri_static_vacuum.

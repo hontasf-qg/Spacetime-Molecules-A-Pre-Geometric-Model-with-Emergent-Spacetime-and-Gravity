@@ -9,6 +9,10 @@
 %%  Compile: pdflatex -> bibtex -> pdflatex -> pdflatex
 %%  v6.3 (Nov 28, 2026): adds the comparison with superfluid-vacuum theory and with
 %%  composite-tetrad models (Akama, Diakonov, Volovik); no numbered result changed.
+%%  v7.0 (Nov 29, 2026): the atom label formerly called flavor is named tint and treated
+%%  as a gauge symmetry (Secs. II G, III F); curvature molecules (Sec. II H); the
+%%  Weinberg--Witten theorem (Sec. I C); gravity models and their observational tests
+%%  (Sec. X). Proposition, equation, table and reference numbers after Sec. II F shift.
 %% ======================================================================
 % Lines of the form %NB:<id> mark where the companion notebook (anc/) inserts its verification cells.
 \documentclass[reprint,aps,prd,amsmath,amssymb,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
@@ -18,6 +22,7 @@
 \usepackage{bm}
 \usepackage{amsthm}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \renewcommand\labelitemi{$\bullet$}  % math bullet (Type 1 font)
 
@@ -65,8 +70,9 @@ with Fermionic Spinor Atoms and Emergent Lorentzian Geometry}
 We construct a background-free model in which spacetime is built from two species of fermionic spinor ``atoms'':
 left-handed atoms, written $\Lat$, and their right-handed mirror partners, written $\Rat$. There is no ambient space;
 adjacency and geometry are properties of the atoms' states. A pair of atoms forms a bosonic \emph{molecule}
-$\Mol=\Lat\Rat$, and an elementary molecule is a null vector. Two flavors of atoms reconstruct a null tetrad and the
-Minkowski metric, so the atoms fix the local light cone and leave only a conformal scale free. The dynamics is a
+$\Mol=\Lat\Rat$, and an elementary molecule is a null vector. Besides spin, each atom carries an internal label, which we call \emph{tint} and treat as a gauge symmetry. Two
+tints reconstruct a null tetrad and the Minkowski metric, in a form that is tint invariant for any number of tints, so
+the atoms fix the local light cone and leave only a conformal scale free. The dynamics is a
 Wheeler--DeWitt constraint, written as a balance $\Tc\ket\Psi=-\Vc\ket\Psi$ between the binding $\Vc$ of neighboring atoms
 and the transfer $\Tc$ of excitations between neighboring patches. For fixed $SU(2)$ links we solve the constraint
 exactly. Its solutions are the molecular states, the zero-point energies of the two species cancel, the molecules are
@@ -74,7 +80,12 @@ hard-core bosons that obey the oscillator algebra when dilute, and phase-coheren
 thermofield double, are physical states. In a curved region the condensate's order parameter is the timelike normal
 of the spatial slice on each patch, while light rays are carried by the bonds. The holonomies of $\Tc$ reproduce the
 Cartan structure equations, and the curvature-squared functionals built from them include Starobinsky and
-MacDowell--Mansouri gravity. If one of these governs the continuum, the model implies two tensor gravitational-wave
+MacDowell--Mansouri gravity. The smallest configurations of atoms with the quantum numbers of curvature are a Ricci
+molecule (four atoms, at least two tints) and a Weyl molecule (eight atoms, at least four tints), so the observation of
+gravitational waves requires at least four tints; with gauged tint, Weyl curvature is carried by configurations that span
+two patches. Positivity of the molecular oscillator energies selects $+\beta R^2$ among quadratic actions. We assess
+general relativity, $f(R)$, scalar--tensor, Starobinsky, and Starobinsky-plus-scalar gravity for compatibility with the
+model and list their signatures at LIGO, LISA, and planned observatories. If one of these governs the continuum, the model implies two tensor gravitational-wave
 polarizations and a scalaron range below $10^{-4}$\,m, and an $R^2$ inflaton gives $n_s\simeq0.96$--$0.97$ and
 $r\simeq0.003$--$0.005$. Which action the dynamics selects is open. The algebraic results are machine-checked in Lean~4 and
 Rocq, and every result is reproduced in a companion notebook.
@@ -145,7 +156,10 @@ around closed loops of patches [Eq.~\eqref{eq:holonomy_curvature}]. Seen from fa
 \emph{molecular superfluid}. The constraint pairs fermionic atoms into bosonic molecules; dilute molecules obey the oscillator algebra and are
 coupled through the bonds; their phase-coherent condensates solve the constraint; and the condensate's order parameter
 carries the geometric data. On a single patch it is a null vector; in a curved region its site-local part is the timelike
-normal of the spatial slice, so the light rays must be carried by the bonds (Sec.~\ref{sec:superfluid}). This is the sequence (fermions, then bosonic pairs, then a superfluid) that is realized in
+normal of the spatial slice, so the light rays must be carried by the bonds (Sec.~\ref{sec:superfluid}). Modeling gravity
+requires one further property of the atoms: an internal label, \emph{tint}, on which the atoms' Fermi statistics acts
+together with spin. Curvature has the quantum numbers of four atoms (Ricci) and eight atoms (Weyl), and the Weyl
+configurations exist only if the atoms come in at least four tints (Sec.~\ref{sec:curvmol}). This is the sequence (fermions, then bosonic pairs, then a superfluid) that is realized in
 ultracold Fermi gases~\cite{Greiner2003,Zwierlein2005}. The proposal that the vacuum is a superfluid of paired fermions is
 itself old~\cite{SinhaSivaramSudarshan1976}; what is specific here is that the pairs have no space to live in, so that each
 elementary pair is a light ray rather than a particle in a pre-existing spacetime (Sec.~\ref{sec:audit}). It also fits what is observed of spacetime itself, which
@@ -161,13 +175,20 @@ among them, can test.
 \begin{enumerate}
 \item \emph{Kinematics} (Sec.~\ref{sec:kinematics}). A molecule $\Mol=\Lat\Rat$ is a vector if and only if
 the two atoms have opposite handedness (Proposition~\ref{prop:handedness}); a single molecule is null
-(Proposition~\ref{prop:null}). Two atom flavors at a patch produce four molecules forming a
+(Proposition~\ref{prop:null}). Two atom tints at a patch produce four molecules forming a
 Newman--Penrose null tetrad, and the determinant-like pairing $-\epsilon^{\alpha\beta}\epsilon^{\gamma\delta}
 \Mol_{\alpha\gamma}\Mol_{\beta\delta}$ reproduces $\eta^{ab}$ times a conformal factor
 (Proposition~\ref{prop:tetrad}). For any number of atoms the local light cone is rigid
 (Corollary~\ref{cor:rigid}); all non-conformal geometry must therefore live on the links between patches.
-Two molecules on a single-flavor patch form the Lorentz scalar that carries the conformal mode; the traceless
-$(1,1)$ appears only with two flavors, built from the same flavor pairing as the metric (Proposition~\ref{prop:11}).
+Two molecules on a single-tint patch form the Lorentz scalar that carries the conformal mode; the traceless
+$(1,1)$ appears only with two tints, built from the same tint pairing as the metric (Proposition~\ref{prop:11}).
+\item \emph{Tint and curvature molecules} (Secs.~\ref{sec:tint}, \ref{sec:curvmol}, and~\ref{sec:gaugedtint}). The atoms carry an internal
+label, tint, acted on by $U(N_t)$; right atoms carry the conjugate representation. The metric of Proposition~\ref{prop:tetrad} has a tint-invariant
+form for any $N_t$, whose tint-neutral molecule is the time leg (Proposition~\ref{prop:tintmetric}, Corollary~\ref{cor:timeleg}). The Ricci
+tensor has the quantum numbers of four atoms and needs $N_t\ge2$; the Weyl tensor needs eight atoms and $N_t\ge4$
+(Proposition~\ref{prop:curvmol}), so observed gravitational waves imply $N_t\ge4$ (Corollary~\ref{cor:ladder}). With tint gauged, the
+constraint keeps its form with transporters $U_{ij}\otimes V_{ij}$, and Gauss's law places Weyl curvature on configurations that span two
+patches (Proposition~\ref{prop:weylstring}).
 \item \emph{Dynamics} (Sec.~\ref{sec:wdw}). A constraint built from two positive pieces has no nontrivial
 solutions (Theorem~\ref{thm:nogo}). We construct a mirror-antisymmetric network of fermionic atoms,
 Eq.~\eqref{eq:H}, that realizes Eq.~\eqref{eq:balance} with $\Vc$ diagonal (binding) and $\Tc$ off-diagonal
@@ -196,10 +217,13 @@ Einstein--Hilbert plus $\Lambda$ (Proposition~\ref{prop:MM}), and in spinor form
 transporters of $\Tc$ with the tetrad as the $\Lat\leftrightarrow\Rat$ mixing block. For an $\alpha R+\beta R^2$ sector the
 scalaron mass is $\alpha/6\beta$, so the linear term cannot vanish at low energies, and the Stelle-type channel
 on its own always contains a tachyon (Proposition~\ref{prop:stelle}).
-\item \emph{Observational consequences} (Sec.~\ref{sec:predictions}). Luminal tensor waves, no long-range
+\item \emph{Observational consequences} (Secs.~\ref{sec:predictions} and~\ref{sec:models}). Luminal tensor waves, no long-range
 scalar, a scalaron confined by laboratory tests to sub-millimeter range, exactly two tensor
 polarizations at gravitational-wave frequencies, Starobinsky values of $n_s$ and $r$, $w=-1$, and the
-single-field consistency relation for $f_{\rm NL}$.
+single-field consistency relation for $f_{\rm NL}$. Positivity of the molecular oscillator energies selects $+\beta R^2$
+among quadratic actions (Proposition~\ref{prop:positivity}). Section~\ref{sec:models} assesses general relativity, $f(R)$, scalar--tensor,
+Starobinsky, and Starobinsky-plus-scalar gravity against the model and lists, for each, what a molecular-superfluid universe
+predicts for LIGO, LISA, and planned observatories (Tables~\ref{tab:compat} and~\ref{tab:obsmatrix}).
 \item \emph{de Sitter asymptotics and dS/CFT} (Sec.~\ref{sec:dscft}). Imposing the observed de Sitter
 asymptotics as a boundary condition (Postulate~\ref{post:ds}) places the model in the dS/CFT framework. The
 atoms carry the boundary conformal algebra (Proposition~\ref{prop:conformal}), the Einstein--Hilbert coefficient
@@ -209,8 +233,9 @@ atoms and boundary operators is proposed (Conjecture~\ref{conj:shadow}).
 \item \emph{Formal verification} (Sec.~\ref{sec:lean}). The algebraic heart of the exact solution is checked in
 Lean~4, and independently in Rocq: the anticommutation relations of the atoms, the bosonic algebra of the molecules,
 the main theorem that every multi-molecule state and every BCS-type condensate solves the constraint, the molecular
-field equation, the scale freedom of the constraint, and the sign argument behind Proposition~\ref{prop:stelle}, together with the spinor identities of Sec.~\ref{sec:kinematics}, the boundary conformal algebra, and
-the algebraic identities of Secs.~\ref{sec:dynamics} and~\ref{sec:dscft}.
+field equation, the scale freedom of the constraint, and the sign argument behind Proposition~\ref{prop:stelle}, together with the spinor identities of Sec.~\ref{sec:kinematics}, the boundary conformal algebra,
+the algebraic identities of Secs.~\ref{sec:dynamics} and~\ref{sec:dscft}, the tint thresholds and dimension counts of the curvature molecules, the
+tint-invariant normalization of the metric, and the algebra behind the positivity selection rule.
 \end{enumerate}
 
 \subsection{What ``background-free'' means here}
@@ -230,6 +255,28 @@ product (which selects the compact subgroup $SU(2)$; Sec.~\ref{sec:reality}), an
 Sec.~\ref{sec:dynamics}, the link variables $U_{ij}$. None of them is a spacetime. Making them dynamical belongs to
 the open program, but is not required for background freedom in the sense used here.
 
+\subsection{Gravitons and the Weinberg--Witten theorem}
+\label{sec:ww}
+
+The Weinberg--Witten theorem~\cite{WeinbergWitten1980} states that a Poincar\'e-invariant quantum theory with a
+conserved, Lorentz-covariant stress tensor $T^{\mu\nu}$ cannot contain a massless particle of helicity $|h|>1$ that
+carries energy and momentum under that $T^{\mu\nu}$. It excludes a graviton built as a composite particle moving on a
+fixed flat background. It does not exclude the present construction, for three reasons. (i) The fundamental theory is a
+Wheeler--DeWitt constraint on patches and links (Sec.~\ref{sec:wdw}). It has no Minkowski space on which atoms propagate,
+no Poincar\'e group acting on its states, and no conserved stress tensor, so the premises of the theorem are absent at the
+fundamental level. (ii) A gravitational wave is a fluctuation \emph{of} the geometry, not a particle \emph{in} it: its
+carrier is the Weyl content of the same molecules that constitute the metric (Propositions~\ref{prop:tetrad},
+\ref{prop:curvmol}, and~\ref{prop:weylstring}), so there is no independent background whose stress tensor it could be charged
+under. Holographic dualities evade the theorem in the same way, with the graviton living in a different spacetime from the
+theory that generates it~\cite{Maldacena1999}. (iii) Lorentz invariance is emergent: the molecular condensate defines a rest
+frame (Corollaries~\ref{cor:timeleg} and~\ref{cor:sitelocal}), so exact Lorentz covariance of a stress tensor is not available at
+the fundamental level, as in superfluid analog models~\cite{Volovik2009}. What remains to be shown is that the emergent
+low-energy dynamics is diffeomorphism invariant. General relativity is itself consistent with the theorem because it has no
+gauge-invariant, Lorentz-covariant gravitational stress tensor. If the model instead produced an ordinary Lorentz-invariant
+field theory on emergent flat space, with a covariant $T^{\mu\nu}$ to which a massless spin-2 mode couples, the theorem would
+apply. Emergent diffeomorphism invariance is therefore part of the open program (Sec.~\ref{sec:dynamics} and
+Table~\ref{tab:open}).
+
 \subsection{Conventions}
 \label{sec:conventions}
 
@@ -241,9 +288,9 @@ $g_{\mu\nu}=e^a{}_\mu e^b{}_\nu\eta_{ab}$. The spin connection is $\omega_\mu{}^
 $\omega_{\mu ab}=-\omega_{\mu ba}$. Differential forms follow Carroll's normalization, e.g.\
 $(\dd A)_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$. Capital Latin indices $A,B\in\{0,1\}$ are
 unprimed (left-handed) spinor indices and $A',B'$ primed (right-handed) ones. Greek indices
-$\alpha,\beta,\ldots\in\{1,2,\ldots\}$ label atom \emph{flavors}, and $i,j$ label patches (vertices of a
+$\alpha,\beta,\ldots\in\{1,\ldots,N_t\}$ label atom \emph{tints} (Sec.~\ref{sec:tint}), and $i,j$ label patches (vertices of a
 graph $\Gamma$); $\langle ij\rangle$ denotes a link. The antisymmetric symbols satisfy $\epsilon_{01}=+1$,
-$\epsilon_{0'1'}=+1$ and $\epsilon^{12}=+1$ for flavor; the frame Levi-Civita symbol has
+$\epsilon_{0'1'}=+1$ and $\epsilon^{12}=+1$ for tint; the frame Levi-Civita symbol has
 $\epsilon_{0123}=+1$. We set $\hbar=c=1$.
 
 \subsection{Companion notebook and verification languages}
@@ -338,7 +385,7 @@ vector \emph{forces} the mirror relation to be chirality.
 
 \subsection{The null tetrad and the metric from a dyad of atoms}
 
-Suppose a patch carries two flavors of left atoms, $o\equiv\Lat_1$ and $\iota\equiv\Lat_2$, with mirror
+Suppose a patch carries two tints of left atoms, $o\equiv\Lat_1$ and $\iota\equiv\Lat_2$, with mirror
 partners $\bar o\equiv\Rat_1$, $\bar\iota\equiv\Rat_2$, and define
 \begin{equation}
 \omega_{12}\equiv\epsilon_{AB}\,o^A\iota^B .
@@ -371,7 +418,7 @@ E_1=\tfrac{m+\bar m}{\sqrt2},\quad E_2=\tfrac{i(m-\bar m)}{\sqrt2}
 is an orthonormal frame, $\eta(E_a,E_b)=\eta_{ab}$.
 \end{proposition}
 \begin{proof}
-Expanding the flavor sums, the left-hand side equals $-(l\otimes n+n\otimes l-m\otimes\bar m-\bar m\otimes m)$.
+Expanding the tint sums, the left-hand side equals $-(l\otimes n+n\otimes l-m\otimes\bar m-\bar m\otimes m)$.
 A two-dimensional antisymmetric tensor is proportional to $\epsilon$, so $o^A\iota^B-\iota^Ao^B=\omega_{12}\,\epsilon^{AB}$
 and $\bar o^{A'}\bar\iota^{B'}-\bar\iota^{A'}\bar o^{B'}=\bar\omega_{12}\,\epsilon^{A'B'}$. In spinor components,
 $l\otimes n-m\otimes\bar m=o^A\iota^B(\bar o^{A'}\bar\iota^{B'}-\bar\iota^{A'}\bar o^{B'})
@@ -396,7 +443,7 @@ the Lorentz group. What is derived is the vector representation, the metric, and
 
 \begin{corollary}[The local light cone is rigid]
 \label{cor:rigid}
-For $N$ flavors at a patch, summing Eq.~\eqref{eq:metric_from_atoms} over all pairs gives
+For $N$ tints at a patch, summing Eq.~\eqref{eq:metric_from_atoms} over all pairs gives
 $\Omega^2\eta^{ab}$ with $\Omega^2=\sum_{\alpha<\beta}|\omega_{\alpha\beta}|^2$, for every configuration of
 atoms. Consequently the only geometric datum that a single patch can carry is the conformal factor
 $\Omega^2$, which measures how strongly its atoms pair.
@@ -428,32 +475,204 @@ Equation~\eqref{eq:Stheta} is verified at the group level in the companion noteb
 
 \subsection{Two molecules on a patch: the conformal mode and the $(1,1)$ representation}
 
-The atoms are fermions (Sec.~\ref{sec:wdw}): one quantum of $a_A$ is a spin-$\tfrac12$ state, and for a single flavor
+The atoms are fermions (Sec.~\ref{sec:wdw}): one quantum of $a_A$ is a spin-$\tfrac12$ state, and for a single tint
 $a^\dagger_Aa^\dagger_B$ is antisymmetric in $A$ and $B$.
 
 \begin{proposition}[Two molecules on a patch]
 \label{prop:11}
-(a) For a single flavor, the two-molecule states $a^\dagger_Aa^\dagger_Bb^\dagger_{A'}b^\dagger_{B'}\ket0$ on one patch span
+(a) For a single tint, the two-molecule states $a^\dagger_Aa^\dagger_Bb^\dagger_{A'}b^\dagger_{B'}\ket0$ on one patch span
 a single state, $\epsilon^{AB}\epsilon^{A'B'}a^\dagger_Aa^\dagger_Bb^\dagger_{A'}b^\dagger_{B'}\ket0$. It is a Lorentz scalar: the
 trace part of $\Mol\otimes\Mol$, which carries the conformal mode.
-(b) For two flavors $\alpha=1,2$, the 36 two-molecule states decompose as $9\,(0,0)\oplus3\,(1,0)\oplus3\,(0,1)\oplus(1,1)$.
-The $(1,1)$, the symmetric--traceless rank-two tensor, is spanned by the flavor-paired states
+(b) For two tints $\alpha=1,2$, the 36 two-molecule states decompose as $9\,(0,0)\oplus3\,(1,0)\oplus3\,(0,1)\oplus(1,1)$.
+The $(1,1)$, the symmetric--traceless rank-two tensor, is spanned by the tint-paired states
 $\epsilon^{\alpha\beta}\epsilon^{\gamma\delta}a^\dagger_{\alpha A}a^\dagger_{\beta B}b^\dagger_{\gamma A'}b^\dagger_{\delta B'}\ket0$.
 \end{proposition}
 \begin{proof}
 (a) Fermi antisymmetry gives $a^\dagger_Aa^\dagger_B=\tfrac12\epsilon_{AB}\,\epsilon^{CD}a^\dagger_Ca^\dagger_D$, a $(0,0)$; likewise
 for $b^\dagger_{A'}b^\dagger_{B'}$. (b) A pair $a^\dagger_{\alpha A}a^\dagger_{\beta B}$ is antisymmetric under the simultaneous exchange
-$(\alpha,A)\leftrightarrow(\beta,B)$. It is therefore either symmetric in flavor and antisymmetric in spin (three
-$(0,0)$ states) or antisymmetric in flavor, $\propto\epsilon^{\alpha\beta}$, and symmetric in spin (one $(1,0)$). The same holds
+$(\alpha,A)\leftrightarrow(\beta,B)$. It is therefore either symmetric in tint and antisymmetric in spin (three
+$(0,0)$ states) or antisymmetric in tint, $\propto\epsilon^{\alpha\beta}$, and symmetric in spin (one $(1,0)$). The same holds
 for $b$-pairs with $(0,1)$, and the tensor product gives the decomposition. Its $(1,1)$ part comes from the
-flavor-antisymmetric pairs in both sectors.
+tint-antisymmetric pairs in both sectors.
 \end{proof}
 The notebook verifies both statements with the $SU(2)_L$ and $SU(2)_R$ Casimirs. The result fits
-Corollary~\ref{cor:rigid}. A single-flavor patch can hold only the conformal factor, while the traceless,
-graviton-like $(1,1)$ content requires the same flavor pairing $-\epsilon^{\alpha\beta}\epsilon^{\gamma\delta}$ that produced
+Corollary~\ref{cor:rigid}. A single-tint patch can hold only the conformal factor, while the traceless,
+graviton-like $(1,1)$ content requires the same tint pairing $-\epsilon^{\alpha\beta}\epsilon^{\gamma\delta}$ that produced
 $\eta^{ab}$ in Proposition~\ref{prop:tetrad}. Bosonic atoms would exchange these roles; we return to this choice in
 Sec.~\ref{sec:audit}.
 %NB:twomol
+
+\subsection{Tint: an internal property of the atoms}
+\label{sec:tint}
+
+The tetrad of Proposition~\ref{prop:tetrad} already needs two atoms of each handedness on a patch that differ in something
+other than spin, and Proposition~\ref{prop:11} needs the same distinction for the traceless $(1,1)$. We make this explicit.
+
+\begin{definition}[Tint]
+\label{def:tint}
+Besides its spinor index, every atom carries an internal label $\alpha\in\{1,\ldots,N_t\}$, its \emph{tint}. Left atoms are
+$a_{i\alpha A}$ and right atoms $b_{i\alpha A'}$. The tint group $U(N_t)$ acts as $a_i\to g\,a_i$ and, because the mirror map
+$\Lat\leftrightarrow\Rat$ is complex conjugation (Sec.~\ref{sec:kinematics}), as $b_i\to\bar g\,b_i$: left atoms carry the fundamental
+representation $\mathbf N_t$ and right atoms its conjugate $\bar{\mathbf N}_t$. Tint commutes with spin and with $\SLC$.
+\end{definition}
+
+Tint plays the role that color plays for quarks: it is a new internal quantum number, not a copy of spin, and Fermi
+statistics acts on spin and tint together. The name joins color and flow (Spanish \emph{tinto}, ``dyed''). One molecule
+decomposes as $\mathbf N_t\otimes\bar{\mathbf N}_t=\mathbf 1\oplus\mathrm{adj}$, so there is exactly one tint-neutral molecule,
+\begin{equation}
+\mathcal X^{AA'}=\sum_\alpha a^\dagger_{\alpha A}\,b^\dagger_{\alpha A'} .
+\label{eq:tintneutral}
+\end{equation}
+The $U(1)$ part of $U(N_t)$ multiplies $a$ and $b$ by opposite phases; its generator is $\hat N_\Lat-\hat N_\Rat$, so every molecule is
+neutral under it. The molecule number $\hat N_\Lat+\hat N_\Rat$ is \emph{not} part of the tint group.
+
+\begin{proposition}[Tint-invariant metric]
+\label{prop:tintmetric}
+Let a patch carry one left atom $\lambda_\alpha$ of each tint, with mirror partners $\bar\lambda_\alpha$, and molecules
+$\Mol_{\alpha\beta}=\lambda_\alpha\bar\lambda_\beta$. Define
+\begin{equation}
+\begin{gathered}
+T^a=\sum_\alpha\Mol^a_{\alpha\alpha},\qquad M^{ab}=\sum_{\alpha\beta}\Mol^a_{\alpha\beta}\Mol^b_{\beta\alpha},\\
+H^{AA'}=\sum_\alpha\lambda^A_\alpha\bar\lambda^{A'}_\alpha .
+\end{gathered}
+\label{eq:TMH}
+\end{equation}
+Then, for every $N_t$,
+\begin{equation}
+M^{ab}-T^aT^b=\Omega^2\,\eta^{ab},\qquad \Omega^2=\det H=\sum_{\alpha<\beta}|\omega_{\alpha\beta}|^2 ,
+\label{eq:tintmetric}
+\end{equation}
+and $T$, $M$, and $\Omega^2$ are invariant under $U(N_t)$. For $N_t=2$, $M^{ab}-T^aT^b=-\epsilon^{\alpha\beta}\epsilon^{\gamma\delta}\Mol^a_{\alpha\gamma}\Mol^b_{\beta\delta}$, so
+Eq.~\eqref{eq:tintmetric} is Eq.~\eqref{eq:metric_from_atoms}; for general $N_t$ it is Corollary~\ref{cor:rigid} in manifestly tint-invariant form.
+\end{proposition}
+\begin{proof}
+In spinor components, $\sum_{\alpha\beta}\Mol^{AA'}_{\alpha\beta}\Mol^{BB'}_{\beta\alpha}=H^{AB'}H^{BA'}$. For any $2\times2$ matrix,
+$H^{AB'}H^{BA'}-H^{AA'}H^{BB'}=-\det H\,\epsilon^{AB}\epsilon^{A'B'}$, and Eq.~\eqref{eq:etaeps} converts $-\epsilon\epsilon$ into $\eta$. The
+Cauchy--Binet formula gives $\det H=\sum_{\alpha<\beta}|\omega_{\alpha\beta}|^2$. $H$ is a tint singlet, so all three quantities are invariant. For
+$N_t=2$, $\epsilon^{\alpha\beta}\epsilon^{\gamma\delta}=\delta^{\alpha\gamma}\delta^{\beta\delta}-\delta^{\alpha\delta}\delta^{\beta\gamma}$.
+\end{proof}
+
+The convention $\Rat\in\bar{\mathbf N}_t$ is fixed by the mirror map, and it is what the rest of the paper uses. Equation~\eqref{eq:tintmetric}
+contracts a left index with a right index, which is invariant only for this convention. With $\Rat\in\mathbf N_t$ the
+contraction is not invariant, no single molecule is tint neutral ($\mathbf N_t\otimes\mathbf N_t$ contains no singlet for $N_t\ge3$), and a
+quadratic invariant metric exists only for $N_t=2$ and $N_t=4$ (in the second case through $\epsilon^{\alpha\beta\gamma\delta}$, invariant under $SU(4)$ but
+not under the $U(1)$ of $U(4)$).
+
+\begin{corollary}[The tint-neutral molecule is the time leg]
+\label{cor:timeleg}
+The vector $T$ of Eq.~\eqref{eq:TMH} is future timelike, $\eta_{ab}T^aT^b=-2\,\Omega^2$, whenever some pair of tints forms a non-degenerate
+dyad. For $N_t=2$ and a normalized dyad, $T=\sqrt2\,E_0$, and an $SU(2)$ tint transformation fixes $E_0$ and rotates
+$(E_1,E_2,E_3)$ of Eq.~\eqref{eq:frame} by $R(g)\in SO(3)$; the map $g\mapsto R(g)$ is the double cover, and the $U(1)$ phase acts trivially.
+\end{corollary}
+\begin{proof}
+$\eta_{ab}T^aT^b=-2\det H$ by Eq.~\eqref{eq:etaeps}, and $\tr H>0$. For $N_t=2$, $T=l+n$; the frame vectors are the Hermitian
+combinations of $\lambda_\alpha\bar\lambda_\beta$, which transform under $\lambda\to g\lambda$ in $\mathbf 2\otimes\bar{\mathbf 2}=\mathbf 1\oplus\mathbf 3$, with $T$ the singlet.
+\end{proof}
+For $N_t=2$ the tint index is the spin-frame (dyad) index of Penrose and Rindler~\cite{PenroseRindler1984}: tint transformations are
+changes of spin frame, and the unitary ones rotate the legs of the tetrad about the time leg. Re-pairings by $\SLC$
+(Sec.~\ref{sec:kinematics}) act on the components of each molecule; tint transformations act on the labels of the legs. A distinguished
+time leg is what a superfluid provides (Corollary~\ref{cor:sitelocal}), and the uniform condensate of Proposition~\ref{prop:blind} is
+built from the tint-neutral molecule~\eqref{eq:tintneutral}.
+%NB:tintmetric
+
+\subsection{Curvature molecules: the smallest configurations of atoms that carry curvature}
+\label{sec:curvmol}
+
+In spinor form the Riemann tensor is a triple $(\Psi_{ABCD},\Phi_{ABA'B'},\Lambda)$: the Weyl spinor, totally symmetric, of type
+$(2,0)$ together with its conjugate $(0,2)$; the traceless Ricci spinor of type $(1,1)$; and the scalar
+$\Lambda=R/24$~\cite{PenroseRindler1984}. With the soldering~\eqref{eq:solder},
+\begin{equation}
+\begin{aligned}
+R_{abcd}\;\leftrightarrow\;&\big(\Psi_{ABCD}+\Lambda(\epsilon_{AC}\epsilon_{BD}+\epsilon_{AD}\epsilon_{BC})\big)\epsilon_{A'B'}\epsilon_{C'D'}\\
+&+\Phi_{ABC'D'}\,\epsilon_{A'B'}\epsilon_{CD}+\text{c.c.},
+\end{aligned}
+\label{eq:curvdict}
+\end{equation}
+a bijection between $(\Psi,\Phi,\Lambda)$, with $10+9+1=20$ real parameters, and the algebraic curvature tensors in four
+dimensions. We ask which configurations of atoms on one patch carry these Lorentz representations.
+
+For $k$ atoms of one handedness on a patch, Fermi statistics acts on spin and tint together, and Schur--Weyl
+duality~\cite{FultonHarris1991} gives
+\begin{equation}
+\Lambda^k\big(\mathbb C^2\otimes\mathbb C^{N_t}\big)=\bigoplus_{\lambda}S_\lambda(\mathbb C^2)\otimes S_{\lambda'}(\mathbb C^{N_t}),
+\label{eq:schurweyl}
+\end{equation}
+summed over partitions $\lambda$ of $k$ with at most two rows, with $\lambda'$ the transposed partition. A spin-symmetric configuration
+($\lambda=[k]$, spin $k/2$) is therefore totally antisymmetric in tint ($\lambda'=[1^k]$) and exists only if $N_t\ge k$.
+
+\begin{proposition}[Curvature molecules]
+\label{prop:curvmol}
+(a) \emph{Ricci molecule.} Two left and two right atoms (two molecules) carry the traceless Ricci representation $(1,1)$ if
+and only if $N_t\ge2$; with $N_t=1$ they carry only the scalar $(0,0)$. (b) \emph{Weyl molecule.} The representation
+$(2,0)\oplus(0,2)$ requires four atoms of one handedness in a spin-symmetric state, which exists if and only if $N_t\ge4$ and is
+unique for $N_t=4$. A balanced configuration carrying it has at least four left and four right atoms (four molecules). (c) Eight
+atoms with $N_t\ge4$ carry all of $(2,0)\oplus(0,2)\oplus(1,1)\oplus(0,0)$; for $N_t=4$ the eight-atom sector contains $40$ copies of
+$(2,0)\oplus(0,2)$.
+\end{proposition}
+\begin{proof}
+By Eq.~\eqref{eq:schurweyl}, two atoms of one handedness carry spin $0$ with multiplicity $\binom{N_t+1}{2}$ and spin $1$ with multiplicity
+$\binom{N_t}2$, which vanishes for $N_t=1$; the $(1,1)$ is the product of the spin-1 pairs of the two species. Four atoms carry spin $2$
+with multiplicity $\binom{N_t}4$, spin $1$ with multiplicity $\tfrac18N_t(N_t+1)(N_t-1)(N_t-2)$, and spin $0$ with multiplicity
+$\tfrac1{12}N_t^2(N_t+1)(N_t-1)$. A $(2,0)$ state needs spin 2 on the left and spin 0 on the right; for $N_t=4$ this gives
+$1\times20$ copies, and its mirror $(0,2)$ another $20$.
+\end{proof}
+Part~(a) for $N_t=2$ is Proposition~\ref{prop:11}(b). The partner exchange $\Mol_{ab}\Mol_{cd}\to\Mol_{ad}\Mol_{cb}$ of two molecules permutes
+four fermions oddly and costs a sign; the metric~\eqref{eq:metric_from_atoms} is the same antisymmetric combination, the direct pairing
+minus the exchanged one.
+The notebook checks the multiplicities from the spin Casimirs in the Fock space for $N_t=1,\ldots,4$, the rank of the
+map~\eqref{eq:curvdict}, and the constants $R=24\Lambda$, $C_{abcd}C^{abcd}=8\,\mathrm{Re}(\Psi_{ABCD}\Psi^{ABCD})$,
+$C_{abcd}\tilde C^{abcd}=-8\,\mathrm{Im}(\Psi_{ABCD}\Psi^{ABCD})$, and $S_{ab}S^{ab}=4\,\Phi_{ABA'B'}\Phi^{ABA'B'}$ for the traceless Ricci tensor
+$S_{ab}$, with spinor indices raised by $\epsilon^{AB}$ (App.~\ref{app:spinors}) and $\tilde C_{abcd}=\tfrac12\epsilon_{abef}C^{ef}{}_{cd}$.
+%NB:curvmol
+
+\begin{corollary}[The curvature ladder]
+\label{cor:ladder}
+If the local curvature of a spacetime is carried by curvature molecules, then de Sitter space (pure $R$) needs only scalar
+molecules and one tint, a spatially flat FLRW universe (pure Ricci) needs Ricci molecules and $N_t\ge2$, and the Schwarzschild
+exterior and vacuum gravitational waves (pure Weyl) need Weyl molecules and $N_t\ge4$. The observation of gravitational
+waves~\cite{GW150914} therefore implies $N_t\ge4$.
+\end{corollary}
+The notebook computes the curvature of the four spacetimes symbolically and confirms their content (Table~\ref{tab:ladder}). The
+premise is an identification, not a theorem: Corollary~\ref{cor:rigid} shows that geometric curvature, the holonomy of
+Sec.~\ref{sec:geometry}, lives on closed loops of patches, whereas a curvature molecule is a state with the quantum numbers of
+curvature. Both carry the same irreducible content through Eq.~\eqref{eq:curvdict}; the dynamical relation between them is part of
+the open program (Table~\ref{tab:open}). With fermionic atoms the tint thresholds are forced; bosonic atoms
+(Sec.~\ref{sec:audit}) would carry the Weyl representation with a single tint.
+
+\begin{table}[t]
+\caption{\label{tab:ladder}Curvature content of four spacetimes and the smallest curvature molecules that carry it
+(Corollary~\ref{cor:ladder}). Checked symbolically in the companion notebook.}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+Spacetime & Nonzero parts & Molecules & $N_t$\\
+\hline
+de Sitter & $R$ & scalar (4 atoms) & $\ge1$\\
+FLRW & $R$, $S_{ab}$ & Ricci (4 atoms) & $\ge2$\\
+Schwarzschild & $C_{abcd}$ & Weyl (8 atoms) & $\ge4$\\
+vacuum pp-wave & $C_{abcd}$ & Weyl (8 atoms) & $\ge4$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+%NB:ladder
+
+\paragraph*{Tint content.} At $N_t=4$ the sectors of one species carry definite $SU(4)$ representations: two atoms with spin $0$ form the
+$\mathbf{10}$ and with spin $1$ the $\mathbf 6$; four atoms with spin $0$, $1$, $2$ form the $\mathbf{20'}$, the $\mathbf{15}$, and the singlet
+$\epsilon^{\alpha\beta\gamma\delta}$. Combining the two species,
+\begin{proposition}[Tint content of curvature molecules]
+\label{prop:tintcontent}
+At $N_t=4$, on one patch: (a) the traceless Ricci states of two molecules transform as $\mathbf 6\otimes\mathbf 6=\mathbf 1\oplus\mathbf{15}\oplus\mathbf{20'}$
+and include one tint-neutral state; (b) the scalar states of two molecules transform as $\mathbf{10}\otimes\overline{\mathbf{10}}=\mathbf 1\oplus\mathbf{15}\oplus\mathbf{84}$
+and include one tint-neutral state; (c) every state carrying $(2,0)$ transforms as the $\mathbf{20'}$, so no single-patch Weyl state is tint
+neutral.
+\end{proposition}
+\begin{proof}
+(a,b) follow from the one-species content and $\Rat\in\bar{\mathbf 4}$. (c) For $N_t=4$ a single species reaches spin 2 only with exactly four
+atoms (a spin-2 partition $[p,p-4]$ has a transpose with at most four rows only for $p=4$), which form the singlet; the balancing four
+right atoms must have spin $0$, which is the $\mathbf{20'}$.
+\end{proof}
+Part~(c) is the tint form of Corollary~\ref{cor:rigid}: the Weyl content, and with it gravitational waves, cannot be a tint-neutral
+property of a single patch. Section~\ref{sec:gaugedtint} shows what this means once tint is gauged.
+%NB:tintcontent
 
 %% ======================================================================
 \section{The Wheeler--DeWitt constraint}
@@ -491,8 +710,9 @@ Each patch $i$ carries fermionic modes $a_{iA}$ ($\Lat$ atoms) and $b_{iA'}$ ($\
 \end{equation}
 all other anticommutators vanishing~\cite{JordanWigner1928}. Spin-$\tfrac12$ atoms are fermions, as the connection
 between spin and statistics~\cite{Pauli1940} requires once Lorentz invariance emerges; their composites, the
-molecules, are then bosons (Proposition~\ref{prop:hardcore}). The flavor label of Sec.~\ref{sec:kinematics} is a spectator in the
-minimal dynamics (it multiplies every degeneracy below by the number of flavors) and is suppressed.
+molecules, are then bosons (Proposition~\ref{prop:hardcore}). Each atom also carries a tint (Sec.~\ref{sec:tint}). In the minimal model the
+tint transporters of Sec.~\ref{sec:gaugedtint} are trivial, tint is a spectator that multiplies every degeneracy below by $N_t$, and we
+suppress it until Sec.~\ref{sec:gaugedtint}.
 The local atom-number imbalance is $\hat D_i=\hat N_{\Lat i}-\hat N_{\Rat i}$, with
 $\hat N_{\Lat i}=\sum_Aa^\dagger_{iA}a_{iA}$.
 
@@ -580,6 +800,80 @@ Eq.~\eqref{eq:car} but not the adjoint relation. This is the analog of the reali
 self-dual Ashtekar variables~\cite{Ashtekar1986,ALMMT1995}. In Sec.~\ref{sec:geometry} the classical
 geometry is reconstructed with general $\SLC$ transporters; the quantum constraint is solved here for
 $\SU$. Implementing the reality conditions in the quantum theory is listed as open.
+
+\subsection{Tint transporters and gauged tint}
+\label{sec:gaugedtint}
+
+Nothing in the model says which tint on patch $i$ corresponds to which tint on patch $j$, just as nothing says which spinor
+frame does; for spin the comparison is made by $U_{ij}$. We treat tint the same way. \emph{Gauged tint} means that tint can be
+rotated independently on every patch, $g_i\in SU(N_t)$, and that every link carries a tint transporter $V_{ij}\in SU(N_t)$ with
+$V_{ji}=V_{ij}^\dagger$. The bonds~\eqref{eq:bond} become
+\begin{equation}
+\hat B^{\Lat}_{ij}=\big(a_i-U_{ij}V_{ij}a_j\big)^\dagger\big(a_i-U_{ij}V_{ij}a_j\big),
+\label{eq:bondtint}
+\end{equation}
+with $U\to\bar U$, $V\to\bar V$, $a\to b$ for $\hat B^{\Rat}_{ij}$. The constraint~\eqref{eq:H} keeps its form, with the one-atom matrix
+$h=\epsilon_0\one+J\Delta_{U\otimes V}$. The bond that binds the atoms and carries information also carries tint.
+
+\begin{proposition}[Gauged tint]
+\label{prop:gaugedtint}
+(a) Under $a_i\to g_ia_i$, $b_i\to\bar g_ib_i$, $V_{ij}\to g_iV_{ij}g_j^\dagger$, the operators $\Hc$, $\Tc$, and $\Vc$ are invariant. (b) The mirror map,
+extended by $V\leftrightarrow\bar V$, still satisfies $\mathcal M\Hc\mathcal M^{-1}=-\Hc$. (c) Every result of Sec.~\ref{sec:solution} that does not use Proposition~\ref{prop:kramers} holds for every fixed set of tint
+transporters, with $h$ replaced by $h(U\otimes V)$. The geometric reconstruction of Sec.~\ref{sec:geometry} uses only $U_{ij}$; in
+Proposition~\ref{prop:spectral} the holonomy becomes $W_c=U_c\otimes V_c$ and Eq.~\eqref{eq:spectral} becomes
+$\tr h^g-\tr h^g(\one)=2g(-J)^g\sum_c(\mathrm{Re}\,\tr W_c-2N_t)$. (d) Proposition~\ref{prop:kramers} requires tint-flat links ($V$ a pure gauge); then every degeneracy is multiplied
+by $N_t$. For generic tint holonomies the Kramers degeneracy is lifted, and Theorem~\ref{thm:kernel}(c) applies with $g_\lambda=1$.
+\end{proposition}
+\begin{proof}
+(a,b) as for Eq.~\eqref{eq:H}, since $U\otimes V$ is unitary and the right atoms carry its conjugate. (c) The proofs of
+Sec.~\ref{sec:solution} use only the Hermiticity of $h$ and the conjugate transport of the right atoms; in the walk sum of
+Proposition~\ref{prop:spectral} the two orientations of a cycle contribute $\tr W_c$ and its complex conjugate. (d) The antiunitary $\Theta$ of Proposition~\ref{prop:kramers} maps
+$U\otimes V$ to $U\otimes\bar V$. The notebook finds no degenerate levels for random tint links with $N_t=2,3,4$ on a graph with two
+independent cycles.
+\end{proof}
+Table~\ref{tab:balance} and the Kramers multiplets of Sec.~\ref{sec:solution} therefore refer to tint-flat links, the minimal model,
+in which tint is a spectator. The convention $\Rat\in\bar{\mathbf N}_t$ is what makes the condensates of Sec.~\ref{sec:coherent} gauge
+invariant: the uniform condensate of Proposition~\ref{prop:blind} is built from the tint-neutral molecule~\eqref{eq:tintneutral}. The
+$U(1)$ part of $U(N_t)$, generated by $\hat N_\Lat-\hat N_\Rat$, is the relative phase that Sec.~\ref{sec:coherent} absorbs into the links;
+we keep it as the balance constraint rather than gauging it, for the reason given below. The molecule number is not part of the
+tint group, so the superfluid phase of Sec.~\ref{sec:coherent} survives gauging.
+
+\paragraph*{Gauss's law and the Weyl string.} With fixed transporters, gauge invariance is a covariance, as for $U_{ij}$ in
+Sec.~\ref{sec:wdw}. Once the links are quantum variables, in the Kogut--Susskind form~\cite{KogutSusskind1975}, each link carries
+tint flux in some irreducible representation $R$, and Gauss's law requires the tint of each patch to be cancelled by the flux that
+leaves it. Only tint singlets are then physical, and a local gauge symmetry cannot break spontaneously~\cite{Elitzur1975}.
+
+\begin{proposition}[Weyl string]
+\label{prop:weylstring}
+At $N_t=4$, a gauge-invariant configuration with pure Weyl content $(2,0)$ on one link requires (i) flux in the $\mathbf{20'}$, the only
+irreducible representation $R$ with $\mathbf{20'}\otimes R\ni\mathbf 1$, and (ii) a partner patch with at least four left and four right
+atoms: no balanced patch with at most three atoms of each handedness has Lorentz content compatible with $(2,0)$ and tint content
+containing the $\mathbf{20'}$. The minimal configuration is two eight-atom patches joined by a $\mathbf{20'}$ flux line.
+\end{proposition}
+\begin{proof}
+(i) $\mathbf{20'}$ is self-conjugate, and $A\otimes R$ contains a singlet if and only if $R\cong\bar A$. (ii) A partner must have Lorentz content
+$(j,0)$, so its right atoms have spin $0$, which needs an even number of them; with two right atoms its tint content is
+$\mathbf{10}\otimes\overline{\mathbf{10}}$ or $\mathbf 6\otimes\overline{\mathbf{10}}=\mathbf{15}\oplus\mathbf{45}$, neither containing the $\mathbf{20'}$. Four and four
+atoms in spin $0$ give $\mathbf{20'}\otimes\mathbf{20'}\ni\mathbf{20'}$.
+\end{proof}
+By analogy with the flux tubes of QCD we call this object a \emph{Weyl string}. It turns Corollary~\ref{cor:rigid} and
+Proposition~\ref{prop:tintcontent}(c) into a consequence of Gauss's law: once tint is gauged, Weyl curvature, and with it every
+gravitational wave, lives on configurations that span at least two patches, 16 atoms and one link excitation.
+
+\paragraph*{Requirements.} Gauging tint has two consequences that any completion must meet. First, the tint gauge field must
+confine or be gapped. Fifteen massless tint gluons in thermal contact with ordinary matter would contribute
+$\Delta N_{\rm eff}=\tfrac47\,g\,(10.75/g_{*s})^{4/3}\simeq0.8$ ($g=30$ polarization states, decoupling just above the electroweak scale,
+$g_{*s}=106.75$), far above what the measured $N_{\rm eff}$ allows~\cite{Planck2018params}. Strongly coupled lattice gauge theories
+confine~\cite{Wilson1974}, and the natural scale here is the atomic one. Second, with $\Lat\in\mathbf 4$ and $\Rat\in\bar{\mathbf 4}$ the
+content, written in left-handed form, is two copies of the $\mathbf 4$: it is chiral, with $SU(4)^3$ anomaly coefficient $2A(\mathbf 4)=2$,
+whereas the vector-like assignment would be anomaly free~\cite{Slansky1981}. On the graph gauge invariance is exact, since the patches
+are finite dimensional and Gauss's law is imposed exactly, so this is not an inconsistency of the model. It constrains the low-energy
+spectrum: tint-charged atoms cannot appear as a lone chiral fermion in the emergent spacetime, and confinement or lattice
+doublers~\cite{NielsenNinomiya1981,tHooft1980} must remove them. The same counting gives the $U(1)$ part a mixed gravitational anomaly
+proportional to $\sum q=8$, which is why we keep $\hat N_\Lat=\hat N_\Rat$ as a constraint rather than gauging it. For $N_t=2$,
+Corollary~\ref{cor:timeleg} identifies tint with the spin frame, so $V_{ij}$ then transports the labels of the tetrad legs while $U_{ij}$
+transports their components; whether the two are related by a discrete tetrad postulate is a question for the dynamics.
+%NB:gaugedtint
 
 %% ======================================================================
 \section{Exact solution of the constraint}
@@ -685,7 +979,7 @@ generic geometry, atoms are confined into $\Lat\Rat$ pairs, and unpaired atoms a
 spectrum is commensurate, additional resonant solutions appear, with equal energy but unequal atom
 numbers in the two sectors.
 
-\paragraph*{Molecular multiplets.} By Proposition~\ref{prop:kramers}, each level carries four molecules
+\paragraph*{Molecular multiplets.} For tint-flat links (Proposition~\ref{prop:gaugedtint}), by Proposition~\ref{prop:kramers}, each level carries four molecules
 $c^\dagger_{\lambda s}d^\dagger_{\lambda s'}$. For a flat connection, where $U$ is a pure gauge, the doublet index is
 the global spinor index and these four states form exactly the vector $(\tfrac12,\tfrac12)$ of
 Sec.~\ref{sec:kinematics}; the doubly occupied level $c^\dagger_{\lambda+}c^\dagger_{\lambda-}d^\dagger_{\lambda+}d^\dagger_{\lambda-}\ket0$ is the scalar of
@@ -811,11 +1105,11 @@ and $|\bar uv|\le\tfrac12(|u|^2+|v|^2)$.
 \end{proof}
 
 Atoms are not separately observable in this state, and the atomic phase drops out, but the molecular order
-parameter $\langle b_{A'}a_A\rangle$ is the phase-independent null vector of Proposition~\ref{prop:null}. With two flavors,
+parameter $\langle b_{A'}a_A\rangle$ is the phase-independent null vector of Proposition~\ref{prop:null}. With two tints,
 condensing the four pairs $a_\alpha b_\beta$ along $\xi_\alpha\bar\xi_\beta$ gives the null tetrad~\eqref{eq:tetrad}, so the patch tetrad of
 Sec.~\ref{sec:kinematics} is the order-parameter data of physical states. The Pauli bound $|\Delta|\le\tfrac12$ has a physical
-meaning: one flavor holds at most one molecule, and the order parameter of a patch grows only with the number of
-molecules it contains ($N_f$ flavors condensed along the same $\hat\xi$ give $N_f\Delta\,\hat\ell$; checked in the notebook).
+meaning: one tint holds at most one molecule, and the order parameter of a patch grows only with the number of
+molecules it contains ($N_t$ tints condensed along the same $\hat\xi$ give $N_t\Delta\,\hat\ell$; checked in the notebook).
 %NB:coherent
 
 On a lattice the same construction works mode by mode.
@@ -864,7 +1158,8 @@ $h(U)$, distinguish between connections. How a state comes to favor a particular
 The state~\eqref{eq:bcs} is a superposition of different molecule numbers with a definite relative phase. The
 constraint conserves $\hat N_\Lat$ and $\hat N_\Rat$ separately, so it is invariant under the global $U(1)$ generated by the
 molecule number $\hat N_\Lat+\hat N_\Rat$, which multiplies $a$ and $b$ by the same phase. Unlike the relative phase, this $U(1)$
-cannot be absorbed into the links: $a^\dagger_iU_{ij}a_j$ and $b^\dagger_i\bar U_{ij}b_j$ would require conjugate compensations. It is
+cannot be absorbed into the links: $a^\dagger_iU_{ij}a_j$ and $b^\dagger_i\bar U_{ij}b_j$ would require conjugate compensations. (The relative
+phase, generated by $\hat N_\Lat-\hat N_\Rat$, can be absorbed; it is the $U(1)$ part of the tint group, Sec.~\ref{sec:gaugedtint}.) It is
 therefore a global symmetry, and the condensates break it: every phase of $v/u$ gives a solution, so the phase of the
 order parameter is a flat direction of the constraint. This is the defining structure of a superfluid.
 
@@ -915,7 +1210,11 @@ only the timelike direction singled out by the condensate (the rest frame of the
 frame whose rotation group $\SU$ is selected by the Fock inner product, Sec.~\ref{sec:reality}). The null directions, and
 with them shape, curvature, and gravitational waves, must be carried by bond molecules $\langle b_la_m\rangle$ with $l\neq m$.
 The notebook finds site-local solution spaces of dimension $4$, $2$, and $1$ for a flat connection, the four-patch graph
-of Table~\ref{tab:balance} (one curved cycle), and the same graph with a second, non-commuting cycle.
+of Table~\ref{tab:balance} (one curved cycle), and the same graph with a second, non-commuting cycle. With tints and
+transporters $U_{ij}\otimes V_{ij}$ (Sec.~\ref{sec:gaugedtint}) the same argument applies to $\ell_i\in M_2\otimes M_{N_t}$: for tint-flat links the
+site-local order parameter is $\one_2\otimes m$ with any tint matrix $m$, and for generic tint holonomies it is $\one_2\otimes\one_{N_t}$, the
+tint-neutral molecule~\eqref{eq:tintneutral}. The timelike normal of case~(c) is then the time leg of Corollary~\ref{cor:timeleg}; the notebook
+finds a one-dimensional site-local solution space, proportional to the identity, for $N_t=2,3,4$.
 %NB:condensate
 %NB:fieldeq
 
@@ -941,7 +1240,7 @@ pairs was proposed by Sinha, Sivaram, and Sudarshan~\cite{SinhaSivaramSudarshan1
 distinguishes the present construction from these programs. Three properties of the order parameter carry three geometric meanings.
 \begin{itemize}
 \item \emph{Shape: the light cone.} The order parameter of a single patch is a null vector
-(Proposition~\ref{prop:coherent}), and the four molecules of a two-flavor patch form a null tetrad
+(Proposition~\ref{prop:coherent}), and the four molecules of a two-tint patch form a null tetrad
 (Proposition~\ref{prop:tetrad}).
 \item \emph{Length: the conformal factor.} The length of the order parameter counts molecules (the Pauli bound), so the
 conformal factor $\Omega^2$ of Corollary~\ref{cor:rigid} measures the condensate density.
@@ -1392,6 +1691,9 @@ $3/(64\pi G\Lambda)\approx5\times10^{119}$\strut}
 \end{ruledtabular}
 \end{table*}
 
+Positivity of the molecular oscillator energies, if it holds, selects channel~(b) among the quadratic terms
+(Proposition~\ref{prop:positivity}, Sec.~\ref{sec:models}).
+
 Fourth, the linear term cannot vanish at low energies. For channel (b), take
 $S=(16\pi G_0)^{-1}\int\sqrt{-g}\,f(R)$ with $f(R)=\alpha R+\beta R^2$ and expand about a background of constant curvature
 $\bar R$. The tensor kinetic term is multiplied by $f'(\bar R)=\alpha+2\beta\bar R$, so the effective coupling is
@@ -1515,7 +1817,7 @@ curved region is that surface's timelike normal.
 \end{equation}
 and $\mathcal{I}^+$ is $\eta\to0^-$. By Corollary~\ref{cor:rigid}, the only geometric datum a patch carries is its conformal
 factor $\Omega^2=\sum_{\alpha<\beta}|\omega_{\alpha\beta}|^2$, which measures how strongly its atoms pair. Because the atoms are
-fermions, the order parameter carried by one flavor is bounded, $|\langle b\,a\rangle|\le\tfrac12$
+fermions, the order parameter carried by one tint is bounded, $|\langle b\,a\rangle|\le\tfrac12$
 (Proposition~\ref{prop:coherent}). The order parameter of a patch, and with it the pairings $\omega_{\alpha\beta}$, grows only with
 the number of molecules the patch contains. The future boundary is therefore the limit of divergent pairing,
 $\Omega^2\to\infty$: the limit in which each coarse-grained patch of the molecular superfluid holds an unbounded number of
@@ -1707,7 +2009,7 @@ It does make structural statements that can be confronted with observation, and 
 into constraints on its molecular coefficients. We list them in order of robustness and summarize them in
 Table~\ref{tab:predictions}. None of them is unique to this model taken singly; together they are the
 conditions any completion must satisfy, and each would falsify a specific part of the construction if
-violated.
+violated. Section~\ref{sec:models} adds, model by model, what a molecular-superfluid universe predicts at specific observatories.
 
 \paragraph*{P1. Luminal tensor waves.} In every channel the massless spin-2 mode propagates on the light cone of
 the single emergent metric, the light cone built from the atom pairing (Proposition~\ref{prop:tetrad}). The
@@ -1835,12 +2137,13 @@ Both use only their standard libraries. Table~\ref{tab:formal} maps each formali
 file.
 
 \paragraph*{Trusted base.} In Lean, every theorem depends at most on the three standard axioms
-\texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}; the conformal-algebra computations depend on
-none. In Rocq, every statement about the exact solution, the spinor identities, and the conformal algebra is
+\texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}; the conformal-algebra computations depend only on
+\texttt{propext}, and the finite statements about tints on none. In Rocq, every statement about the exact solution, the spinor identities, and the conformal algebra is
 closed under the global context, that is, it uses no axioms at all. The six real-number identities use only
 the two axioms of Rocq's real-number library (\texttt{sig\_forall\_dec} and \texttt{functional\_extensionality\_dep}).
 Neither file contains \texttt{sorry}, \texttt{admit}, or \texttt{Admitted}, and each prints the assumptions of every main
-theorem. Both build in one to two minutes: \texttt{lean MolecularWDW.lean} (Lean~4.15.0) and \texttt{coqc
+theorem. Both build in one to two minutes: \texttt{lean MolecularWDW.lean} (Lean~4.33.0; the polynomial identities of
+Secs.~\ref{sec:tint}--\ref{sec:curvmol} and~\ref{sec:models} use the \texttt{grind} tactic, which requires Lean~$\geq4.22$) and \texttt{coqc
 MolecularWDW.v} (Coq~8.18.0).
 
 \begin{table*}[t]
@@ -1876,7 +2179,10 @@ Rocq forms are stated over $\mathbb{R}$.}
 \parbox[t]{0.36\textwidth}{\raggedright boundary conformal algebra, Prop.~\ref{prop:conformal}; Clifford algebra\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{boundary\_conformal\_algebra}, \texttt{conformal\_generator\_structure}, \texttt{clifford\_algebra}\strut} & \parbox[t]{0.30\textwidth}{\raggedright same names\strut} \\
 \parbox[t]{0.36\textwidth}{\raggedright scalaron mass, Eq.~\eqref{eq:scalaron_mass}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{scalaron\_numerator}, \texttt{scalaron\_numerator\_FL}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{scalaron\_mass}, \texttt{scalaron\_mass\_FL}\strut} \\
 \parbox[t]{0.36\textwidth}{\raggedright de Sitter entropy, Eq.~\eqref{eq:entropy}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{desitter\_entropy\_cleared}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{desitter\_entropy}\strut} \\
-\parbox[t]{0.36\textwidth}{\raggedright Starobinsky potential and $R^2$ coefficient, Eqs.~\eqref{eq:starobinsky}, \eqref{eq:R2coef}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{starobinsky\_cleared}, \texttt{R2\_coefficient\_cleared}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{starobinsky\_potential}, \texttt{R2\_coefficient}\strut}
+\parbox[t]{0.36\textwidth}{\raggedright Starobinsky potential and $R^2$ coefficient, Eqs.~\eqref{eq:starobinsky}, \eqref{eq:R2coef}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{starobinsky\_cleared}, \texttt{R2\_coefficient\_cleared}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{starobinsky\_potential}, \texttt{R2\_coefficient}\strut} \\
+\parbox[t]{0.36\textwidth}{\raggedright Schur--Weyl dimension identities, Eq.~\eqref{eq:schurweyl}; tint thresholds and the 40 Weyl copies, Prop.~\ref{prop:curvmol}; component count, Eq.~\eqref{eq:curvdict}; odd partner exchange\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{TintCurvature.}\texttt{two\_atom\_dims}, \texttt{two\_molecule\_dims}, \texttt{four\_atom\_dims}, \texttt{spin1\_needs\_two\_tints}, \texttt{spin1\_present}, \texttt{spin2\_needs\_four\_tints}, \texttt{spin2\_present}, \texttt{spin2\_unique\_at\_four}, \texttt{weyl\_copies\_at\_four}, \texttt{riemann\_components}, \texttt{spinor\_split}, \texttt{exchange\_is\_odd}\strut} & \parbox[t]{0.30\textwidth}{\raggedright same names\strut} \\
+\parbox[t]{0.36\textwidth}{\raggedright tint-invariant metric: $\epsilon\epsilon=\delta\delta-\delta\delta$ and Cauchy--Binet normalization at $N_t=4$, Prop.~\ref{prop:tintmetric}; $SU(4)$ dimension bookkeeping, Props.~\ref{prop:tintcontent}, \ref{prop:weylstring}; anomaly counts, Sec.~\ref{sec:gaugedtint}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{eps\_delta\_identity}, \texttt{tint\_metric\_norm}, \texttt{tint\_dims\_at\_four}, \texttt{tint\_anomaly\_counts}\strut} & \parbox[t]{0.30\textwidth}{\raggedright same names\strut} \\
+\parbox[t]{0.36\textwidth}{\raggedright quadratic reduction and Stelle masses in the molecular basis; positivity selection rule, Prop.~\ref{prop:positivity}; $f(R)$ vacuum and scalaron; static vacuum of the Starobinsky-plus-scalar model, Sec.~\ref{sec:models}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{GravityModels.}\texttt{quad\_reduction}, \texttt{stelle\_molecular}, \texttt{stelle\_paper\_case}, \texttt{positivity\_forces\_R2}, \texttt{fR\_dS\_condition}, \texttt{fR\_scalaron\_at\_dS}, \texttt{pure\_R2\_scale\_free}, \texttt{emri\_static\_vacuum}\strut} & \parbox[t]{0.30\textwidth}{\raggedright same names\strut}
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -1905,7 +2211,10 @@ Corollary~\ref{cor:sitelocal} (linear algebra);
 \item the geometric statements of Sec.~\ref{sec:geometry}: Eqs.~\eqref{eq:closure} and~\eqref{eq:holonomy_curvature},
 Table~\ref{tab:examples}, Lemma~\ref{lem:trace}, Propositions~\ref{prop:spectral}--\ref{prop:MM}, and Eq.~\eqref{eq:dSconnection};
 \item the four-dimensional Weyl-tensor identity behind Eq.~\eqref{eq:riem_decomp};
-\item the slow-roll asymptotics of Eq.~\eqref{eq:staro_obs}, and all observational statements.
+\item the slow-roll asymptotics of Eq.~\eqref{eq:staro_obs}, and all observational statements;
+\item the representation theory of Secs.~\ref{sec:curvmol} and~\ref{sec:gaugedtint}: the Schur--Weyl decompositions and the $SU(4)$ tint
+decompositions themselves (only their dimension counts are formalized), the dictionary~\eqref{eq:curvdict}, Table~\ref{tab:ladder}, and the
+invariant-theory count and sign realization behind Proposition~\ref{prop:positivity} (the formal step assumes the realization).
 \end{itemize}
 Conjecture~\ref{conj:shadow} is a conjecture and is not claimed.
 %NB:lean
@@ -1930,7 +2239,15 @@ formal verifications (Sec.~\ref{sec:lean} and Table~\ref{tab:formal}).}
 \parbox[t]{0.52\textwidth}{\raggedright Opposite handedness forced\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:handedness}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Null tetrad and $\eta^{ab}$ from a dyad; rigid local light cone\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:tetrad}, Cor.~\ref{cor:rigid}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical; Lean, Rocq (spinor form)\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Local Lorentz $=$ re-pairing; self-dual action on $\Lat$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Eq.~\eqref{eq:Stheta}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical (group level)\strut} \\
-\parbox[t]{0.52\textwidth}{\raggedright Two molecules on a patch: scalar (one flavor), $(1,1)$ via flavor pairing (two flavors)\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:11}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical (Casimirs)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Two molecules on a patch: scalar (one tint), $(1,1)$ via tint pairing (two tints)\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:11}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical (Casimirs)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Tint-invariant metric for every $N_t$; tint-neutral molecule is the time leg; $SU(2)$ tint rotates the frame\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:tintmetric}, Cor.~\ref{cor:timeleg}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical; Lean, Rocq ($N_t=2$ identity; normalization at $N_t=4$)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Curvature molecules: Ricci needs four atoms and $N_t\ge2$, Weyl eight atoms and $N_t\ge4$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:curvmol}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical (Casimirs, $N_t\le4$); Lean, Rocq (dimensions, thresholds)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Curvature dictionary (rank 20) and invariant constants\strut} & \parbox[t]{0.17\textwidth}{\raggedright Eq.~\eqref{eq:curvdict}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Numerical\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Curvature ladder; observed gravitational waves imply $N_t\ge4$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Cor.~\ref{cor:ladder}, Table~\ref{tab:ladder}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Symbolic; conditional on the identification\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Tint content at $N_t=4$; single-patch Weyl states are a tinted $\mathbf{20'}$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:tintcontent}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical; Lean, Rocq (dimensions)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Gauged tint: covariance, mirror antisymmetry, Kramers only for tint-flat links\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:gaugedtint}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Weyl string: minimal gauge-invariant Weyl configuration spans two eight-atom patches\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:weylstring}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Chiral tint content has $SU(4)^3$ anomaly coefficient 2; tint gluons must confine or be gapped\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:gaugedtint}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Numerical; Lean, Rocq (counts); requirement\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright No-go for positive $\Tc,\Vc$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Thm.~\ref{thm:nogo}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; Lean, Rocq (expectation form)\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Stability of each mirror sector\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:stab}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Kramers doublets; mirror isospectrality\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:kramers}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical; Lean, Rocq (key identity)\strut} \\
@@ -1963,7 +2280,9 @@ formal verifications (Sec.~\ref{sec:lean} and Table~\ref{tab:formal}).}
 \parbox[t]{0.52\textwidth}{\raggedright Shadow dictionary between mirror atoms and boundary operators\strut} & \parbox[t]{0.17\textwidth}{\raggedright Conj.~\ref{conj:shadow}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Conjecture; consistent with Thm.~\ref{thm:kernel}\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Standard-Model fermions couple through the chiral transporters\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:dscft}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Structural; gauge group not derived\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright $R^2$ inflaton: $n_s$, $r$, $A_s$, pure-number $R^2$ coefficient\strut} & \parbox[t]{0.17\textwidth}{\raggedright Eqs.~\eqref{eq:staro_obs}, \eqref{eq:R2coef}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Symbolic; numerical; Lean, Rocq (Eqs.~\eqref{eq:starobinsky}, \eqref{eq:R2coef})\strut} \\
-\parbox[t]{0.52\textwidth}{\raggedright Predictions P6--P8\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:predictions}\strut} & \parbox[t]{0.25\textwidth}{\raggedright P6 under pressure (CMB+BAO); P7 under pressure (DESI); P8 consistent\strut}
+\parbox[t]{0.52\textwidth}{\raggedright Predictions P6--P8\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:predictions}\strut} & \parbox[t]{0.25\textwidth}{\raggedright P6 under pressure (CMB+BAO); P7 under pressure (DESI); P8 consistent\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Positivity of molecular oscillator energies selects $+\beta R^2$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:positivity}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved (under $A_{\rm pos}$); numerical; Lean, Rocq (formal step)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Compatibility of GR, $f(R)$, $f(R,\phi)$, Starobinsky, Starobinsky $+$ scalar; predictions by observatory\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:models}, Tables~\ref{tab:compat}, \ref{tab:obsmatrix}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Symbolic; numerical; cited bounds\strut}
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -1990,7 +2309,14 @@ formal verifications (Sec.~\ref{sec:lean} and Table~\ref{tab:formal}).}
 \parbox[t]{0.52\textwidth}{\raggedright Derivation of the de Sitter boundary condition from the dynamics\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:dscft}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open} (imposed)\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Construction of the boundary theory $Z_{\rm CFT}$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:dscft}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Origin of the Standard-Model gauge group and generations\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:dscft}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut} \\
-\parbox[t]{0.52\textwidth}{\raggedright Vacuum energy of matter fields\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:dscft}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut}
+\parbox[t]{0.52\textwidth}{\raggedright Vacuum energy of matter fields\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:dscft}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Dynamical relation between curvature molecules and holonomy curvature\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:curvmol}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Dynamics of the tint transporters $V_{ij}$; confining phase and its scale\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:gaugedtint}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open} (requirement)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Chiral tint anomaly: removal of light tint-charged atoms by confinement or doublers\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:gaugedtint}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Relation between $V_{ij}$ and $U_{ij}$ (discrete tetrad postulate); spatial legs at $N_t=4$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:gaugedtint}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Justification of $A_{\rm pos}$; normalization of the $R^2$ coefficient from the condensate\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:models}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Screening of the scalaron by the medium (superfluid chameleon)\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:models}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open} (conjecture)\strut} \\
+\parbox[t]{0.52\textwidth}{\raggedright Mirror parity of the phase mode (Gauss--Bonnet versus Chern--Simons coupling)\strut} & \parbox[t]{0.17\textwidth}{\raggedright Sec.~\ref{sec:models}\strut} & \parbox[t]{0.25\textwidth}{\raggedright \textbf{Open}\strut}
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -2005,8 +2331,10 @@ Eq.~\eqref{eq:car} by canonical commutation relations (Schwinger-type bosonic at
 consistent variant. It leaves the kinematics (apart from Proposition~\ref{prop:11}), the geometry, and the gravitational
 and observational results unchanged. In that
 variant the kernel of $\Hc$ is infinite dimensional already on a finite graph, the molecules are ideal bosons,
-and the roles in Proposition~\ref{prop:11} are exchanged: two molecules on a single-flavor patch carry the traceless
-$(1,1)$, and the scale mode arises between flavors or patches. Bosonic atoms with spin $\tfrac12$, however, are at
+and the roles in Proposition~\ref{prop:11} are exchanged: two molecules on a single-tint patch carry the traceless
+$(1,1)$, and the scale mode arises between tints or patches. Likewise the tint thresholds of Proposition~\ref{prop:curvmol} disappear: bosonic
+atoms carry the Weyl representation with a single tint, so the bound $N_t\ge4$ of Corollary~\ref{cor:ladder} is a consequence of Fermi
+statistics. Bosonic atoms with spin $\tfrac12$, however, are at
 odds with spin--statistics, and in that variant the fermions of the Standard Model would have to emerge, as fermions
 can emerge from purely bosonic lattice systems~\cite{LevinWen2003}. Whether this happens is left to a follow-up
 study.
@@ -2031,8 +2359,11 @@ many-body system with analog and condensed-matter approaches~\cite{Volovik2009,B
 gravitational sector connects to quadratic gravity~\cite{Stelle1977,Starobinsky1980,AlvarezGaume2016} and to the
 MacDowell--Mansouri formulation~\cite{MacDowellMansouri1977,Wise2010}. Spacetime as a condensate of
 pre-geometric quanta is the basis of group-field-theory condensate cosmology~\cite{GielenOritiSindoni2013,Oriti2021}, and the
-mirror sector has the structure of thermofield doubling~\cite{TakahashiUmezawa1975,Israel1976}. Two programs are close
-enough to require a more detailed comparison.
+mirror sector has the structure of thermofield doubling~\cite{TakahashiUmezawa1975,Israel1976}. Tint is gauged like color in
+QCD~\cite{Wilson1974,KogutSusskind1975}, and for $N_t=2$ its unitary transformations rotate the legs of the tetrad about a time leg, a structure
+that resembles the $SU(2)$ gauge group of the Ashtekar--Barbero variables in time gauge~\cite{Ashtekar1986,Barbero1995}; here the $SU(2)$ comes
+from an internal label of the atoms rather than from a choice of variables. Two programs are close enough to require a more detailed
+comparison.
 
 \paragraph*{Superfluid-vacuum theory.} The proposal that the physical vacuum is a superfluid goes back to Sinha, Sivaram,
 and Sudarshan, whose vacuum is a condensate of fermion--antifermion pairs~\cite{SinhaSivaramSudarshan1976}, with bound
@@ -2083,6 +2414,221 @@ block of a de Sitter connection that mixes the two atom species; and a molecular
 carries the local light cone, with its site-local part fixed by the holonomies (Corollary~\ref{cor:sitelocal}).
 
 %% ======================================================================
+\section{Gravity models in molecular spacetime and their observational tests}
+\label{sec:models}
+%% ======================================================================
+
+The minimal model does not select a gravitational action (Sec.~\ref{sec:dynamics}). It does restrict which actions are
+compatible with it, and the medium it describes, a molecular superfluid of tinted atoms, has properties of its own that bear on
+observation. This section takes five macroscopic models in turn: general relativity, $f(R)$ gravity, scalar--tensor $f(R,\phi)$
+gravity, Starobinsky gravity, and the Starobinsky-plus-scalar model of Ref.~\cite{FarmerLarson2026}. Each is tested against the six
+criteria of Table~\ref{tab:criteria} and followed by what a molecular-superfluid universe governed by it predicts for
+LIGO/Virgo/KAGRA, the Einstein Telescope (ET) and Cosmic Explorer (CE), LISA, BBO/DECIGO-class missions, CMB polarization experiments,
+pulsar timing arrays, and torsion balances. Predictions P1--P8 of Sec.~\ref{sec:predictions} are not repeated.
+
+\begin{table}[t]
+\caption{\label{tab:criteria}Compatibility criteria for a macroscopic gravity model in molecular spacetime.}
+\begin{ruledtabular}
+\begin{tabular}{lp{0.55\columnwidth}l}
+& Criterion & Source\\
+\hline
+C1 & curvature molecules the dynamics excites, and the tints they need & Prop.~\ref{prop:curvmol}\\
+C2 & dimensionful couplings must be induced; pure numbers may be fundamental & Prop.~\ref{prop:scale}\\
+C3 & a de Sitter vacuum exists & Post.~\ref{post:ds}\\
+C4 & stability: $f'>0$, no tachyon, no ghost & Props.~\ref{prop:stelle}, \ref{prop:positivity}\\
+C5 & extra scalars respect, or weakly break, the superfluid $U(1)$ & Sec.~\ref{sec:coherent}\\
+C6 & current observations & Sec.~\ref{sec:predictions}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{A positivity selection rule}
+\label{sec:positivity}
+
+\begin{proposition}[Positivity selects $R^2$]
+\label{prop:positivity}
+The Lorentz-invariant quadratic forms on algebraic curvature tensors in four dimensions are spanned by $R^2$, $S_{ab}S^{ab}$,
+$C_{abcd}C^{abcd}$, and $C_{abcd}\tilde C^{abcd}$. Only $R^2$ has a definite sign. Consequently, if the oscillator energy of every
+curvature molecule is non-negative and Lorentz invariant (assumption $A_{\rm pos}$), the only quadratic term allowed is $+\beta R^2$ with
+$\beta\ge0$.
+\end{proposition}
+\begin{proof}
+By Eq.~\eqref{eq:curvdict} the curvature tensors form the real representations $(2,0)\oplus(0,2)$, $(1,1)$, and $(0,0)$. The first carries
+two invariant quadratic forms, $\mathrm{Re}(\Psi\cdot\Psi)$ and $\mathrm{Im}(\Psi\cdot\Psi)$, the other two one each, so the space of invariant
+quadratic forms has dimension four (the notebook finds a four-dimensional null space of the $\mathfrak{so}(1,3)$ invariance conditions).
+Since $C^2=8\,\mathrm{Re}(\Psi\cdot\Psi)$ and $C\tilde C=-8\,\mathrm{Im}(\Psi\cdot\Psi)$, the substitution $\Psi\to e^{i\theta}\Psi$ changes the sign of each; $S^2$
+takes both signs in Lorentzian signature; $R^2\ge0$. A form $aR^2+bS^2+cC^2+dC\tilde C$ that is non-negative on every curvature tensor
+therefore has $b=c=d=0$ and $a\ge0$.
+\end{proof}
+The Bel--Robinson energy $E^2+B^2$, with $E_{ij}=C_{0i0j}$ and $B_{ij}=\tilde C_{0i0j}$ in an orthonormal frame, is non-negative but frame
+dependent, whereas $C^2=8(E^2-B^2)$ is invariant and indefinite; a positive
+and invariant Weyl energy does not exist. In the molecular basis the general quadratic action is $\kappa_0R^2+\kappa_1S^2+\kappa_2C^2$, up to
+topological terms. Modulo the Euler density it equals $(\kappa_0+\kappa_1/12)R^2+(\kappa_2+\kappa_1/2)C^2$, and with an Einstein term the masses
+about flat space are $m_0^2=2/(12\kappa_0+\kappa_1)$ and $m_2^2=-1/(\kappa_1+2\kappa_2)$; Proposition~\ref{prop:stelle} is the case
+$\kappa_0=c/3$, $\kappa_1=0$, $\kappa_2=2c$. Under $A_{\rm pos}$, $\kappa_1=\kappa_2=0$ and $\kappa_0=\beta\ge0$: channel~(b) of Table~\ref{tab:channels},
+with no massive spin-2 mode. $A_{\rm pos}$ is an assumption about the dynamics, not a result; the metric-weighted holonomy functional
+of Proposition~\ref{prop:riem2} violates it.
+%NB:positivity
+
+\subsection{Superfluid kinematics}
+\label{sec:sfkin}
+
+Three properties of the medium hold for every model below. (i) \emph{Dispersion.} If the molecular superfluid gives its excitations a
+Bogoliubov-type dispersion, $E^2=p^2c^2\pm p^4c^4/E_*^2$ (upper sign in the molecular-condensate regime, lower in the BCS regime of
+Sec.~\ref{sec:superfluid}), the scale $E_*$ is bounded by the time-of-flight limit on quadratic Lorentz violation for photons,
+$E_*\gtrsim6\times10^{-8}E_{\rm Pl}\simeq7.3\times10^{11}$\,GeV~\cite{LHAASO2024}. If gravitational waves see the same scale, their fractional speed
+change, $|\delta v/c|\simeq(hf/E_*)^2$, is about $3\times10^{-65}$ at $1$\,kHz and below $10^{-62}$ up to $10$\,kHz, and the delay accumulated over
+$1$\,Gpc stays below $10^{-45}$\,s. (ii) \emph{No dissipation.} A superfluid carries waves without viscous damping, so the amplitude of gravitational
+waves follows general relativity. (iii) \emph{Preferred frame.} The condensate defines a rest frame (Corollaries~\ref{cor:timeleg}
+and~\ref{cor:sitelocal}). This is the one superfluid-specific handle; its effects must stay below the preferred-frame bounds of
+solar-system and pulsar tests~\cite{Will2014}, and whether the emergent dynamics suppresses them is open (Sec.~\ref{sec:audit}).
+%NB:sfkin
+
+\subsection{General relativity}
+
+$S=(16\pi G)^{-1}\int\dd^4x\sqrt{-g}\,(R-2\Lambda)$. \emph{C1}: vacuum curvature is pure Weyl (Table~\ref{tab:ladder}), so general relativity
+needs Weyl molecules and $N_t\ge4$; matter couples through Ricci molecules. \emph{C2}: $1/G$ and $\Lambda/G$ are dimensionful, so the
+constraint cannot contain them; general relativity can only be an induced, infrared action, which channel~(c) supplies exactly
+(Proposition~\ref{prop:MM}). \emph{C3, C4, C6}: satisfied; \emph{C5}: no extra scalar. \emph{Verdict: compatible as the low-energy limit,
+not as a fundamental action.}
+
+\emph{If we live in a molecular-superfluid universe governed by general relativity}, LIGO/Virgo/KAGRA, ET, and CE should see general
+relativistic waveforms with exactly two tensor polarizations, luminal propagation, no dispersion [(i)], and no anomalous damping [(ii)].
+The tests of general relativity with GWTC-3 found no dispersion, no non-tensor polarizations, and no echoes, and bounded the graviton mass
+by $1.27\times10^{-23}$\,eV~\cite{GWTC3TGR}; these null results should persist. LISA should see general-relativistic extreme-mass-ratio and
+massive-black-hole signals, and its scalar-charge null tests should return zero. Observed gravitational waves imply $N_t\ge4$
+(Corollary~\ref{cor:ladder}).
+
+\subsection{$f(R)$ gravity}
+
+$S=(16\pi G)^{-1}\int\dd^4x\sqrt{-g}\,f(R)$. Linearizing the trace equation $3\Box f'+f'R-2f=8\pi GT$ about a constant-curvature vacuum,
+$f'(\bar R)\bar R=2f(\bar R)$, gives a scalaron with $m_f^2=(f'-\bar Rf'')/3f''$ at $\bar R$, which reduces to Eq.~\eqref{eq:scalaron_mass}.
+\emph{C1}: the additional dynamics lives entirely in the scalar curvature molecule, which needs a single tint. \emph{C2}: the scale-free
+fundamental form is $cR^2$ with $c$ a pure number; it has de Sitter vacua of every radius, $f'R-2f\equiv0$, which is the scale freedom of
+Proposition~\ref{prop:scale} seen in the action, but its scalaron is massless and excluded (P2), so an induced linear term is required.
+\emph{C3}: de Sitter exists when $f'\bar R=2f$ has a root; for $R-2\Lambda+\beta R^2$ it is $\bar R=4\Lambda$, with $m_f^2=1/6\beta$ independent of
+$\Lambda$. \emph{C4}: $f'>0$ and $f''>0$, the latter being $A_{\rm pos}$ for the scalar molecule. \emph{C6}: without screening, the scalaron range
+must lie below $8\times10^{-5}$\,m (P3). \emph{Verdict: compatible, with $f'>0$, $f''>0$, and a short-ranged scalaron.} \emph{Conjecture:} in a
+fermionic superfluid the pairing gap depends on density; if the scalaron mass is set by the gap of the density mode, it grows with the
+local density, a chameleon-like screening supplied by the medium. This is not derived here.
+
+\emph{If we live in a molecular-superfluid universe governed by $f(R)$ gravity}, no breathing polarization appears at LIGO, ET, CE, or
+LISA, since the scalar cutoff is $f_c=c/2\pi\lambda_f\gtrsim6\times10^{11}$\,Hz (Fig.~\ref{fig:scalaron}). The model is tested by torsion
+balances, through a Yukawa term of strength $\tfrac13$ and range $\sqrt{6\beta/\alpha}$; a breathing mode at detector frequencies would
+require screening and would falsify unscreened molecular $f(R)$.
+%NB:fR
+
+\subsection{Scalar--tensor gravity}
+
+$S=(16\pi G)^{-1}\int\dd^4x\sqrt{-g}\,[f(R,\phi)-(\partial\phi)^2-2U(\phi)]$, possibly with $\alpha\,\phi\,\mathcal G$ ($\mathcal G$ the Gauss--Bonnet density)
+or $\vartheta\,\phi\,R\tilde R$. The natural scalar in molecular spacetime is the phase of the molecular condensate, the Goldstone mode of the
+global $U(1)$ of Sec.~\ref{sec:coherent}, which is not part of the tint group (Sec.~\ref{sec:gaugedtint}). That fixes its couplings.
+\emph{C5}: exact shift symmetry $\phi\to\phi+c$ forbids $F(\phi)R$, $\xi R\phi^2$, and $U(\phi)$, and allows derivative couplings and the two
+topological couplings $\phi\,\mathcal G$ and $\phi\,R\tilde R$, which change under a shift by total derivatives. For FLRW,
+$\sqrt{-g}\,\mathcal G=\tfrac{\dd}{\dd t}(8\dot a^3)$. The chirality of the atoms already produces a Pontryagin term
+(Proposition~\ref{prop:chiral}), which makes $\phi\,R\tilde R$ natural if $\phi$ is odd under the mirror map; settling that is open.
+Non-derivative couplings arise only from explicit breaking with a small parameter, for which we expect $\xi\sim m^2/\Lambda_c^2$ by
+naturalness (a conjecture). \emph{C1}: the topological couplings involve Weyl molecules. \emph{C2}: $\alpha$ and $\vartheta$ have dimension
+length$^2$ and must be induced. \emph{Verdict: compatible; the shift-symmetric subclass is preferred.}
+
+\emph{If we live in a molecular-superfluid universe with a shift-symmetric scalar}, black holes carry scalar hair through the linear
+Gauss--Bonnet coupling~\cite{SotiriouZhou2014}, and binaries emit dipole radiation. A Bayesian search of LIGO--Virgo--KAGRA binaries finds
+$\sqrt{\alpha_{\rm GB}}\lesssim1$\,km for scalar masses below $10^{-13}$\,eV~\cite{Xie2025}. A coupling to $R\tilde R$ makes propagation
+amplitude-birefringent; multimessenger neutron-star data bound the dynamical Chern--Simons length by $8.5$\,km~\cite{Silva2021}. LISA can
+measure the scalar charge of the secondary in an extreme-mass-ratio inspiral at the percent level~\cite{Maselli2020,Maselli2022}; this is
+the most promising LISA channel for the phase mode. Third-generation ground-based detectors improve theory-agnostic bounds by two to
+four orders of magnitude~\cite{Perkins2021}.
+%NB:scalartensor
+
+\subsection{Starobinsky gravity}
+
+$S$ of Eq.~\eqref{eq:starobinsky}. \emph{C1}: only scalar molecules carry the additional dynamics; this is the action that
+Proposition~\ref{prop:positivity} selects. \emph{C2}: the $R^2$ coefficient is the pure number $5\times10^8$ of Eq.~\eqref{eq:R2coef}. \emph{C3}: $\bar R=4\Lambda$
+with $m_f=M$. \emph{C4}: healthy. \emph{C6}: P6. Deriving the $R^2$ normalization from the condensate is open. \emph{Verdict: preferred,
+under $A_{\rm pos}$.} If a Weyl-squared term survives, $R+\alpha R^2-\beta_WW^2$, the leading-order predictions become
+$r\simeq3(1-\beta_W/6\alpha)(n_s-1)^2$ and $c_t/c_s\simeq1+\beta_W/6\alpha$ during inflation~\cite{BianchiGamonal2025}.
+
+\emph{If we live in a molecular-superfluid universe governed by Starobinsky gravity}, LiteBIRD and ground-based CMB experiments should
+find $r\simeq3(n_s-1)^2\approx0.003$--$0.005$ with $n_t\simeq-r/8$ and $f_{\rm NL}^{\rm local}\simeq\tfrac5{12}(1-n_s)$ (P6, P8); an $r$ below
+$3(n_s-1)^2$ by more than its uncertainty would indicate a Weyl-squared term and falsify $A_{\rm pos}$. The primordial background today is
+$\Omega_{\rm GW}h^2\simeq5\times10^{-18}$, nearly flat from LISA to DECIGO frequencies (Fig.~\ref{fig:gwbg}). It lies far below LISA, about a
+factor of two below the optimistic $\sim10^{-17}$ sensitivity of BBO/DECIGO-class missions, and within reach of an ultimate DECIGO at
+$\sim10^{-20}$~\cite{EfstathiouChongchitnan2006}. Astrophysical sources at LIGO, ET, CE, and LISA are general relativistic, since the scalaron
+($3.1\times10^{13}$\,GeV) is invisible at all detector frequencies. \emph{Conjecture:} if inflation is the condensation of the molecular
+superfluid, defects of the broken $U(1)$ may leave a stochastic background for pulsar timing arrays or LISA; its amplitude is not yet
+computable.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_gw_background.pdf}
+\caption{\label{fig:gwbg}Primordial gravitational-wave background of the $R^2$ inflaton for $N=55$ ($r\simeq0.0035$), and the
+same with a Weyl-squared term lowering $r$ by $20\%$, against approximate sensitivity levels of LISA, optimistic BBO/DECIGO-class missions,
+and an ultimate DECIGO~\cite{EfstathiouChongchitnan2006}. Reproduced in the companion notebook.}
+\end{figure}
+%NB:starobinsky
+
+\subsection{Starobinsky-plus-scalar gravity}
+
+$f(R,\Phi)=R+\beta R^2-\xi R\Phi^2$ with $(\Box-m^2-\xi R)\Phi=0$ on a Kerr--de Sitter background~\cite{FarmerLarson2026}. We use
+$S=(16\pi G)^{-1}\int\dd^4x\sqrt{-g}\,[f-2\Lambda-(\partial\phi)^2-m^2\phi^2]$ with dimensionless $\phi$, which reproduces the field equation of
+Ref.~\cite{FarmerLarson2026}. \emph{C1}: $\beta R^2$ is the term Proposition~\ref{prop:positivity} allows, and $\Phi$ is the phase-mode candidate.
+\emph{C2}: $\beta$ and $m$ are induced, $\xi$ is a pure number. \emph{C3}: for constant curvature and constant $\bar\phi$, the trace and field
+equations require $m^2=-\xi\bar R$ and give $\bar R(1+\xi\bar\phi^2)=4\Lambda$, so on this static branch $\Lambda_{\rm eff}=\Lambda/(1+\xi\bar\phi^2)$. A
+physical ultralight field with $m\gg H$ oscillates instead, and only $\langle\phi^2\rangle$ enters $f'$; the difference from the linearized
+expression quoted in Ref.~\cite{FarmerLarson2026} is of order $\xi\bar\phi^2\lesssim10^{-4}$ and does not affect its predictions. \emph{C4}: $m_f^2=(1-\xi\bar\phi^2)/6\beta$,
+independent of the background. \emph{C5}: $\xi R\Phi^2$ and $m^2$ break the shift symmetry, so small $\xi$ is natural. \emph{C6}: without
+screening, torsion balances bind $\beta/\alpha\le10^{-9}$\,m$^2$ (P3). \emph{Verdict: compatible, with $\beta$ at or below the torsion-balance
+bound (the inflationary value $7\times10^{-60}$\,m$^2$ if one $\beta$ serves both) and a naturally small $\xi$.}
+
+\emph{If we live in a molecular-superfluid universe governed by this model}, LISA extreme-mass-ratio inspirals show no signature of
+$\beta$. A matter secondary acquires scalar charge from $\Phi$, since outside it $\delta\phi=-2\xi\bar\phi\,GM/r$; a black-hole secondary does not,
+because $R=4\Lambda$ outside it and there is no source. Neutron-star secondaries would dephase while black-hole secondaries would not, a
+qualitative test. For couplings allowed by pulsar timing ($\xi\sim10^{-11}$, $\xi\bar\phi^2\lesssim10^{-4}$) the charge-to-mass ratio is of
+order $10^{-7}$, five orders of magnitude below LISA's reach; the signal becomes visible only for the shift-symmetric couplings that molecular
+spacetime prefers. As a cross-check for Ref.~\cite{FarmerLarson2026}: if $\beta\sim10^{-12}$\,AU$^2$ were screened in the laboratory, the scalaron
+range would be about $370$\,km and the breathing cutoff about $130$\,Hz, inside the LIGO band, so polarization tests would probe that $\beta$ directly.
+%NB:emri
+
+\subsection{Summary}
+
+Table~\ref{tab:compat} collects the verdicts, and Table~\ref{tab:obsmatrix} what each model predicts at each class of observatory. Common to
+all of them are luminal, non-dispersive, undamped tensor waves with two polarizations at detector frequencies; a preferred frame that
+enters only through the condensate's rest frame; $N_t\ge4$; and, with gauged tint, Weyl curvature carried by Weyl strings, a tint that
+confines, and no tint dark radiation.
+
+\begin{table*}[t]
+\caption{\label{tab:compat}Compatibility of macroscopic gravity models with molecular spacetime (criteria of Table~\ref{tab:criteria}).}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{0.11\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.14\textwidth}>{\raggedright}p{0.07\textwidth}>{\raggedright}p{0.1\textwidth}>{\raggedright}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}}
+Model & C1 molecules, tints & C2 scale & C3 & C4 & C5 & Verdict\\
+\hline
+GR ($+\Lambda$) & Weyl (8 atoms), $N_t\ge4$ & $1/G$ induced & yes & yes & -- & compatible (infrared limit)\\
+$f(R)$ & $+$ scalar (4 atoms), $N_t\ge1$ & $cR^2$ fundamental & if $f'\bar R=2f$ & $f'>0$, $f''>0$ & -- & compatible with conditions\\
+$f(R,\phi)$ & $+$ phase mode; topological couplings via Weyl & $\alpha$, $\vartheta$ induced & yes & as $f(R)$ & derivative and topological couplings preferred & compatible; shift-symmetric subclass preferred\\
+Starobinsky & scalar only & pure-number $R^2$ coefficient & yes & yes & -- & preferred (Prop.~\ref{prop:positivity})\\
+Starobinsky $+$ scalar & scalar $+$ $\Phi$ & $\beta$, $m$ induced & static branch & yes & small $\xi$ natural & compatible, $\beta/\alpha\le10^{-9}$\,m$^2$
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\label{tab:obsmatrix}What a molecular-superfluid universe predicts, by model and observatory.}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright}p{0.1\textwidth}>{\raggedright}p{0.15\textwidth}>{\raggedright}p{0.12\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+Observatory & GR & $f(R)$ & $f(R,\phi)$, shift symmetric & Starobinsky & Starobinsky $+$ scalar\\
+\hline
+LIGO, Virgo, KAGRA & GR waveforms; no dispersion, damping, or extra polarization & no breathing mode & black-hole hair, dipole radiation; birefringence if $\phi R\tilde R$ & GR-like & GR-like; charges only on matter\\
+ET, CE & as above, tighter & as above & bounds improve by 2--4 orders & GR-like & as LIGO\\
+LISA & GR; zero scalar charge & null & percent-level scalar charge of secondaries & null & no $\beta$ signal; charge $\sim10^{-7}$ on matter secondaries\\
+BBO, DECIGO & -- & -- & -- & $\Omega_{\rm GW}h^2\simeq5\times10^{-18}$ & --\\
+CMB (LiteBIRD) & -- & -- & -- & $r\simeq3(n_s-1)^2$; lower if Weyl$^2$ & --\\
+PTAs & -- & -- & -- & possible $U(1)$ defect background (conjecture) & --\\
+Torsion balances & -- & Yukawa $\tfrac13$ at $\sqrt{6\beta/\alpha}$ & -- & invisible & binds $\beta$
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+%NB:models
+
+%% ======================================================================
 \section{Conclusions}
 \label{sec:conclusions}
 %% ======================================================================
@@ -2113,7 +2659,15 @@ bulk time translation as boundary dilatation; the Einstein--Hilbert coefficient 
 Standard-Model fermions couple to the geometry through the same chiral transporters as the atoms. The $R^2$ channel
 supplies Starobinsky's inflaton with a pure-number coefficient fixed by the scalar amplitude. If it is the inflaton, the
 resulting predictions, $n_s\simeq0.960$--$0.967$, $r\simeq0.003$--$0.005$, $w=-1$, and $f_{\rm NL}^{\rm local}\simeq0.015$, will be tested by
-DESI, SPHEREx, and next-generation CMB polarization experiments such as LiteBIRD; two of them are already under pressure from BAO-inclusive and dark-energy analyses. What
+DESI, SPHEREx, and next-generation CMB polarization experiments such as LiteBIRD; two of them are already under pressure from BAO-inclusive and dark-energy analyses. Modeling gravity
+requires one further property of the atoms, an internal label we call tint, which we treat as a gauge symmetry. The metric has a
+tint-invariant form whose tint-neutral molecule is the time leg; the Ricci tensor has the quantum numbers of four atoms and needs two
+tints, and the Weyl tensor needs eight atoms and four tints, so the observation of gravitational waves implies at least four tints. With
+tint gauged, Gauss's law places Weyl curvature on configurations that span two patches, and the tint field must confine. Positivity of
+the molecular oscillator energies selects $+\beta R^2$; of the macroscopic models we examined, Starobinsky gravity is preferred, general
+relativity is the infrared limit, $f(R)$ and the Starobinsky-plus-scalar model are compatible with a short-ranged scalaron, and
+scalar--tensor theories are compatible in their shift-symmetric form, which LISA can test through the scalar charges of
+extreme-mass-ratio secondaries. What
 remains is to make the transporters dynamical and determine which of these channels
 the constraint selects. We have argued that this must involve the molecular order parameter; whether fluctuations of
 dynamical links also contribute is open.
@@ -2122,20 +2676,24 @@ dynamical links also contribute is open.
 Fermionic chiral spinor atoms $\Lat$ and $\Rat$, with no space around them, are paired by the constraint into bosonic
 molecules $\Mol=\Lat\Rat$. The molecules obey the oscillator algebra and condense, and the condensate's order
 parameter carries the local light cone. The atoms' static vacuum energies cancel, and the information flow between patches
-carries the curvature. If the observed de Sitter asymptotics are imposed, this superfluid fits a dS/CFT framework in which
+carries the curvature. The atoms carry tint as well as spin, and curvature is carried by molecules of four and eight atoms.
+If the observed de Sitter asymptotics are imposed, this superfluid fits a dS/CFT framework in which
 gravity and the Standard-Model fields appear as boundary operators. Its superfluid dynamics (phase stiffness, collective
 modes) and the selection of a gravitational action remain to be derived. The picture is nonetheless falsifiable. Each of the following would rule out a specific part of it:
 \begin{itemize}
 \item a third gravitational-wave polarization at detector frequencies;
 \item a scalaron range above $0.1$\,mm;
 \item a tensor-to-scalar ratio outside $r\simeq0.003$--$0.005$ (if the $R^2$ channel is the inflaton);
-\item a confirmed departure from $w=-1$.
+\item a confirmed departure from $w=-1$;
+\item a tensor-to-scalar ratio below $3(n_s-1)^2$ by more than its uncertainty, which would indicate a Weyl-squared term and exclude the
+positivity selection rule (Proposition~\ref{prop:positivity}).
 \end{itemize}
 
 \section*{Research methods and data availability}
 %% TODO (author): edit this paragraph so that it accurately describes how the work was done.
-The physical model (fermionic spinor atoms $\Lat$ and $\Rat$, bosonic molecules $\Mol=\Lat\Rat$, the superfluid picture, and the balanced constraint
-$\Tc\ket\Psi=-\Vc\ket\Psi$ with $\Tc$ as information flow and $\Vc$ as nearest-neighbor binding) is the author's. The
+The physical model (fermionic spinor atoms $\Lat$ and $\Rat$, bosonic molecules $\Mol=\Lat\Rat$, the superfluid picture, the balanced constraint
+$\Tc\ket\Psi=-\Vc\ket\Psi$ with $\Tc$ as information flow and $\Vc$ as nearest-neighbor binding, the tint property of the atoms and its gauging,
+and the smallest curvature-carrying configurations of four and eight atoms) is the author's. The
 derivations, the computer-algebra and numerical checks, the Lean~4 and Rocq formalizations, and the \LaTeX{} preparation
 were carried out with the assistance of an AI system (Anthropic's Claude). The author reviewed all derivations,
 code, and text, and takes full responsibility for the content. The companion Jupyter notebook and the Lean~4
@@ -2188,7 +2746,7 @@ interactive figures); it runs in a standard Jupyter installation and in JupyterL
 the slowest symbolic checks.
 
 \paragraph*{Lean file} (\texttt{MolecularWDW.lean}). The notebook also writes this file and, if a Lean~4 toolchain
-($\geq4.15$) is available, compiles it. It has no dependencies beyond Lean core; its header lists what is and is
+($\geq4.22$) is available, compiles it. It has no dependencies beyond Lean core; its header lists what is and is
 not proved, and its final section prints the axioms used by each main theorem.
 
 \paragraph*{Rocq file} (\texttt{MolecularWDW.v}). An independent formalization of the results in
@@ -2197,7 +2755,7 @@ if \texttt{coqc} is available, compiles it, and checks the output of \texttt{Pri
 
 \paragraph*{Reproducing the formal checks.} Without Lean and Rocq toolchains the notebook reports the two compile checks
 as skipped, and it can then certify only the static scans. The ancillary files therefore include \texttt{verify.sh}, which
-compiles both files and checks their axiom reports; a \texttt{Dockerfile} that provides Coq~8.18 and Lean~4.15; and a
+compiles both files and checks their axiom reports; a \texttt{Dockerfile} that provides Coq~8.18 and Lean~4.33; and a
 GitHub Actions workflow (\texttt{verify.yml}) that runs the same script, so that any reader can confirm the formal results
 independently.
 

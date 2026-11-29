@@ -56,6 +56,16 @@
        kernel computation with Gaussian-integer matrices;
   (22) cleared-denominator forms of the scalaron mass, Stelle masses, de Sitter
        entropy, Starobinsky potential and R^2 coefficient.
+  Namespaces TintCurvature and GravityModels (v7):
+  (23) Schur-Weyl dimension identities for two and four atoms of one handedness, the tint
+       thresholds of the curvature molecules (spin-1 pairs need N_t >= 2, spin-2 quartets
+       N_t >= 4, unique at N_t = 4), the 40 Weyl copies at N_t = 4, the curvature component
+       count, the odd parity of the partner exchange, and SU(4) dimension bookkeeping;
+  (24) the epsilon-delta identity and the Cauchy-Binet normalization (N_t = 4) of the
+       tint-invariant metric; anomaly bookkeeping for gauged tint;
+  (25) the quadratic-invariant reduction, the Stelle masses in the molecular basis, the
+       positivity selection rule, the f(R) de Sitter condition and scalaron mass, and the
+       static vacuum of the Starobinsky-plus-scalar model.
   Polynomial identities are proved over Int.  An identity between polynomials with
   integer coefficients that holds for all integer arguments is an identity of
   polynomials, and therefore holds in every commutative ring, R and C included.
@@ -75,7 +85,7 @@
     is a polynomial identity proved without division, so the identical proof
     goes through over any commutative ring (R or C) in a Mathlib port.
 
-  Build:  lean MolecularWDW.lean      (tested with Lean 4.15.0, core only)
+  Build:  lean MolecularWDW.lean      (Lean >= 4.22, core only; tested with Lean 4.33.0)
 -/
 
 namespace MolecularWDW
@@ -1122,6 +1132,110 @@ theorem scalaron_numerator_FL (xi Phi2 β R : Int) : ((1 - xi * Phi2) + 2 * β *
   simp only [Int.mul_comm, Int.mul_assoc, Int.mul_left_comm]; omega
 end FieldIdentities
 
+/-! ## 11a. Tint and curvature molecules (Secs. II G, II H, III F)
+    Lean >= 4.22: polynomial identities over Int by `grind` (core ring solver). -/
+namespace TintCurvature
+/-- `eq:schurweyl`, k = 2: spin-0 multiplicity N(N+1)/2 and spin-1 multiplicity N(N-1)/2 (times dimension 3)
+    add up to C(2N,2); cleared by 2. -/
+theorem two_atom_dims (n : Int) : n*(n+1) + 3*(n*(n-1)) = 2*n*(2*n-1) := by grind
+/-- Two molecules (2 left + 2 right atoms): sum over (j_L, j_R) of multiplicity x dimension = C(2N,2)^2; cleared by 4. -/
+theorem two_molecule_dims (n : Int) :
+    (n*(n+1))*(n*(n+1)) + 2*3*((n*(n+1))*(n*(n-1))) + 9*((n*(n-1))*(n*(n-1)))
+      = (2*n*(2*n-1))*(2*n*(2*n-1)) := by grind
+/-- `eq:schurweyl`, k = 4: spin 2 (dim 5) x C(N,4), spin 1 (dim 3) x N(N+1)(N-1)(N-2)/8,
+    spin 0 (dim 1) x N^2(N+1)(N-1)/12 add up to C(2N,4); cleared by 24. -/
+theorem four_atom_dims (n : Int) :
+    (2*n)*(2*n-1)*(2*n-2)*(2*n-3)
+      = 5*(n*(n-1)*(n-2)*(n-3)) + 9*(n*(n+1)*(n-1)*(n-2)) + 2*(n*n*(n+1)*(n-1)) := by grind
+/-- `prop:curvmol`(a): spin-1 pairs (multiplicity N(N-1)/2) need N >= 2. -/
+theorem spin1_needs_two_tints : ∀ n : Nat, n < 2 → n*(n-1) = 0 := by decide
+theorem spin1_present (n : Nat) (h : 2 ≤ n) : 0 < n*(n-1) := Nat.mul_pos (by omega) (by omega)
+/-- `prop:curvmol`(b): spin-2 quartets (multiplicity C(N,4)) need N >= 4 and are unique at N = 4. -/
+theorem spin2_needs_four_tints : ∀ n : Nat, n < 4 → n*(n-1)*(n-2)*(n-3) = 0 := by decide
+theorem spin2_present (n : Nat) (h : 4 ≤ n) : 0 < n*(n-1)*(n-2)*(n-3) :=
+  Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)) (by omega)
+theorem spin2_unique_at_four : 4*(4-1)*(4-2)*(4-3) = 24 := by decide
+/-- `prop:curvmol`(c): at N = 4, 1 quartet x 20 spin-0 states of the other species, and its mirror: 40 copies. -/
+theorem weyl_copies_at_four : 2 * ((4*3*2*1)/24 * ((4*4*(4*4-1))/12)) = 40 := by decide
+/-- `eq:curvdict`: 20 = 2*5 (Weyl) + 9 (traceless Ricci) + 1 (scalar) curvature components. -/
+theorem riemann_components : 4*4*(4*4-1)/12 = 20 := by decide
+theorem spinor_split : 2*5 + 9 + 1 = 20 ∧ 4*(4+1)/2 = 9 + 1 := by decide
+/-- Partner exchange X_ab X_cd -> X_ad X_cb is the permutation [0,3,2,1] of the atom slots: odd. -/
+def inversions : List Nat → Nat
+  | [] => 0
+  | x :: xs => (xs.filter (· < x)).length + inversions xs
+theorem exchange_is_odd : inversions [0,3,2,1] = 3 ∧ inversions [0,3,2,1] % 2 = 1 := by decide
+/-- `prop:tintcontent`, `prop:weylstring`: SU(4) dimension bookkeeping. [1,1] = 6, [2] = 10, [1^4] = 1, [2,2] = 20';
+    6x6 = 1+15+20', 10x10 = 20'+45+35, 10x10bar = 1+15+84, 6x10bar = 15+45, 20'x20' = 1+15+20'+84+175+105.
+    These check dimensions only; the decompositions are computed in the notebook. -/
+theorem tint_dims_at_four :
+    4*3/2 = 6 ∧ 4*5/2 = 10 ∧ 4*3*2*1/24 = 1 ∧ 4*4*(4*4-1)/12 = 20 ∧
+    6*6 = 1+15+20 ∧ 10*10 = 20+45+35 ∧ 10*10 = 1+15+84 ∧ 6*10 = 15+45 ∧
+    20*20 = 1+15+20+84+175+105 := by decide
+/-- `prop:tintmetric` at N_t = 2: eps^{ab} eps^{cd} = delta^{ac} delta^{bd} - delta^{ad} delta^{bc}. -/
+def eps2 : Fin 2 → Fin 2 → Int
+  | 0, 1 => 1
+  | 1, 0 => -1
+  | _, _ => 0
+def del2 (a b : Fin 2) : Int := if a = b then 1 else 0
+theorem eps_delta_identity :
+    ∀ a b c d : Fin 2, eps2 a b * eps2 c d = del2 a c * del2 b d - del2 a d * del2 b c := by decide
+/-- `eq:tintmetric` normalization (Cauchy-Binet) at N_t = 4: det(sum_alpha lambda_alpha lambda_alpha^dagger)
+    = sum_{alpha<beta} |omega_{alpha beta}|^2, in real and imaginary parts (u = lambda^0, v = lambda^1). -/
+theorem tint_metric_norm (ur0 ui0 vr0 vi0 ur1 ui1 vr1 vi1 ur2 ui2 vr2 vi2 ur3 ui3 vr3 vi3 : Int) :
+  (ui0^2 + ui1^2 + ui2^2 + ui3^2 + ur0^2 + ur1^2 + ur2^2 + ur3^2)*(vi0^2 + vi1^2 + vi2^2 + vi3^2 + vr0^2 + vr1^2 + vr2^2 + vr3^2) - (ui0*vi0 + ui1*vi1 + ui2*vi2 + ui3*vi3 + ur0*vr0 + ur1*vr1 + ur2*vr2 + ur3*vr3)^2 - (ui0*vr0 + ui1*vr1 + ui2*vr2 + ui3*vr3 - ur0*vi0 - ur1*vi1 - ur2*vi2 - ur3*vi3)^2 = (-ui0*vi1 + ui1*vi0 + ur0*vr1 - ur1*vr0)^2 + (-ui0*vi2 + ui2*vi0 + ur0*vr2 - ur2*vr0)^2 + (-ui0*vi3 + ui3*vi0 + ur0*vr3 - ur3*vr0)^2 + (ui0*vr1 - ui1*vr0 + ur0*vi1 - ur1*vi0)^2 + (ui0*vr2 - ui2*vr0 + ur0*vi2 - ur2*vi0)^2 + (ui0*vr3 - ui3*vr0 + ur0*vi3 - ur3*vi0)^2 + (-ui1*vi2 + ui2*vi1 + ur1*vr2 - ur2*vr1)^2 + (-ui1*vi3 + ui3*vi1 + ur1*vr3 - ur3*vr1)^2 + (ui1*vr2 - ui2*vr1 + ur1*vi2 - ur2*vi1)^2 + (ui1*vr3 - ui3*vr1 + ur1*vi3 - ur3*vi1)^2 + (-ui2*vi3 + ui3*vi2 + ur2*vr3 - ur3*vr2)^2 + (ui2*vr3 - ui3*vr2 + ur2*vi3 - ur3*vi2)^2 := by grind
+/-- Sec. III F anomaly bookkeeping with A(4) = 1, A(4bar) = -1: content {4,4} gives 2, {4,4bar} gives 0;
+    U(1) charges in left-handed form: 4*1 + 4*1 = 8 versus 4*1 + 4*(-1) = 0. -/
+theorem tint_anomaly_counts :
+    (1:Int) + 1 = 2 ∧ (1:Int) + (-1) = 0 ∧ 4*(1:Int) + 4*1 = 8 ∧ 4*(1:Int) + 4*(-1) = 0 := by decide
+end TintCurvature
+
+/-! ## 11b. Gravity models (Sec. X) -/
+namespace GravityModels
+/-- With 6E = 6C^2 - 12S^2 + R^2 (Euler density), k0 R^2 + k1 S^2 + k2 C^2
+    = (k0 + k1/12) R^2 + (k2 + k1/2) C^2 - (k1/2) E; cleared by 12. -/
+theorem quad_reduction (k0 k1 k2 R2 S2 C2 : Int) :
+    12*(k0*R2 + k1*S2 + k2*C2)
+      = (12*k0 + k1)*R2 + (6*k1 + 12*k2)*C2 - k1*(6*C2 - 12*S2 + R2) := by grind
+/-- Molecular basis -> R + a R^2 + b Ric^2 (12a = 12k0 - 3k1 - 8k2, b = k1 + 2k2): 12(3a + b) = 36k0 + 3k1,
+    i.e. m0^2 = 1/(2(3a+b)) = 2/(12k0+k1) and m2^2 = -1/b = -1/(k1+2k2). -/
+theorem stelle_molecular (k0 k1 k2 a12 b : Int)
+    (ha : a12 = 12*k0 - 3*k1 - 8*k2) (hb : b = k1 + 2*k2) :
+    3*a12 + 12*b = 36*k0 + 3*k1 := by omega
+/-- `prop:stelle` in the molecular basis: k0 = c/3, k1 = 0, k2 = 2c give 12k0 + k1 = 4c and k1 + 2k2 = 4c,
+    so m0^2 = 1/(2c) and m2^2 = -1/(4c). -/
+theorem stelle_paper_case (c k0 k1 k2 : Int) (h0 : 3*k0 = c) (h1 : k1 = 0) (h2 : k2 = 2*c) :
+    12*k0 + k1 = 4*c ∧ k1 + 2*k2 = 4*c := by omega
+/-- `prop:positivity`: q = a R^2 + b S^2 + c C^2 + d CC~ >= 0 for all values (S^2, C^2, CC~ take every value
+    independently at R = 0, checked in the notebook) forces b = c = d = 0 and a >= 0. -/
+theorem positivity_forces_R2 (a b c d : Int)
+    (h : ∀ r s w p : Int, 0 ≤ a*(r*r) + b*s + c*w + d*p) :
+    b = 0 ∧ c = 0 ∧ d = 0 ∧ 0 ≤ a := by
+  have h1 := h 0 1 0 0
+  have h2 := h 0 (-1) 0 0
+  have h3 := h 0 0 1 0
+  have h4 := h 0 0 (-1) 0
+  have h5 := h 0 0 0 1
+  have h6 := h 0 0 0 (-1)
+  have h7 := h 1 0 0 0
+  simp at h1 h2 h3 h4 h5 h6 h7
+  omega
+/-- f(R) = R - 2 Lambda + beta R^2: vacuum trace f'R - 2f = 4 Lambda - R. -/
+theorem fR_dS_condition (R L β : Int) : (1 + 2*β*R)*R - 2*(R - 2*L + β*R*R) = 4*L - R := by grind
+/-- Scalaron numerator f' - R f'' at Rbar = 4 Lambda equals 1, so m_f^2 = 1/(6 beta), independent of Lambda. -/
+theorem fR_scalaron_at_dS (L β : Int) : (1 + 2*β*(4*L)) - (4*L)*(2*β) = 1 := by grind
+/-- Pure c R^2: f'R - 2f vanishes identically (de Sitter of every radius). -/
+theorem pure_R2_scale_free (R c : Int) : (2*c*R)*R - 2*(c*R*R) = 0 := by grind
+/-- Starobinsky-plus-scalar model, constant R and phi (P = phi^2): trace f'R - 2f + 2 m^2 P = 0 and m^2 = -xi R
+    together are equivalent to R (1 + xi P) = 4 Lambda. -/
+theorem emri_static_vacuum (R L β ξ P m2 : Int) (hm : m2 = -(ξ*R)) :
+    ((1 + 2*β*R - ξ*P)*R - 2*(R - 2*L + β*R*R - ξ*R*P) + 2*m2*P = 0) ↔ R*(1 + ξ*P) = 4*L := by
+  subst hm
+  constructor
+  · intro h; grind
+  · intro h; grind
+end GravityModels
+
 /-! ## 12. Audit: no `sorry`, only Lean's standard axioms -/
 #print axioms MolecularWDW.car_c
 #print axioms MolecularWDW.car_d
@@ -1168,3 +1282,27 @@ end FieldIdentities
 #print axioms FieldIdentities.desitter_entropy_cleared
 #print axioms FieldIdentities.R2_coefficient_cleared
 #print axioms FieldIdentities.starobinsky_cleared
+#print axioms TintCurvature.two_atom_dims
+#print axioms TintCurvature.two_molecule_dims
+#print axioms TintCurvature.four_atom_dims
+#print axioms TintCurvature.spin1_needs_two_tints
+#print axioms TintCurvature.spin1_present
+#print axioms TintCurvature.spin2_needs_four_tints
+#print axioms TintCurvature.spin2_present
+#print axioms TintCurvature.spin2_unique_at_four
+#print axioms TintCurvature.weyl_copies_at_four
+#print axioms TintCurvature.riemann_components
+#print axioms TintCurvature.spinor_split
+#print axioms TintCurvature.exchange_is_odd
+#print axioms TintCurvature.tint_dims_at_four
+#print axioms TintCurvature.eps_delta_identity
+#print axioms TintCurvature.tint_metric_norm
+#print axioms TintCurvature.tint_anomaly_counts
+#print axioms GravityModels.quad_reduction
+#print axioms GravityModels.stelle_molecular
+#print axioms GravityModels.stelle_paper_case
+#print axioms GravityModels.positivity_forces_R2
+#print axioms GravityModels.fR_dS_condition
+#print axioms GravityModels.fR_scalaron_at_dS
+#print axioms GravityModels.pure_R2_scale_free
+#print axioms GravityModels.emri_static_vacuum
