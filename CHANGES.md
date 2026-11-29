@@ -1,3 +1,24 @@
+# Changes in v7.1 (Nov 29, 2026)
+
+Layout and submission fixes only; no numbered result, equation, or proposition changed.
+
+- **Tables VII and VIII (formal results and claim status) split into two parts.** In v7.0 both tables were taller than
+  the page and ran off the bottom: Table VIII lost its last six rows (shadow dictionary, Standard-Model coupling,
+  R^2 inflaton, predictions P6-P8, positivity, model compatibility), and the end of Table VII's last row (part of the
+  GravityModels theorem list) was cut. Each now continues on a second page
+  under the same number, marked "(Continued.)", so table numbering is unchanged. The paper is now 37 pages.
+- **array package loaded at its 2016 version** (`\usepackage{array}[=2016-10-06]`, placed before dcolumn).
+  arXiv advises this for REVTeX under TeX Live 2025. Under TeX Live 2023 the output is pixel-identical.
+- **Empty acknowledgments section and the two author-note comments removed**, so no blank ACKNOWLEDGMENTS heading
+  appears. The research-methods paragraph is unchanged; the author should confirm it describes how the work was done.
+- **References.** DOI added for SPHEREx (ApJ 999, 139; 10.3847/1538-4357/ae2be2) and volume 112 for Bianchi and
+  Gamonal (PRD). The notebook's reference list was updated to match.
+- **Cleaner build log (v7.1.1).** `\texorpdfstring` in the title and four section headings removes the nine hyperref
+  "Token not allowed in a PDF string" warnings; PDF title and author metadata set; `\qquad` → `\quad` in Eqs. (28) and
+  (29) removes the two 1-pt overfull boxes. The only remaining LaTeX warning is REVTeX's standard nameref note.
+- **arXiv package.** `molecular_spacetime_arxiv_v7.1.1.tar.gz` holds the source with comments stripped, the .bbl, five
+  figures, and `anc/` (notebook, Lean and Rocq files, verify.sh, Dockerfile, verify.yml, README, requirements).
+
 # Changes in v7.0 (Nov 29, 2026)
 
 Numbers refer to v7.0. Because new propositions, equations, tables, and references are inserted from Sec. II G on,
@@ -97,4 +118,5 @@ numerical, 71 Lean, 69 Rocq), run time about 2.5 minutes with both proof assista
 - Sec. X notes that on the static branch Λ_eff = Λ/(1 + ξφ̄²), whereas the EMRI manuscript quotes Λ(1 + 2ξΦ₀²); the
   difference is O(10⁻⁴) and does not affect its predictions, but the expression should be re-derived there.
 - PPN preferred-frame bounds are cited (Will 2014) without numbers, which could not be re-verified here.
-- The research-methods and acknowledgments TODOs in the LaTeX are unchanged.
+- The research-methods and acknowledgments TODOs in the LaTeX are unchanged. (v7.1: the TODO comments and the empty
+  acknowledgments section were removed; the research-methods paragraph still needs the author's confirmation.)

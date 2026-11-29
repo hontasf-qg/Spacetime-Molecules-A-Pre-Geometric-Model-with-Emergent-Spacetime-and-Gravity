@@ -13,17 +13,23 @@
 %%  as a gauge symmetry (Secs. II G, III F); curvature molecules (Sec. II H); the
 %%  Weinberg--Witten theorem (Sec. I C); gravity models and their observational tests
 %%  (Sec. X). Proposition, equation, table and reference numbers after Sec. II F shift.
+%%  v7.1 (Nov 29, 2026): Tables VII and VIII split into two parts (they overflowed the page);
+%%  array package loaded at its 2016 version for TeX Live 2025; empty acknowledgments removed;
+%%  SPHEREx DOI added; \texorpdfstring in the title and four headings (PDF bookmarks);
+%%  PDF title/author metadata; two equations no longer overrun the column by 1 pt.
+%%  No numbered result changed.
 %% ======================================================================
 % Lines of the form %NB:<id> mark where the companion notebook (anc/) inserts its verification cells.
 \documentclass[reprint,aps,prd,amsmath,amssymb,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
 
+\usepackage{array}[=2016-10-06]% older array: avoids a REVTeX/array conflict in TeX Live 2025
 \usepackage{graphicx}
 \usepackage{dcolumn}
 \usepackage{bm}
 \usepackage{amsthm}
 \usepackage{booktabs}
-\usepackage{array}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Spacetime Molecules: An Exactly Solvable Pre-geometric Wheeler-DeWitt Model with Fermionic Spinor Atoms and Emergent Lorentzian Geometry},pdfauthor={Hontas F. Farmer}}
 \renewcommand\labelitemi{$\bullet$}  % math bullet (Type 1 font)
 
 %% ---------- theorem environments --------------------------------------
@@ -57,7 +63,7 @@
 
 \begin{document}
 
-\title{Spacetime Molecules: An Exactly Solvable Pre-geometric Wheeler--DeWitt Model\\
+\title{Spacetime Molecules: An Exactly Solvable Pre-geometric Wheeler--DeWitt Model\texorpdfstring{\\}{ }
 with Fermionic Spinor Atoms and Emergent Lorentzian Geometry}
 
 \author{Hontas F. Farmer}
@@ -473,7 +479,7 @@ Lorentz transformation, right atoms only the anti-self-dual half~\cite{PenroseRi
 Equation~\eqref{eq:Stheta} is verified at the group level in the companion notebook.
 %NB:lorentz
 
-\subsection{Two molecules on a patch: the conformal mode and the $(1,1)$ representation}
+\subsection{Two molecules on a patch: the conformal mode and the \texorpdfstring{$(1,1)$}{(1,1)} representation}
 
 The atoms are fermions (Sec.~\ref{sec:wdw}): one quantum of $a_A$ is a spin-$\tfrac12$ state, and for a single tint
 $a^\dagger_Aa^\dagger_B$ is antisymmetric in $A$ and $B$.
@@ -1057,7 +1063,7 @@ molecular states form $(\mathbb C^2)^{\otimes\Omega}$, a reducible representatio
 spin-$\Omega/2$ component.
 (b) The normalized states $\ket n\propto(S^+)^n\ket0$ satisfy
 \begin{equation}
-\langle n+1|B^\dagger|n\rangle=\sqrt{n+1}\,\sqrt{1-n/\Omega},\qquad [B,B^\dagger]=1-2\hat n/\Omega
+\langle n+1|B^\dagger|n\rangle=\sqrt{n+1}\,\sqrt{1-n/\Omega},\quad [B,B^\dagger]=1-2\hat n/\Omega
 \label{eq:oscillator}
 \end{equation}
 on molecular states. For $n\ll\Omega$, $B$ is an ordinary harmonic-oscillator ladder operator; the correction of relative
@@ -1091,7 +1097,7 @@ vector (Proposition~\ref{prop:null}).
 For any complex $u,v$, the state
 \begin{equation}
 \ket{\Psi_\ell}=\big(u+v\,\Mol^\dagger_{\hat\ell}\big)\ket0,
-\qquad \Mol^\dagger_{\hat\ell}=\hat\ell^{AA'}a^\dagger_Ab^\dagger_{A'}=(\hat\xi\cdot a^\dagger)(\bar{\hat\xi}\cdot b^\dagger) ,
+\quad \Mol^\dagger_{\hat\ell}=\hat\ell^{AA'}a^\dagger_Ab^\dagger_{A'}=(\hat\xi\cdot a^\dagger)(\bar{\hat\xi}\cdot b^\dagger) ,
 \label{eq:coherent}
 \end{equation}
 satisfies (i) $\Hc\ket{\Psi_\ell}=0$; (ii) $(\Mol^\dagger_{\hat\ell})^2=0$ and $\langle a_A\rangle=\langle b_{A'}\rangle=0$; and
@@ -1444,7 +1450,7 @@ $\Lambda_p-\one$. It is the first of the functionals compared in Secs.~\ref{sec:
 and~\ref{sec:dynamics}.
 %NB:palatini
 
-\subsection{Curvature in the spectrum of $\Tc$}
+\subsection{Curvature in the spectrum of \texorpdfstring{$\Tc$}{T}}
 \label{sec:spectral}
 
 The transporters enter the constraint only through $\Tc$. Curvature is therefore visible in the spectral
@@ -1494,7 +1500,7 @@ $2-2\cos(\theta/8)$ (Proposition~\ref{prop:spectral}). Reproduced in the compani
 \end{figure}
 %NB:spectral
 
-\subsection{Quadratic functionals built from $\Tc$ and the molecules}
+\subsection{Quadratic functionals built from \texorpdfstring{$\Tc$}{T} and the molecules}
 \label{sec:quadratic}
 
 The pre-geometry supplies two ingredients for gravitational functionals: the plaquette holonomies
@@ -2171,6 +2177,18 @@ Rocq forms are stated over $\mathbb{R}$.}
 \parbox[t]{0.36\textwidth}{\raggedright no-go, Thm.~\ref{thm:nogo} (expectation form)\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{no\_go}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{no\_go}\strut} \\
 \parbox[t]{0.36\textwidth}{\raggedright scale freedom, Prop.~\ref{prop:scale}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{kernel\_scale}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{kernel\_scale}\strut} \\
 \parbox[t]{0.36\textwidth}{\raggedright Stelle channel alone is unstable, Prop.~\ref{prop:stelle}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{stelle\_channel\_tachyon}, \texttt{stelle\_bases\_agree}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{stelle\_channel\_tachyon}, \texttt{stelle\_masses}, \texttt{stelle\_no\_stable\_c}\strut} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table*}[t]
+\addtocounter{table}{-1}
+\renewcommand{\theHtable}{\arabic{table}b}
+\caption{(\emph{Continued.}) Results formalized in both proof assistants.}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+\parbox[t]{0.36\textwidth}{\raggedright Result\strut} & \parbox[t]{0.30\textwidth}{\raggedright Lean 4 theorem\strut} & \parbox[t]{0.30\textwidth}{\raggedright Rocq theorem\strut} \\
+\hline
 \parbox[t]{0.36\textwidth}{\raggedright Eq.~\eqref{eq:etaeps}; $\det\Mol=-\tfrac12\eta(\Mol,\Mol)$\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{eta\_from\_pairing}, \texttt{det\_is\_minus\_eta}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{eta\_from\_pairing}, \texttt{det\_is\_minus\_eta}\strut} \\
 \parbox[t]{0.36\textwidth}{\raggedright single molecules are null, Prop.~\ref{prop:null}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{single\_molecule\_null}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{single\_molecule\_null}\strut} \\
 \parbox[t]{0.36\textwidth}{\raggedright dyad identity (App.~\ref{app:spinors}); Prop.~\ref{prop:tetrad} in spinor form\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{dyad\_identity}, \texttt{tetrad\_metric\_spinor}\strut} & \parbox[t]{0.30\textwidth}{\raggedright \texttt{dyad\_identity}, \texttt{tetrad\_metric\_spinor}\strut} \\
@@ -2260,6 +2278,18 @@ formal verifications (Sec.~\ref{sec:lean} and Table~\ref{tab:formal}).}
 \parbox[t]{0.52\textwidth}{\raggedright BCS-type condensates solve the constraint\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:condensate}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical; Lean; Rocq\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright A condensate compatible with every connection\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:blind}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Molecular field equation $[\bar h,\pi]=0$\strut} & \parbox[t]{0.17\textwidth}{\raggedright Prop.~\ref{prop:fieldeq}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical; Lean, Rocq (normal modes)\strut} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table*}[t]
+\addtocounter{table}{-1}
+\renewcommand{\theHtable}{\arabic{table}b}
+\caption{(\emph{Continued.}) Status of the claims in this paper.}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+\parbox[t]{0.52\textwidth}{\raggedright Claim\strut} & \parbox[t]{0.17\textwidth}{\raggedright Where\strut} & \parbox[t]{0.25\textwidth}{\raggedright Status\strut} \\
+\hline
 \parbox[t]{0.52\textwidth}{\raggedright Site-local order parameter is covariantly constant; timelike normal for generic curvature\strut} & \parbox[t]{0.17\textwidth}{\raggedright Cor.~\ref{cor:sitelocal}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved; numerical\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Closure defect $=$ torsion; holonomy $=$ curvature\strut} & \parbox[t]{0.17\textwidth}{\raggedright Eqs.~\eqref{eq:closure}, \eqref{eq:holonomy_curvature}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Proved (BCH); numerical (Fig.~\ref{fig:cartan})\strut} \\
 \parbox[t]{0.52\textwidth}{\raggedright Cartan equations for FLRW and Schwarzschild\strut} & \parbox[t]{0.17\textwidth}{\raggedright Table~\ref{tab:examples}\strut} & \parbox[t]{0.25\textwidth}{\raggedright Symbolic\strut} \\
@@ -2499,7 +2529,7 @@ by $1.27\times10^{-23}$\,eV~\cite{GWTC3TGR}; these null results should persist. 
 massive-black-hole signals, and its scalar-charge null tests should return zero. Observed gravitational waves imply $N_t\ge4$
 (Corollary~\ref{cor:ladder}).
 
-\subsection{$f(R)$ gravity}
+\subsection{\texorpdfstring{$f(R)$}{f(R)} gravity}
 
 $S=(16\pi G)^{-1}\int\dd^4x\sqrt{-g}\,f(R)$. Linearizing the trace equation $3\Box f'+f'R-2f=8\pi GT$ about a constant-curvature vacuum,
 $f'(\bar R)\bar R=2f(\bar R)$, gives a scalaron with $m_f^2=(f'-\bar Rf'')/3f''$ at $\bar R$, which reduces to Eq.~\eqref{eq:scalaron_mass}.
@@ -2690,7 +2720,6 @@ positivity selection rule (Proposition~\ref{prop:positivity}).
 \end{itemize}
 
 \section*{Research methods and data availability}
-%% TODO (author): edit this paragraph so that it accurately describes how the work was done.
 The physical model (fermionic spinor atoms $\Lat$ and $\Rat$, bosonic molecules $\Mol=\Lat\Rat$, the superfluid picture, the balanced constraint
 $\Tc\ket\Psi=-\Vc\ket\Psi$ with $\Tc$ as information flow and $\Vc$ as nearest-neighbor binding, the tint property of the atoms and its gauging,
 and the smallest curvature-carrying configurations of four and eight atoms) is the author's. The
@@ -2699,9 +2728,6 @@ were carried out with the assistance of an AI system (Anthropic's Claude). The a
 code, and text, and takes full responsibility for the content. The companion Jupyter notebook and the Lean~4
 and Rocq source files are available as ancillary files with the arXiv version of this paper.
 
-\begin{acknowledgments}
-%% TODO (author): add acknowledgments.
-\end{acknowledgments}
 
 \appendix
 

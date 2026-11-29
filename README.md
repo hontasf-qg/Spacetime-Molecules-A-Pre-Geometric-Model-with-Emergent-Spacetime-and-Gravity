@@ -29,7 +29,7 @@ Taken together, these results suggest a picture of spacetime as a molecular supe
 | File | Content |
 |---|---|
 | `molecular_spacetime_prd.tex`, `references.bib` | paper (REVTeX 4.2); compile with pdflatex → bibtex → pdflatex → pdflatex |
-| `molecular_spacetime_prd_v7.0.pdf` | compiled paper |
+| `molecular_spacetime_prd_v7.1.pdf` | compiled paper |
 | `molecular_spacetime_companion.ipynb` | companion notebook (same numbering as the paper; 304 checks: 42 symbolic, 122 numerical, 71 Lean, 69 Rocq) |
 | `MolecularWDW.lean` | Lean 4 formalization (core only; Lean ≥ 4.22, tested with 4.33.0) |
 | `MolecularWDW.v` | Rocq formalization (standard library; tested with Coq 8.18.0) |
