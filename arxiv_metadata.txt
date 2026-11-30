@@ -1,0 +1,24 @@
+arXiv METADATA FOR molecular_spacetime_arxiv.tar.gz  (plain ASCII; paste each field as is)
+
+TITLE
+Spacetime Molecules: Lorentzian Geometry and Massless Spin-2 Waves from Two Postulates on Fermionic Spinor Atoms
+
+AUTHORS
+Hontas F. Farmer
+
+ABSTRACT  (1870 of 1920 characters)
+We derive Lorentzian geometry and massless spin-2 waves from two postulates. (i) There is no ambient space: the degrees of freedom are fermionic two-component spinor "atoms" of two species, left-handed (/) and their right-handed mirror images ($\backslash$), on abstract patches with combinatorial adjacency, and physical states obey a local Wheeler-DeWitt constraint. (ii) Each atom carries an internal label, tint, gauged by a local $U(4)$. A pair $X=/\backslash$ is a bosonic molecule and a null vector, and the atoms fix the light cone at every patch, in every state, up to a conformal factor. Postulate (i) forces the constraint to be odd under the mirror map. For fixed $SU(2)$ links we solve it exactly: its solutions are molecular states and molecular condensates, and the zero-point energies of the two species cancel. The $U(1)$ factor of $U(4)$ forces the tetrad to enter as a pairing field, and Fermi statistics makes the smallest Weyl-curvature configuration an eight-atom molecule that requires at least four tints. Link holonomies reproduce the Cartan structure equations, and the second Bianchi identity follows from the cell structure alone. In the one-loop spectrum of the simplest symmetric Lagrangian the massless spin-2 modes are torsion waves. Requiring the links to close (be torsion free) fixes the connection from the tetrad and yields two massless geometric tensor modes on the light cone of the links; their effective action is the rotation-sector part of a curvature-squared action, with no Einstein term, so Newton's constant must still be induced. Positivity of the molecular energies selects $+\beta R^2$ among Lorentz-invariant quadratic actions. We state the conditions that observation places on the construction. The algebraic results are machine-checked in Rocq and Lean 4, and the calculations are reproduced in a companion notebook.
+
+COMMENTS
+15 pages, 2 figures, 7 tables. Ancillary files: companion Jupyter notebooks that reproduce the calculations, and Rocq and Lean 4 formalizations of the algebraic results
+
+PRIMARY CATEGORY
+gr-qc
+
+CROSS-LIST (optional)
+hep-th
+
+UPLOAD NOTES
+- Top-level file: molecular_spacetime.tex; compiler pdflatex; the .bbl is included.
+- List the files in anc/ as ancillary files.
+- Before upload, add anc/spacetime_molecules_II_companion.ipynb (the dynamics notebook) and run anc/verify.sh with Lean >= 4.22.
