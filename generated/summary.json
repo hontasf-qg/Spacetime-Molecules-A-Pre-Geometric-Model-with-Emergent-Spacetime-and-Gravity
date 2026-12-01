@@ -1,0 +1,819 @@
+{
+ "mode": "FULL",
+ "runtime_s": 601.0,
+ "seed": 20261201,
+ "counts": {
+  "PASS": 112
+ },
+ "by_kind": {
+  "EXACT": {
+   "PASS": 23
+  },
+  "NUM": {
+   "PASS": 51
+  },
+  "REGR": {
+   "PASS": 11
+  },
+  "REPRO": {
+   "PASS": 10
+  },
+  "SYM": {
+   "PASS": 9
+  },
+  "FORMAL": {
+   "PASS": 8
+  }
+ },
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "sympy": "1.14.0",
+ "matplotlib": "3.11.2",
+ "checks": [
+  {
+   "id": "N1.1a",
+   "kind": "EXACT",
+   "claim": "Jordan-Wigner matrices satisfy the CAR",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.1b",
+   "kind": "EXACT",
+   "claim": "Jordan-Wigner matrices are real (K fixes a and a^dagger)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.2a",
+   "kind": "NUM",
+   "claim": "S a S^dag = b, S b S^dag = a, S unitary and real",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.2b",
+   "kind": "NUM",
+   "claim": "antiunitary mirror: Theta H Theta^-1 = -H for c_R = -c_L",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.2c",
+   "kind": "REGR",
+   "claim": "the unitary swap alone does NOT give -H when h is complex (non-trivial link)",
+   "status": "PASS",
+   "detail": "|S H S^dag + H|_max = 0.584"
+  },
+  {
+   "id": "N1.2d",
+   "kind": "EXACT",
+   "claim": "Theta^2 = S conj(S) = S^2 = 1",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.2e",
+   "kind": "NUM",
+   "claim": "H self-adjoint; ker H is mapped to itself by Theta (2 patches, 36 states)",
+   "status": "PASS",
+   "detail": "dim ker = 36, residual 4.8e-14"
+  },
+  {
+   "id": "N1.3a",
+   "kind": "EXACT",
+   "claim": "same-sign coefficients: kernel = vacuum only",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.3b",
+   "kind": "EXACT",
+   "claim": "opposite signs with |c_R| != |c_L| at a resonance: non-vacuum kernel exists but is NOT mirror invariant",
+   "status": "PASS",
+   "detail": "dim 3, of which 2 have no mirror partner in the kernel"
+  },
+  {
+   "id": "N1.3c",
+   "kind": "EXACT",
+   "claim": "c_R = -c_L: non-vacuum kernel, mirror invariant",
+   "status": "PASS",
+   "detail": "dim 8"
+  },
+  {
+   "id": "N1.3d",
+   "kind": "EXACT",
+   "claim": "scan of 50 coefficient pairs: non-vacuum AND mirror-invariant kernel occurs only for c_R = -c_L",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.3e",
+   "kind": "REGR",
+   "claim": "counterexample: H_+ = (N_L - N_R)^2 is mirror EVEN with a non-trivial mirror-invariant kernel",
+   "status": "PASS",
+   "detail": "dim ker = 70"
+  },
+  {
+   "id": "N1.3f",
+   "kind": "REGR",
+   "claim": "counterexample: H^2 is mirror even and has the same kernel as the mirror-odd H",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.4a",
+   "kind": "NUM",
+   "claim": "connection Laplacian: 0 <= Delta_W <= 2 z_max on 40 random graphs with random SU(2) x U(N_t) links",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.4b",
+   "kind": "NUM",
+   "claim": "gauge covariance h[W^g] = G h[W] G^dag (local SU(2) x U(2))",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.4c",
+   "kind": "EXACT",
+   "claim": "a boost g in SL(2,C) violates the CAR on the Fock space: g g^dag != 1, det g = 1",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.4d",
+   "kind": "EXACT",
+   "claim": "only the unitary subgroup SU(2) preserves the CAR (g g^dag = 1)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.4e",
+   "kind": "NUM",
+   "claim": "SU(2) links: every level of h is a Kramers doublet (two graphs)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N1.4f",
+   "kind": "REGR",
+   "claim": "generic U(N_t) tint links (already the U(1) phases at N_t = 1) lift every Kramers doublet",
+   "status": "PASS",
+   "detail": "smallest level spacing: N_t=1: 7.4e-02, N_t=2: 2.2e-02, N_t=4: 6.4e-03"
+  },
+  {
+   "id": "N2.1a",
+   "kind": "REGR",
+   "claim": "counterexample: levels (1,2), multiplicity 2: 44 kernel states, 36 balanced, 8 unbalanced (three methods agree)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N2.1b",
+   "kind": "REGR",
+   "claim": "the old {-1,0,1} independence holds for these levels although the kernel is not the molecular space",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N2.1c",
+   "kind": "EXACT",
+   "claim": "57 random integer spectra (incl. empty-level, resonant, degenerate cases): three counts agree; prod C(2g,g) exactly when bounded-nonresonant",
+   "status": "PASS",
+   "detail": "5 resonant cases"
+  },
+  {
+   "id": "N2.1d",
+   "kind": "EXACT",
+   "claim": "empty system: dim ker = 1 (vacuum)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N2.2a",
+   "kind": "EXACT",
+   "claim": "g = 2: X11 X22 |0> = - X12 X21 |0> (linear dependency of composite pairs)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N2.2b",
+   "kind": "EXACT",
+   "claim": "cross-mode pair c1^dag d2^dag |0> is physical (per-level, not per-mode, balance)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N2.2c",
+   "kind": "EXACT",
+   "claim": "one-level kernel (g = 2) has dim C(4,2) = 6, spanned by 1, the 4 pairs and one 4-atom state",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N2.3a",
+   "kind": "REPRO",
+   "claim": "four-patch graph of the earlier draft (N_t = 1): 1296 = 6^4 kernel states (constraint kernel, not the gauge-invariant count)",
+   "status": "PASS",
+   "detail": "smallest nonzero |E_L - E_R| = 2.97e-02; min bounded combination 2.97e-02"
+  },
+  {
+   "id": "N2.3b",
+   "kind": "NUM",
+   "claim": "matrix nullspaces in the sectors N_L = N_R = 0,1,2: 1, 16, 100 states, with a clear spectral gap",
+   "status": "PASS",
+   "detail": "gaps ['2.50e-01', '8.44e-02']"
+  },
+  {
+   "id": "N2.3c",
+   "kind": "NUM",
+   "claim": "unbalanced sector N_L = 1, N_R = 0 has no physical state",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N2.3d",
+   "kind": "NUM",
+   "claim": "near-resonant spectrum: count is 36 until delta falls below the tolerance, then 44; the gap closes linearly in delta",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.1a",
+   "kind": "SYM",
+   "claim": "eta(X,Y) = -eps_AB eps_A'B' X^AA' Y^BB'  and  det X = -eta(X,X)/2",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.1b",
+   "kind": "NUM",
+   "claim": "M^ab - T^a T^b = Omega^2 eta^ab with Omega^2 = sum |omega_ab|^2, T future timelike (N_t = 1,2,3,4,6)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.1c",
+   "kind": "NUM",
+   "claim": "rank deficiency: parallel atoms give Omega^2 = 0 and a null T (metric degenerate)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.2a",
+   "kind": "EXACT",
+   "claim": "operator identity eta_ab N^a N^b = 2 N^0 - 8 n_up n_dn (CAR, one patch, one tint)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.2b",
+   "kind": "REGR",
+   "claim": "single atom: N.N = +2, so a classical null identity does not hold as an operator identity",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.2c",
+   "kind": "EXACT",
+   "claim": "operator determinant: X00 X11 - X01 X10 = -1/2 (eps a a)(eps b b), vanishing on states with <= 1 atom of a species",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.2d",
+   "kind": "NUM",
+   "claim": "one-point function of the bond bilinear vanishes in a number eigenstate; the one-body density is the rank-1 dyad xi xi^dag",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.3a",
+   "kind": "NUM",
+   "claim": "four left atoms at N_t = 4: 70 = 5 x (spin 2, SU(4) singlet) + 3 x 15 (spin 1) + 1 x 20' (spin 0)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.3b",
+   "kind": "EXACT",
+   "claim": "the spin-2 four-atom state carries U(1) charge n = 4: an SU(4) singlet but not a U(4) singlet",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.3c",
+   "kind": "EXACT",
+   "claim": "70 = 5*1 + 3*15 + 1*20 and C(N_t,4) = 0,0,0,1,5,15 for N_t = 1..6",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.4a",
+   "kind": "NUM",
+   "claim": "every on-site U(N_t) singlet state has j_L = j_R (N_t = 1,2,3, full patch Fock space)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N3.4b",
+   "kind": "EXACT",
+   "claim": "number of on-site tint singlets = sum over 2 x N_t diagrams of (2j+1)^2 (dual Cauchy + Schur)",
+   "status": "PASS",
+   "detail": "{1: (6, 6), 2: (20, 20), 3: (50, 50)}"
+  },
+  {
+   "id": "N3.4c",
+   "kind": "EXACT",
+   "claim": "maximal on-site singlet content is (N_t/2, N_t/2); (2,2) first appears at N_t = 4, but (2,0) never",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.1a",
+   "kind": "NUM",
+   "claim": "edge, N_t = 1: the link Casimir is mirror even; the paired kernel is lifted for g != 0 except ker H_atom & ker C_2",
+   "status": "PASS",
+   "detail": "10 -> 5"
+  },
+  {
+   "id": "N4.1b",
+   "kind": "NUM",
+   "claim": "edge, N_t = 2 (SU(2) x U(2)): same structure, joint kernel = ker H_atom & ker C_2 for generic g",
+   "status": "PASS",
+   "detail": "72 -> 9"
+  },
+  {
+   "id": "N4.2a",
+   "kind": "NUM",
+   "claim": "minimal U(1) loop: the joint constraint has no exact kernel for generic g at any cutoff (no stable physical states on this finite graph)",
+   "status": "PASS",
+   "detail": "min |eig| 9.3e-03, 3.4e-03, 8.9e-04, 7.1e-03, 8.5e-03, 5.8e-03"
+  },
+  {
+   "id": "N4.3a",
+   "kind": "NUM",
+   "claim": "with U(N_t): a^dag M b (chirality-mixing hopping) has no invariant coupling; one hopping and one pairing invariant (N_t = 1..4)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.3b",
+   "kind": "NUM",
+   "claim": "without the central U(1), chirality mixing is allowed at N_t = 1, 2 (pseudoreal), forbidden at N_t = 3, 4",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.3c",
+   "kind": "REPRO",
+   "claim": "interaction table reproduced: none 36 (odd), unoriented binding 8 (even), oriented binding 30 (odd), density-density 30 (odd)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.3d",
+   "kind": "REGR",
+   "claim": "[hbar,P] = 0 is sufficient, not necessary: a non-commuting oriented bond pairing field keeps physical states",
+   "status": "PASS",
+   "detail": "18 states"
+  },
+  {
+   "id": "N4.3e",
+   "kind": "NUM",
+   "claim": "a generic (non-Lorentz-structured) complex pairing matrix removes every physical state",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.3f",
+   "kind": "NUM",
+   "claim": "one patch: tint- AND spin-singlet physical states number C(N_t+2,2) = 3, 6, 10 (15 at N_t = 4 by the same count)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.4a",
+   "kind": "NUM",
+   "claim": "pair correlator restricted to the physical states (sectors with 16 and 100 states) takes both signs: its value is a choice of state; U(1)_M commutes with H",
+   "status": "PASS",
+   "detail": "m=1: [-0.577, 1.091]; m=2: [-0.861, 1.812]"
+  },
+  {
+   "id": "N4.4b",
+   "kind": "NUM",
+   "claim": "molecule-phase twist through the loop: kernel dimension drops discontinuously at zero twist and is constant for every nonzero twist (no smooth stiffness)",
+   "status": "PASS",
+   "detail": "[1296, 396, 396, 396, 396]"
+  },
+  {
+   "id": "N4.5a",
+   "kind": "NUM",
+   "claim": "Theta-invariant physical state: chi_VV(z) = 0 for Theta-even and Theta-odd V at four complex z; <0|V_odd|0> = 0",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.5b",
+   "kind": "NUM",
+   "claim": "only the even-odd cross response survives (so the static stiffness has +- paired eigenvalues)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.5c",
+   "kind": "REGR",
+   "claim": "a physical state that is not Theta-invariant has a nonzero odd-odd response (the theorem needs the invariance)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N4.5d",
+   "kind": "NUM",
+   "claim": "Euclidean 2x2 response matrix in the (even, odd) pair at z = 0.5i: eigenvalues +s and -s (traceless)",
+   "status": "PASS",
+   "detail": "[-0.-2.8298j -0.+2.8298j]"
+  },
+  {
+   "id": "N5.1a",
+   "kind": "NUM",
+   "claim": "plaquette holonomy -> 1 + h^2 R (FLRW): error O(h^2) relative to h^2 R",
+   "status": "PASS",
+   "detail": "convergence orders [2.05 2.03 2.01]"
+  },
+  {
+   "id": "N5.1b",
+   "kind": "NUM",
+   "claim": "closure defect / h^2 -> torsion T = de + omega e (flat connection, twisted frame)",
+   "status": "PASS",
+   "detail": "errors [0. 0. 0.]"
+  },
+  {
+   "id": "N5.2a",
+   "kind": "EXACT",
+   "claim": "cube complex: dd c = 0 for all 27 cells (chain identity)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N5.2b",
+   "kind": "NUM",
+   "claim": "group-valued Bianchi identity of a tetrahedron with random SU(2) links (50 samples, to 1e-12)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N5.2c",
+   "kind": "REGR",
+   "claim": "the naive product of the four face holonomies (no transport) is not 1 for non-commuting links",
+   "status": "PASS",
+   "detail": "min |prod - 1| = 0.314"
+  },
+  {
+   "id": "N5.2d",
+   "kind": "NUM",
+   "claim": "for an Abelian group the naive product of oriented face holonomies is 1 (chain identity suffices only there)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N5.3a",
+   "kind": "NUM",
+   "claim": "H -> lambda H: kernel unchanged, every nonzero eigenvalue (frequency) scaled by lambda",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N5.3b",
+   "kind": "NUM",
+   "claim": "group averaging: time average of Tr exp(-iTH) -> dim ker H = 36",
+   "status": "PASS",
+   "detail": "Z = 35.985"
+  },
+  {
+   "id": "N6.1a",
+   "kind": "REPRO",
+   "claim": "saddle: H_F psi = 0 exactly, isotropic condensate <X^i_mu> = alpha delta, alpha = -0.2421 (L = 10), gap equations with kappa_ji = -kappa_ij",
+   "status": "PASS",
+   "detail": "alpha = -0.242125"
+  },
+  {
+   "id": "N6.1b",
+   "kind": "REPRO",
+   "claim": "q = 0: 4V + 32 exact zero-energy directions (moduli of the degenerate physical space)",
+   "status": "PASS",
+   "detail": "4032"
+  },
+  {
+   "id": "N6.1c",
+   "kind": "REPRO",
+   "claim": "Ward identities: three spin and one tint gauge direction are static zero modes",
+   "status": "PASS",
+   "detail": "7.0e-10"
+  },
+  {
+   "id": "N6.1d",
+   "kind": "REPRO",
+   "claim": "closure + edge reversal: 33 constraints per site; on the constraint surface K = (d^2/y^2)(d^2 - w^2)|de|^2 for B1, B2 AND the breathing mode",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N6.1e",
+   "kind": "REPRO",
+   "claim": "diagonal atomic bubble vanishes for B1, B2 and breathing; the seagull cancels the auxiliary-field Hessian, leaving the link action",
+   "status": "PASS",
+   "detail": "max |bubble| 1.1e-12; max |seagull + auxiliary Hessian| 5.1e-15; seagull alone up to 12.7"
+  },
+  {
+   "id": "N6.1f",
+   "kind": "REPRO",
+   "claim": "frozen links: no tensor-channel feature outside the particle-hole continuum (no isolated tensor pole)",
+   "status": "PASS",
+   "detail": "q=0.2pi: 0, q=0.6pi: 0"
+  },
+  {
+   "id": "N6.1g",
+   "kind": "REPRO",
+   "claim": "free links, no closure: eight massless transverse waves at w = 2 sin(q/2) (six spin-connection, two tint photon)",
+   "status": "PASS",
+   "detail": "[8, 8, 8]"
+  },
+  {
+   "id": "N6.1h",
+   "kind": "REPRO",
+   "claim": "these connection waves are torsion waves: closure defect 0.9-1.3 times that of their connection alone (0 for a geometric wave)",
+   "status": "PASS",
+   "detail": "0.91-1.30"
+  },
+  {
+   "id": "N6.2a",
+   "kind": "NUM",
+   "claim": "atomic kernel at q = 2 pi/L: Hermitian part has a +- symmetric spectrum at w = 0, 0.3i, 1.0i",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N6.3a",
+   "kind": "NUM",
+   "claim": "every channel carries negative spectral weight far larger than the free link pole weight (no positive Kallen-Lehmann form); the weight near the cone has either sign",
+   "status": "PASS",
+   "detail": "|negative weight| / free pole weight >= 31; near-cone weight negative in 7 of 9 cases"
+  },
+  {
+   "id": "N6.3b",
+   "kind": "NUM",
+   "claim": "Euclidean propagator G(i nu) is not monotone in at least one channel: reflection positivity fails at one loop",
+   "status": "PASS",
+   "detail": "{'B2': False, 'B1': True, 'br': True}"
+  },
+  {
+   "id": "N6.4a",
+   "kind": "REGR",
+   "claim": "windowed centroid of a featureless random spectrum lies within 7% of the window centre in every trial (statistic is uninformative)",
+   "status": "PASS",
+   "detail": "mean |dev| 0.011, max 0.043"
+  },
+  {
+   "id": "N7.1a",
+   "kind": "NUM",
+   "claim": "real space, flat background: null(A_e) = 3V+6, dim S = 6V-6, physical spectrum = 3 modes at |d(k)|^2 for every k != 0",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N7.1b",
+   "kind": "NUM",
+   "claim": "any uniform (strained, sheared) tetrad: 3 gauge zeros + 3 modes at |d(k)|^2 (uniform strain is an exact flat direction)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N7.1c",
+   "kind": "SYM",
+   "claim": "counterexample to the q = 0 argument: A = q^2, B = m^2 q^2 + c^2 q^4 vanish at q = 0 yet w^2 = B/A = m^2 + c^2 q^2 is gapped",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N7.2a",
+   "kind": "NUM",
+   "claim": "shift / eps^2 converges as eps -> 0 (second-order regime): change < 0.3% between eps = 0.002 and 0.004",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N7.2b",
+   "kind": "NUM",
+   "claim": "real-space and momentum-basis formulations agree on the second-order coefficients for all three polarizations (to 1e-3)",
+   "status": "PASS",
+   "detail": "[ 6.9143 11.605  13.1355] vs [ 6.9143 11.605  13.1355]"
+  },
+  {
+   "id": "N7.2c",
+   "kind": "NUM",
+   "claim": "momentum truncation: N = 1, 2, 3 give the same second-order coefficients",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N7.3a",
+   "kind": "NUM",
+   "claim": "controlled-regime coefficient C(q, lambda) depends on direction (cubic graph) and differs between tensor and breathing modes",
+   "status": "PASS",
+   "detail": "TT direction spread 143.0%"
+  },
+  {
+   "id": "N7.3c",
+   "kind": "NUM",
+   "claim": "linear-polarization splitting of the tensor modes: present along [001] and [110], absent along [111] (threefold axis)",
+   "status": "PASS",
+   "detail": "[001]: 4.9%, [110]: 0.7%, [111]: 0.0%"
+  },
+  {
+   "id": "N7.3b",
+   "kind": "NUM",
+   "claim": "q -> 0 sequence along [001] (Le = 8, 12, 16): C stays positive and of order one, changing by less than 25% between successive sizes",
+   "status": "PASS",
+   "detail": "[1.309 1.481 1.544]"
+  },
+  {
+   "id": "N7.4a",
+   "kind": "NUM",
+   "claim": "quadratic law holds at sigma^2 = 0.01 (within 5%) and fails by more than 20% at sigma^2 >= 0.5",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N7.4b",
+   "kind": "NUM",
+   "claim": "at sigma^2 = 1 the background tetrad degenerates somewhere (det E <= 0): no perturbative or even geometric extrapolation",
+   "status": "PASS",
+   "detail": "min det/y^3 = -0.286"
+  },
+  {
+   "id": "N8.1a",
+   "kind": "NUM",
+   "claim": "lattice static potential of the 1/d^4 kernel: linear term -> -r/(8 pi) after the periodic-box r^2 term is fitted (no Newtonian limit)",
+   "status": "PASS",
+   "detail": "slope*8pi = -1.017"
+  },
+  {
+   "id": "N8.1b",
+   "kind": "NUM",
+   "claim": "control: the 1/d^2 kernel (Einstein-type) gives 1/(4 pi r) with the same fit",
+   "status": "PASS",
+   "detail": "4 pi * coefficient of 1/r = 1.037"
+  },
+  {
+   "id": "N8.1c",
+   "kind": "SYM",
+   "claim": "residue of the edge-field propagator at w = q is -y^2/(2 q^3): it diverges as q -> 0 (strong coupling of the bare mode)",
+   "status": "PASS",
+   "detail": "-y**2/(2*q**3)"
+  },
+  {
+   "id": "N8.2a",
+   "kind": "SYM",
+   "claim": "TT plane wave: rotation sector of Riem^2 = 2q^2(q^2-w^2) (the link action), boost sector = -2w^2(q^2-w^2)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N8.2b",
+   "kind": "SYM",
+   "claim": "with a full Einstein term the only pole is w = q (residue -> 1/M^2 for q << M y)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N8.2c",
+   "kind": "SYM",
+   "claim": "spatial Einstein-Hilbert density sqrt(h) R^(3) of a TT wave: averaged quadratic part is proportional to q^2 A^2, with no time derivative",
+   "status": "PASS",
+   "detail": "<sqrt(h) R>_2 = -A**2*q**2/4"
+  },
+  {
+   "id": "N8.2d",
+   "kind": "SYM",
+   "claim": "rotation-only Einstein term: (q^2/y^2)(q^2-w^2) + m q^2 = 0  =>  w^2 = q^2 + m y^2 (massive tensor)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N8.2e",
+   "kind": "SYM",
+   "claim": "static potential with an induced Einstein term: 1/(q^2 (M^2 + q^2/y^2)) = (1/M^2)[1/q^2 - 1/(q^2 + M^2 y^2)] -> (1/(4 pi M^2 r))(1 - exp(-M y r))",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N8.3a",
+   "kind": "SYM",
+   "claim": "v_ph = 1 - a^2 k^2 S/24 and v_gr = 1 - a^2 k^2 S/8, S = sum n^4",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N8.3b",
+   "kind": "NUM",
+   "claim": "for a Planckian spacing the lattice dispersion is unobservable: (ka)^2 ~ 1e-83 at 100 Hz",
+   "status": "PASS",
+   "detail": "1.1e-81"
+  },
+  {
+   "id": "N8.4a",
+   "kind": "NUM",
+   "claim": "conditional bound: sigma^2 < ~1e-15 to 1e-14 for |C| ~ 0.2-2 (realizations with sigma^2 ~ 1 are excluded only under the bare-light-cone assumption)",
+   "status": "PASS",
+   "detail": "sigma^2 < 1.0e-15 ... 5.9e-15 depending on direction and polarization"
+  },
+  {
+   "id": "N8.4b",
+   "kind": "NUM",
+   "claim": "sky variance of S(n) = sum n^4 is 16/525 (analytic moments); projected 1-sigma error on the anisotropy amplitude for 20 events at 100 Mpc with uniform [0,10] s emission delays",
+   "status": "PASS",
+   "detail": "Var S = 0.03062; sigma_A ~ 3.6e-16 (illustrative, no data used)"
+  },
+  {
+   "id": "N8.5a",
+   "kind": "NUM",
+   "claim": "conditional estimate Delta N_eff ~ 0.86 for 16 massless, early-decoupled tint vectors",
+   "status": "PASS",
+   "detail": "0.857"
+  },
+  {
+   "id": "N9.SpacetimeMoleculesCorrected.scan",
+   "kind": "FORMAL",
+   "claim": "SpacetimeMoleculesCorrected: no sorry/admit in Lean, no Admitted/admit/Axiom/Parameter in Rocq (comments removed)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N9.SpacetimeMoleculesCorrected.names",
+   "kind": "FORMAL",
+   "claim": "SpacetimeMoleculesCorrected: Lean and Rocq audit the same theorem names",
+   "status": "PASS",
+   "detail": "11 theorems"
+  },
+  {
+   "id": "N9.SpacetimeMoleculesCorrected.lean",
+   "kind": "FORMAL",
+   "claim": "SpacetimeMoleculesCorrected.lean compiles; every audited theorem uses at most propext, Classical.choice, Quot.sound",
+   "status": "PASS",
+   "detail": "Lean (version 4.22.0, x86_64-unknown-linux-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release); 11 theorems, 4 axiom-free, 0 errors"
+  },
+  {
+   "id": "N9.SpacetimeMoleculesCorrected.coq",
+   "kind": "FORMAL",
+   "claim": "SpacetimeMoleculesCorrected.v compiles; theorems closed or using only standard real-number/functional-extensionality axioms",
+   "status": "PASS",
+   "detail": "The Coq Proof Assistant, version 8.18.0; 11 of 11 closed under the global context"
+  },
+  {
+   "id": "N9.MolecularSpacetime.scan",
+   "kind": "FORMAL",
+   "claim": "MolecularSpacetime: no sorry/admit in Lean, no Admitted/admit/Axiom/Parameter in Rocq (comments removed)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N9.MolecularSpacetime.names",
+   "kind": "FORMAL",
+   "claim": "MolecularSpacetime: Lean and Rocq audit the same theorem names",
+   "status": "PASS",
+   "detail": "88 theorems"
+  },
+  {
+   "id": "N9.MolecularSpacetime.lean",
+   "kind": "FORMAL",
+   "claim": "MolecularSpacetime.lean compiles; every audited theorem uses at most propext, Classical.choice, Quot.sound",
+   "status": "PASS",
+   "detail": "Lean (version 4.22.0, x86_64-unknown-linux-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release); 88 theorems, 15 axiom-free, 0 errors"
+  },
+  {
+   "id": "N9.MolecularSpacetime.coq",
+   "kind": "FORMAL",
+   "claim": "MolecularSpacetime.v compiles; theorems closed or using only standard real-number/functional-extensionality axioms",
+   "status": "PASS",
+   "detail": "The Coq Proof Assistant, version 8.18.0; 80 of 88 closed under the global context"
+  },
+  {
+   "id": "N10.1a",
+   "kind": "EXACT",
+   "claim": "all publication figures written as vector PDF",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "N10.3a",
+   "kind": "EXACT",
+   "claim": "claim-evidence ledger, review dispositions and new objections written to generated/ledger.json",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}
