@@ -1,0 +1,23 @@
+{
+ "YM_coulomb_over_E2": 7.9999997242573215,
+ "YM_transverse_over_E2v2": 8.000015662254993,
+ "headon_max_rel_dev_coulomb": 1.3664084053122139e-07,
+ "headon_max_rel_dev_phys": 4.39952479114325e-07,
+ "headon_max_abs_linear": 6.696486215951444e-07,
+ "angle_dev_K015": 0.009006045617316438,
+ "angle_dev_K05": 0.10035915238580229,
+ "aniso_qy_over_K_max": 0.08845588017604003,
+ "aniso_Geff_over_g2a2": [
+  -0.00027816453894916087,
+  0.00016517799048257703
+ ],
+ "ratio_LIGO_100Hz_over_g2": 2.600657769500105e+79,
+ "n_checks": 21,
+ "n_passed": 21,
+ "versions": {
+  "python": "3.13.18",
+  "jax": "0.12.1",
+  "numpy": "2.5.3",
+  "sympy": "1.14.0"
+ }
+}

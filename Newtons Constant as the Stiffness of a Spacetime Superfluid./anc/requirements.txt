@@ -1,0 +1,8 @@
+numpy>=2.0
+sympy>=1.12
+jax>=0.4.30
+jaxlib>=0.4.30
+matplotlib>=3.7
+nbformat
+nbclient
+ipykernel
