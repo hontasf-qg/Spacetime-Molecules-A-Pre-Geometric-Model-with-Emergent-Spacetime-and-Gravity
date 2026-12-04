@@ -1,6 +1,7 @@
 # Newton's Constant as the Stiffness of a Spacetime Superfluid
 
 H. F. Farmer, Chicago State University. A Letter for Physical Review Letters and the companion to *Spacetime Molecules and the Superfluid Continuum: Gravitation and Observational Predictions* (submitted to Phys. Rev. D).
+This paper will appear after the major paper.  This paper establishes not what numerical value G has.  It does establish WHY G has the value it does. Why gravity is weak compared to electricity and magnetism. 
 
 ```
 newtons_constant_stiffness.tex   Letter (RevTeX 4-2, PRL format); main file for Overleaf
