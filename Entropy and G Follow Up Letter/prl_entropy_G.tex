@@ -1,0 +1,210 @@
+\documentclass[aps,prl,twocolumn,amsmath,amssymb,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\khat}{\hat{\bm k}}
+
+\begin{document}
+
+\title{Black-Hole Entropy and Newton's Constant from a Spacetime Superfluid}
+
+\author{Hontas F. Farmer}
+\email{hfarmer@csu.edu}
+\affiliation{Department of Chemistry, Physics and Engineering, Chicago State University, Chicago, Illinois 60628, USA}
+
+\date{\today}
+
+\begin{abstract}
+We model spacetime as a superfluid of paired spinor atoms whose bond molecules are the edges of space. Its massless spin-2 waves carry spin
+charge, so they alone define no Newton's constant. A black-hole horizon cuts bond molecules, and the entanglement of the exactly known condensate
+across it obeys an area law with no free parameter, $S=4.43\,A/a^2$ for patch size $a$. Equating this with the Bekenstein--Hawking entropy gives
+$G=c^3a^2/17.7\hbar$: a patch of space is about four Planck lengths across.
+\end{abstract}
+
+\maketitle
+
+\textit{Introduction.}---General relativity tells us how strongly mass curves spacetime, through Newton's constant $G$, but not why $G$ has the
+value it has. If spacetime is made of something, $G$ should be a property of that something, in the way the speed of sound is a property of
+a fluid. This Letter computes $G$ in a concrete model of that kind and explains the physical picture behind the number.
+
+The model treats spacetime as a superfluid: a condensate of paired fermionic constituents, ``atoms,'' whose bound pairs, ``molecules,'' supply the
+geometry~\cite{Farmer2026}. Two physical facts drive the calculation. First, the waves of this medium that look like gravitons do not, by
+themselves, couple to energy; they couple to spin. Second, a black-hole horizon is a surface that cuts molecules in two, and the two halves of a cut
+molecule are entangled. The entropy of a horizon is therefore something one can count. Bekenstein and Hawking showed that a black hole's entropy is
+$S=A/4G$ in natural units~\cite{Bekenstein1973,Hawking1975}. Counting the entanglement and setting it equal to $A/4G$ fixes $G$ in units of the
+size of a patch of space.
+
+The result is
+\begin{equation}
+G=\frac{c^3a^2}{17.7\,\hbar},\qquad \ell_P=0.238\,a ,
+\label{eq:result}
+\end{equation}
+where $a$ is the linear size of one patch and $\ell_P$ the Planck length. Measured $G$ then puts the patch at $a\simeq4.2\,\ell_P\simeq6.8\times10^{-35}$\,m.
+Every number below is recomputed in the ancillary notebook~\cite{SM}, which also contains the derivations.
+
+\textit{The model.}---The degrees of freedom are two-component spinor atoms of two mirror species, left-handed ``$/$'' and right-handed
+``$\backslash$,'' on abstract patches with no ambient space. Each atom also carries an internal label, tint, with four values~\cite{Farmer2026}. A
+molecule $X=/\backslash$ made of one atom of each species is a null vector: the Minkowski metric is the unique bilinear form built from the atoms'
+spinor pairing. A molecule straddling two neighboring patches is an edge vector of space. The collection of such bond molecules is the tetrad, so
+the shape of space is the pattern of how neighboring atoms pair. Physical states obey a Wheeler--DeWitt constraint; its exact solutions are
+molecular states and phase-coherent molecular condensates, a molecular superfluid. We use one explicit self-consistent condensate on a cubic graph
+(Result~1 of Ref.~\cite{Farmer2026}). Its occupied states do not depend on any coupling constant of the model, so everything computed from it is a
+pure number. Links between patches carry SU(2) frame rotations, and requiring transported edges to close around every face (no torsion) slaves
+the rotations to the tetrad. The closed network then carries two massless tensor modes, the graviton candidates, together with a breathing mode,
+all on one light cone~\cite{Farmer2026}.
+
+Figure~\ref{fig:picture}(b) shows what a graviton is in this picture: a traveling ripple in how strongly neighboring atoms pair. Bonds along one
+direction pair a little more strongly while bonds along the perpendicular direction pair a little less, and half a period later the roles reverse.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig1_picture.pdf}
+\caption{The physical picture. (a) Bond molecules, each one $/$ atom (blue half) paired with one $\backslash$ atom (orange half) on the next patch, are the
+edges of space. A horizon (dashed) cuts some of them (shaded); the two atoms of each cut molecule are entangled across it, and that entanglement
+is the black hole's entropy. (b) A gravitational wave (plus polarization): line width shows pairing strength, which oscillates in antiphase
+between the two bond directions as the wave passes.}
+\label{fig:picture}
+\end{figure*}
+
+\textit{Gravitons carry spin, not mass.}---What makes a massless spin-2 wave a graviton is how it interacts. Newton's constant can be defined
+without any action principle through scattering: the amplitude for two gravitons has a forward pole $8\pi G\,s^2/(-t)$ whose residue is the same
+for every polarization~\cite{DeWitt1967,Sannan1986}, and the same $G$ governs the coupling of a massless spin-2 field to every form of
+energy~\cite{Weinberg1964}. We computed this residue for the network's tensor modes at tree level, from the full nonlinear Kogut--Susskind
+action of the links~\cite{KogutSusskind1975}. For two waves along $\khat_1$ and $\khat_2$ with helicities $h_{1,2}=\pm1$,
+\begin{equation}
+\lim_{Q\to0}Q^2M=g^2E_1E_2\,h_1h_2\big[-8\,\khat_1\!\cdot\khat_2+4v^2\cos2\theta_{12}\big],
+\label{eq:residue}
+\end{equation}
+where $Q$ is the momentum transfer, $g$ the dimensionless link coupling, $v$ the group velocity and $\theta_{12}$ the angle between the waves~\cite{SM}.
+The first term is a Coulomb force, the second the exchange of closure modes. The amplitude scales as $h_1h_2E_1E_2$, not as $E_1^2E_2^2$, and it changes
+sign with the relative helicity (Fig.~\ref{fig:residue}). The reason is simple: the links rotate local frames, so a circularly polarized quantum
+carries one unit of frame-rotation (spin) charge, $h\khat$. Averaged over polarizations the forward residue vanishes. The bare link sector
+therefore contains a strong spin force and no Newton's constant. Left unscreened, that force would exceed gravity by about $10^{79}g^2$ for
+gravitational waves at 100~Hz, and if ordinary spinning matter felt it, torsion-pendulum tests with spin-polarized bodies would have seen
+it~\cite{Heckel2008}.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig2_residue.pdf}
+\caption{Forward graviton--graviton residue of the link sector, head-on, across the Brillouin zone, in units of $g^2E^4$. General relativity would give
+the constant $128\pi G$ for every helicity. Instead the link sector gives $\pm(12/E^2-1)$, with the sign set by the relative helicity: a spin force,
+not gravity.}
+\label{fig:residue}
+\end{figure}
+
+\textit{The stiffness that screens it.}---The superfluid supplies a remedy. Its resistance to bending is an Einstein--Cartan term, and in a
+background tetrad that term is a mass for the frame-rotation field: the tetrad acts as a Higgs field for local frame rotations~\cite{StelleWest1980,
+Kibble1961,Hehl1976}, much as the Cooper-pair condensate of a superconductor gives the photon a mass. The spin force is then confined to a
+penetration depth $1/m_\omega$, and what survives at long range is the coupling to energy that the same term supplies. As in Fermi's theory of the
+weak force, this gives
+\begin{equation}
+G=\frac{\zeta g^2}{8\pi m_\omega^2},
+\label{eq:fermi}
+\end{equation}
+with $\zeta$ a dimensionless coefficient of order one. Gravity is weak because the condensate is stiff~\cite{Sakharov1967,Volovik2003}. On its own
+this equation does not give a number: neither $\zeta$ nor $m_\omega$ follows from the scattering calculation. What fixes them is a black hole.
+
+\textit{Black holes in molecular spacetime.}---Once there is a coupling to energy, compact matter collapses. In this picture a black hole is a
+region where the network is concentrated toward the center, not destroyed. In isotropic coordinates the Schwarzschild solution has spatial
+slices that are pure conformal factors, $ds^2=-N^2dt^2+\psi^4d\mathbf x^2$, and a conformal factor is exactly the one geometric datum a single patch
+carries~\cite{Farmer2026}. With a fixed proper volume $a^3$ per patch, the number of patches per coordinate cell grows as $\psi^6$ toward the center,
+and this profile satisfies the closure condition exactly~\cite{SM}. The horizon is where the lapse $N$ vanishes. Seen by infalling observers it is
+the place where the inflowing network (the ``river'' of Ref.~\cite{HamiltonLisle2008}) reaches the speed of light. It forms when the enclosed energy
+is compact enough, $2GM/R=1$, not when the network reaches some critical density: the mean density inside the horizon of M87* is below that of air.
+For any astrophysical black hole the horizon is flat on the scale of a patch, $\kappa a\sim10^{-40}$, so its entropy is the entropy per unit area of a
+flat cut through the condensate, times the area. If instead the condensate melted at the horizon, leaving a physical surface, the model would predict
+gravitational-wave echoes about $0.23$~s after the merger for remnants like that of GW150914~\cite{Cardoso2016,SM}; we work with the smooth
+horizon.
+
+\textit{The entropy of a horizon.}---A horizon divides the network into an inside and an outside, and the molecules it cuts have one atom on each side
+[Fig.~\ref{fig:picture}(a)]. The entropy of the black hole, seen from outside, is the entanglement entropy of the condensate across that
+surface~\cite{Bombelli1986,Srednicki1993}. The natural first guess is a count: if every cut molecule contributed one entangled pair per tint, the
+entropy would be the number of molecules crossing the horizon times $\ln2$ per tint. For the model's condensate the entropy can instead be computed
+exactly. The condensate is a Slater determinant of
+local fermion modes, so the entanglement of a region follows from the eigenvalues of its correlation matrix~\cite{Peschel2003}. We cut the
+lattice by planes of eight orientations and solved each problem exactly, with the momenta along the plane conserved~\cite{SM}.
+
+Three results follow. First, there is an area law: the entropy per unit area stops changing once the region is a few dozen patches thick
+[Fig.~\ref{fig:entropy}(a)]. Second, the entropy is not simply carried one cut bond at a time. A plane perpendicular to a lattice axis cuts one bond
+per $a^2$ and carries entropy $1.21$ per $a^2$ per tint, while a plane perpendicular to a body diagonal cuts $\sqrt3$ times as many bonds but carries
+less, $0.94$ [Fig.~\ref{fig:entropy}(b)]. The entanglement spreads over several bonds near the surface. Third, averaged over orientations, as it is for
+a black hole, the entropy per unit area per tint is $\bar\sigma=1.107$. The four tints are identical copies, so
+\begin{equation}
+S=4\,\bar\sigma\,\frac{A}{a^2}=4.43\,\frac{A}{a^2}.
+\label{eq:entropy}
+\end{equation}
+Averaged over orientations a plane cuts $1.5$ bonds per $a^2$, so on average each cut bond carries $2.95$ nats, $0.74$ per tint. The first guess
+of one $\ln2=0.69$ per tint per cut bond is therefore right on average, within 7\%, although it fails orientation by orientation. No parameter
+was adjusted.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig3_entropy.pdf}
+\caption{Entanglement of the condensate across a planar horizon, one tint. (a) Area law: entropy per unit area of a (100) plane against the thickness of the region, after extrapolation in the transverse grid.
+(b) Entropy per unit area for eight orientations of the plane (labels are Miller indices), against the number of bonds the plane cuts per unit
+area. The dashed line is what a fixed entropy per cut bond would give. The solid line is the orientation average $\bar\sigma$ used in
+Eq.~\eqref{eq:entropy}.}
+\label{fig:entropy}
+\end{figure*}
+
+\textit{Newton's constant.}---Equating Eq.~\eqref{eq:entropy} with $S=A/4G$ gives
+\begin{equation}
+G=\frac{a^2}{4\cdot4\bar\sigma}=\frac{c^3a^2}{17.7\,\hbar},\qquad \ell_P=\frac{a}{\sqrt{17.7}}=0.238\,a,
+\label{eq:G}
+\end{equation}
+which is Eq.~\eqref{eq:result}. The model has one length, so it predicts $G$ in units of $a^2$. Read the other way, the measured $G$ says that one
+patch of space is $4.2$ Planck lengths across, with an energy scale $\hbar c/a\simeq3\times10^{18}$\,GeV.
+
+The same number fixes the stiffness. The Einstein coefficient required is $M_*^2a^2=a^2/8\pi G=0.705$, and Eq.~\eqref{eq:fermi} then gives
+\begin{equation}
+\frac{\zeta g^2}{(m_\omega a)^2}=\frac{2\pi}{4\bar\sigma}=1.42 .
+\label{eq:consistency}
+\end{equation}
+For $\zeta g^2\simeq1$ the spin force is screened within about one patch, $1/m_\omega\simeq1.2\,a$. This is the order-one stiffness the screening picture
+needed, now fixed by the entropy rather than assumed.
+
+There is a deeper reason why matching the entropy fixes gravity. Jacobson showed that if every local causal horizon carries an entropy proportional
+to its area, $\eta$ per unit area, and heat crossing it obeys $\delta Q=T\,dS$ at the Unruh temperature, then Einstein's equations follow as an
+equation of state, with $1/4G=\eta$~\cite{Jacobson1995,Unruh1976}. Here $\eta=4.43/a^2$ is computed from the microscopic state, so the strength of
+gravity is set by how much the spacetime condensate is entangled across a surface. The same argument says the long-range theory is Einstein's: a
+constant entropy per area gives general relativity. Higher-curvature terms such as Starobinsky's $R^2$ correspond to an entropy density that
+depends on curvature~\cite{Eling2006}, which here would enter at relative order $a^2R$.
+
+\textit{No Einstein term in the microscopic action.}---The equation-of-state reading is supported by what the atoms do not do. If the stiffness were
+induced by the atoms, as in Sakharov's induced gravity~\cite{Sakharov1967}, their one-loop response would give the frame-rotation field a mass
+and the graviton an Einstein term. In the model's random-phase dynamics about the exact condensate, it gives neither~\cite{SM}. The response
+to a frame twist splits into a part that is exactly a rotation of the tetrad, which the tetrad (an auxiliary field) absorbs at no cost, and a hopping
+current that the mirror symmetry of the two atom species screens identically. The cancellation holds at every frequency and momentum computed, to
+$2\times10^{-11}$ of the bare term. It also survives the two natural escape routes. Mirror-asymmetric states that are true stationary states remain
+screened, and those that break the screening are not stationary. Boost (non-compact) link variables couple only to the tint gauge field, never
+to the trace of the extrinsic curvature that an Einstein term needs. The atoms therefore do not generate Newton's constant as a term in their one-loop action. In the thermodynamic reading they need not:
+$G$ comes from the entropy, and the size of the stiffness that screens the spin force is fixed by it.
+
+\textit{What remains to be shown.}---Four points qualify Eq.~\eqref{eq:result}.
+\begin{itemize}
+\item \emph{Temperature.} Identifying the entanglement entropy with the thermodynamic entropy requires that the condensate restricted to one side of a
+horizon be thermal at the Unruh--Hawking temperature with respect to its own dynamics (the Bisognano--Wichmann property~\cite{BisognanoWichmann1976}).
+This is a direct calculation on the same state.
+\item \emph{Isotropy.} The entropy per area of the cubic-graph condensate varies by 24\% with orientation, giving $\ell_P/a$ between $0.227$ and $0.258$.
+An exact condensate of the same kind on an isotropic network does not exist, because its exactness relies on translation symmetry.
+\item \emph{Other contributions.} Only the atoms' entanglement is counted. Fluctuations of the links themselves (the gravitons) would add to the area
+coefficient and lower $\ell_P/a$ somewhat.
+\item \emph{Screening.} Eq.~\eqref{eq:consistency} fixes how stiff the condensate must be, but the spin force is screened only if that stiffness
+appears in the dynamics of the links. With the tetrad an auxiliary field it does not appear at one loop, so the screening must come from tetrad
+dynamics beyond that order, and it must do so without ghosts.
+\end{itemize}
+
+\textit{Conclusion.}---In a spacetime made of paired spinor atoms, gravitational waves are ripples in how neighboring atoms pair, and black-hole
+horizons are surfaces that cut those pairs. The bare waves carry spin and define no Newton's constant. The horizon's entanglement, computed
+exactly for the model's condensate with no adjustable parameter, obeys an area law, $S=4.43\,A/a^2$. Bekenstein and Hawking's $S=A/4G$ then gives
+$G=c^3a^2/17.7\hbar$: gravity is as weak as it is because spacetime is entangled across a surface by about one spin-$\tfrac12$ pair per tint per bond,
+with patches about four Planck lengths across. The same number fixes the stiffness that confines the spin force to about one patch.
+
+\textit{Research methods.}---The model, the physical picture, and the questions addressed here were formulated by the author. The author used
+Claude (Anthropic; Opus 5.5 model) to assist with derivations, the numerical code of the ancillary notebook, and manuscript preparation, and ChatGPT
+(OpenAI) for review. The author checked the derivations, code, and text and takes full responsibility for the content.
+
+\textit{Data availability.}---All results are produced by the single ancillary notebook~\cite{SM}, which writes every number quoted and all three
+figures.
+
+\bibliography{references}
+
+\end{document}
