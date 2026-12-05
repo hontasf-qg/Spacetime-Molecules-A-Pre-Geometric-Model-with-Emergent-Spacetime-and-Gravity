@@ -1,0 +1,233 @@
+{
+ "ledger": [
+  [
+   "Light cone at each patch; null molecules",
+   "P1,P2",
+   "narrowed",
+   "true for commuting spinors and normal-ordered symbols; false as an operator identity (N.N = 2N0 - 8 n n)",
+   "N3.1, N3.2, Prop. 4"
+  ],
+  [
+   "Ricci (4 atoms), Weyl (8 atoms, N_t >= 4)",
+   "P1,P2",
+   "corrected",
+   "representation counts correct; no on-site tint singlet has (2,0) content for any N_t; Weyl composite is in the 20'",
+   "N3.3, N3.4, Prop. 5"
+  ],
+  [
+   "Postulate 1 forces a mirror-odd constraint",
+   "P1",
+   "narrowed",
+   "holds in the local quadratic number-conserving class with h > 0 and no genericity assumption; false outside it",
+   "N1.3, Prop. 1"
+  ],
+  [
+   "Molecular physical states for generic spectra",
+   "P1,A1",
+   "corrected",
+   "dim ker = sum_E N(E)^2; molecular space only under bounded nonresonance; 44/36/8 counterexample",
+   "N2, Thm. 2"
+  ],
+  [
+   "Kramers degeneracy",
+   "P1",
+   "narrowed",
+   "needs SU(2) links with trivial tint holonomy; the central U(1) alone lifts it",
+   "N1.4"
+  ],
+  [
+   "Molecular superfluid",
+   "P1,A1",
+   "narrowed",
+   "paired kernel; constraint does not select a condensate; no smooth phase stiffness (kernel jumps under twist)",
+   "N4.4"
+  ],
+  [
+   "Zero-point cancellation",
+   "P1",
+   "narrowed",
+   "cancellation of an additive constant in H only; says nothing about gravitating vacuum energy",
+   "Sec. IV"
+  ],
+  [
+   "Torsion and curvature from links",
+   "P1,A2",
+   "retained",
+   "continuum expansions verified; need a comparison map and differentiability",
+   "N5.1"
+  ],
+  [
+   "Second Bianchi identity from dd = 0",
+   "A2",
+   "corrected",
+   "chain identity is Abelian; group-valued identity proved for the tetrahedron with transports",
+   "N5.2, Prop. 9, N9"
+  ],
+  [
+   "Tetrad enters as a pairing field",
+   "P2",
+   "retained",
+   "U(N_t) forbids a^dag M b for every N_t; pairing field breaks global U(1)_M",
+   "N4.3"
+  ],
+  [
+   "[hbar,P] = 0 needed for physical states",
+   "A4",
+   "retained (as sufficient only)",
+   "oriented bond pairing with nonzero commutator keeps 18 states; generic complex P keeps none; the earlier 16 not reproduced",
+   "N4.3"
+  ],
+  [
+   "Dynamical links keep the paired kernel",
+   "-",
+   "open (exact kernel not kept on finite graphs)",
+   "edge: kernel reduced to ker H_atom & ker C2; minimal U(1) loop: no exact kernel at any cutoff",
+   "N4.1, N4.2"
+  ],
+  [
+   "Massless geometric tensor modes",
+   "all, A3",
+   "narrowed",
+   "closure-constrained link sector: 2 tensor + 1 breathing mode at |d(k)|, exact for every uniform tetrad",
+   "N6.1, N7.1"
+  ],
+  [
+   "Atoms leave the tensor channel unaffected",
+   "-",
+   "retained and explained",
+   "diagonal response vanishes by the mirror response theorem; cross responses survive",
+   "N4.5, N6.1e, N6.2"
+  ],
+  [
+   "Tensor weight centred on the light cone",
+   "-",
+   "corrected",
+   "window statistic uninformative; sign-kept broad spectra (auxiliary tau) carry weight of both signs; positivity needs a physical clock",
+   "N6.3, N6.4"
+  ],
+  [
+   "Massless at two loops; speed renormalized",
+   "all, A3",
+   "corrected",
+   "quasistatic link-only correction is controlled for sigma^2 << 0.1, C ~ 0.2-1.8; reference amplitude outside control; not a two-loop self-energy; original code not supplied",
+   "N7"
+  ],
+  [
+   "Uniform strain zero mode => massless",
+   "-",
+   "narrowed",
+   "exact flat direction at this order, but A(0) = B(0) = 0 does not fix the limit (counterexample)",
+   "N7.1"
+  ],
+  [
+   "Newton constant / low-energy gravity",
+   "-",
+   "open",
+   "link action is rotation-sector curvature squared (potential ~ r alone); every candidate theory (GR, Starobinsky, f(R), f(R,Phi)) needs an induced linear term with a time-derivative part; a spatial-only term gives a massive tensor",
+   "N8.1, N8.2"
+  ],
+  [
+   "Frequencies and propagation speeds",
+   "-",
+   "narrowed",
+   "conjugate to auxiliary tau; rescaled by lapse; physical only with a clock sector",
+   "N5.3"
+  ],
+  [
+   "Four tints reduce displacement variance to 1/4",
+   "-",
+   "unverified",
+   "original ensemble and code not supplied; not re-derived",
+   "-"
+  ],
+  [
+   "Two-loop reference numbers (eps_D^2 = 6.65; 0.10-0.21)",
+   "-",
+   "unverified",
+   "not replicated from source; independent re-derivation gives order-one coefficients of the same magnitude",
+   "N7.3"
+  ]
+ ],
+ "review": [
+  [
+   "Mirror invariance of the kernel is not mirror oddness",
+   "valid",
+   "Prop. 1 restricted to the quadratic class; counterexamples H_+ and H^2",
+   "N1.3"
+  ],
+  [
+   "{-1,0,1} independence insufficient with degeneracy",
+   "valid",
+   "bounded nonresonance; 44/36/8",
+   "N2.1, N9"
+  ],
+  [
+   "Classical vs operator identities",
+   "valid",
+   "operator counterexample; determinant identity restricted",
+   "N3.2"
+  ],
+  [
+   "Representation content is not gauge-invariant curvature",
+   "valid",
+   "on-site singlet theorem; curvature lives in link holonomies",
+   "N3.4"
+  ],
+  [
+   "Single global constraint is not the hypersurface-deformation algebra",
+   "valid",
+   "retained as an open problem; frequencies labelled auxiliary",
+   "N5.3"
+  ],
+  [
+   "Link energy is mirror even",
+   "valid",
+   "joint kernel computed; paired kernel does not survive",
+   "N4.1, N4.2"
+  ],
+  [
+   "Windowed centroid is weak evidence",
+   "valid",
+   "regression test; broad sign-kept spectra",
+   "N6.3, N6.4"
+  ],
+  [
+   "Breathing mode is not removed",
+   "valid",
+   "present in the link sector at |d(k)|; atoms do not gap it at one loop (diagonal response zero)",
+   "N6.1"
+  ],
+  [
+   "Quasistatic expansion uncontrolled at reference variance",
+   "valid",
+   "controlled regime located; breakdown and degenerate tetrad shown",
+   "N7.4"
+  ],
+  [
+   "q^2 kernel differs from GR propagator",
+   "valid",
+   "static potential linear in r; Einstein-term obstruction",
+   "N8.1, N8.2"
+  ],
+  [
+   "W' = W reality condition is not Ashtekar",
+   "valid",
+   "claim not used",
+   "-"
+  ],
+  [
+   "Earlier Lean file sorry-free",
+   "partly valid",
+   "as supplied, 2 witnesses fail under Lean 4.22 (sorryAx); repaired here",
+   "N9"
+  ]
+ ],
+ "new_objections": [
+  "The mirror map must be antiunitary; the unitary swap does not map the constraint family to itself for nontrivial links (N1.2).",
+  "The earlier formal kernel theorem quantifies over single modes, so its hypothesis fails for any degenerate spectrum: it is correct but vacuous exactly where the paper applied it (N9).",
+  "With dynamical links a single global constraint generically has no exact kernel on finite graphs (N4.2); physical states then require an infinite-volume or continuum-spectrum definition.",
+  "The one-loop constrained propagator has negative spectral weight in every channel: frequency-domain results cannot be read as positive-norm particles (N6.3).",
+  "The tensor light cone is set by graph adjacency, independent of the tetrad (Prop. 15 of the earlier draft, N7.1); geometry and matter cones are not tied together by the model.",
+  "The breathing mode has the same link action as the tensor modes and is not gapped at one loop."
+ ]
+}
