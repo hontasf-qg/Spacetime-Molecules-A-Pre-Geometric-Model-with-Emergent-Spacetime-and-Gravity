@@ -24,41 +24,41 @@ This project explores a model in which both questions have definite answers.
 
 ### The ingredients
 
-The model starts with two kinds of tiny objects, which we call **spacetime atoms**. They have nothing to do with chemical atoms: they are
+The model starts with two kinds of tiny objects, which we call **spacetime atoms**, or **Sp-atoms** for short. They have nothing to do with chemical atoms: they are
 constituents of spacetime itself, not of matter in spacetime. Each is a spinor,
-the kind of mathematical object that describes a spinning electron, and they come in two mirror-image versions: left-handed atoms, written `/`,
-and right-handed atoms, written `\`.
+the kind of mathematical object that describes a spinning electron, and they come in two mirror-image versions: left-handed Sp-atoms, written `/`,
+and right-handed Sp-atoms, written `\`.
 
-The atoms sit on **patches**. Patches are linked to their neighbors like the points of a network, but the network does not sit *in* anything.
-There is no background space. A patch is just a label, and "neighbor" is just a list of connections. Each atom also carries an internal label
+The Sp-atoms sit on **patches**. Patches are linked to their neighbors like the points of a network, but the network does not sit *in* anything.
+There is no background space. A patch is just a label, and "neighbor" is just a list of connections. Each Sp-atom also carries an internal label
 called **tint**, with four possible values.
 
-### A pair of atoms makes a spacetime molecule, and the light cone is already there
+### A pair of Sp-atoms makes a spacetime molecule, and the light cone is already there
 
-Put one `/` together with one `\` and you get a **spacetime molecule**, written `X = /\`. Mathematically, every such molecule is what
+Put one `/` together with one `\` and you get a **spacetime molecule**, or **Sp-molecule**, written `X = /\`. Mathematically, every such Sp-molecule is what
 physicists call a *null* vector: it sits exactly on the light cone, the boundary between what can and cannot be reached without going faster
 than light.
 
 So the light cone is not put in by hand. It arises already at the scale of a single spacetime molecule, before there is any notion of space or
 distance, and every patch carries one automatically.
 
-What a single patch *cannot* have is a shape. It carries one number, which measures how strongly its atoms pair up. Shape, curvature and
+What a single patch *cannot* have is a shape. It carries one number, which measures how strongly its Sp-atoms pair up. Shape, curvature and
 gravitational waves have to live in how patches connect to each other.
 
 ### Spacetime is a superfluid
 
-The atoms obey a single timeless rule, a Wheeler–DeWitt constraint. That is the natural kind of rule for a theory of the whole universe,
-where there is no outside clock. Because left and right atoms are mirror images, the rule takes a special form, and it can be solved exactly.
+The Sp-atoms obey a single timeless rule, a Wheeler–DeWitt constraint. That is the natural kind of rule for a theory of the whole universe,
+where there is no outside clock. Because left and right Sp-atoms are mirror images, the rule takes a special form, and it can be solved exactly.
 
-The allowed states are made of pairs: an unpaired atom is not allowed. Among them are states in which an enormous number of pairs move together
+The allowed states are made of pairs: an unpaired Sp-atom is not allowed. Among them are states in which an enormous number of pairs move together
 in lockstep. Physicists call such a state a **superfluid**. It is the same kind of state that makes superconductors carry current without
 resistance and lets ultracold gases flow without friction. In this model, spacetime itself is that superfluid.
 
-### A gravitational wave is a ripple in how atoms pair
+### A gravitational wave is a ripple in how Sp-atoms pair
 
 In a pond, a wave is not water rushing across the pond. It is a pattern in how the water molecules move together.
 
-Here, each **edge** between neighboring patches is a bond molecule: a `/` on one patch paired with a `\` on the next. A gravitational wave is a
+Here, each **edge** between neighboring patches is a bond Sp-molecule: a `/` on one patch paired with a `\` on the next. A gravitational wave is a
 ripple in how strongly those pairs bind. Bonds pointing one way pair a little more strongly while bonds at right angles pair a little less, then
 the two swap. The pattern travels at the speed of light, and the mirrors of a gravitational-wave detector ride it.
 
@@ -67,7 +67,7 @@ Two conditions make this work:
 - **The edges must fit together.** Going around any small loop of edges must bring you back where you started. This plays the role that
   incompressibility plays for water waves: it forces neighboring patches to move together, so the ripple is a wave of *shape* and not random
   jostling. (In the paper this "closure" condition is an assumption, and we state when we expect it to follow from the dynamics.)
-- **The atoms must not absorb the wave.** The same mirror symmetry that shapes the rule guarantees this exactly.
+- **The Sp-atoms must not absorb the wave.** The same mirror symmetry that shapes the rule guarantees this exactly.
 
 ### Why gravity is weak
 
@@ -80,7 +80,7 @@ familiar attraction between all forms of energy. This works the way a supercondu
 How stiff is the superfluid? **A black hole tells us.**
 
 - In this picture a black hole is a region where the network is packed toward the center, not destroyed. Its horizon is a surface that cuts
-  through bond molecules, leaving one atom of each cut pair on each side.
+  through bond Sp-molecules, leaving one Sp-atom of each cut pair on each side.
 - Those cut pairs are **entangled** across the horizon. Because the superfluid state is known exactly, that entanglement can be computed with
   no adjustable parameter: **4.43 units of entropy per patch area**.
 - Bekenstein and Hawking showed that a black hole's entropy is its horizon area divided by 4*G* (in natural units). Setting the two equal fixes
@@ -104,13 +104,15 @@ the patch size. On this reading, Newton's constant is not a coupling in the basi
 
 ### What is not settled
 
-The paper collects its open problems in one place (Sec. 11.2). The most serious:
+The paper collects its open problems in one place (Sec. 11.2).
 
-- **A superfluid has a rest frame.** The gravity side of the model passes current tests. But when ordinary matter, such as electrons and light,
+- **Coupling matter to a vacuum with a rest frame.** A superfluid has a rest frame. That alone contradicts nothing: the universe already has
+  one, the frame in which the cosmic microwave background looks the same in every direction. What matters is whether anything can *detect* it.
+  The vacuum side of the model passes every current test. The open problem is matter: when ordinary matter, such as electrons and light,
   is coupled to the network in the simplest way, quantum effects make light travel at a speed that differs from gravity's by about 5 parts in
   10,000. Observations rule that out by more than eleven orders of magnitude. So matter has to be built into the model differently. The paper
   states this as a condition any matter sector must meet and lists three possible routes, one of them being to treat time on the same
-  footing as space at the level of the molecules.
+  footing as space at the level of the Sp-molecules.
 - **Thermality of the horizon.** Reading entanglement entropy as a black hole's thermodynamic entropy assumes the condensate looks thermal to an
   observer hovering outside the horizon. That is a definite calculation that has not yet been done.
 - **Other assumptions.** The closure condition above is assumed, not yet derived. The four tints are a choice supported by, but not derived
@@ -125,18 +127,18 @@ relativity, or one of its curvature-squared extensions such as Starobinsky's) is
 
 | Result | Section | Status |
 |---|---|---|
-| A `/\` spacetime molecule is a null vector: the null cone arises at the scale of one molecule, and every patch carries the Minkowski light cone, for any number of tints | 3 | proved; machine-checked |
+| A `/\` spacetime molecule is a null vector: the null cone arises at the scale of one Sp-molecule, and every patch carries the Minkowski light cone, for any number of tints | 3 | proved; machine-checked |
 | Within local quadratic constraints, mirror symmetry forces the constraint to be mirror odd | 4.1 | proved; machine-checked |
 | The constraint is solved exactly; its physical states are molecular states and BCS-type condensates | 4.2–4.3 | proved; counts machine-checked |
 | Link holonomies give curvature and closure defects give torsion; the Bianchi identity holds in group form | 5.1 | proved; machine-checked |
 | With no intrinsic scale, curvature-squared actions are the natural continuum target | 5.2 | proved; machine-checked |
 | The tetrad must enter as a pairing (Cooper-channel) field | 5.3 | proved; machine-checked |
 | With closure: two massless tensor modes plus a breathing mode on the link light cone | 6.2 | proved, and numerical at one loop |
-| Mirror response theorem: the atoms do not damp these waves | 6.3 | proved, and numerical |
+| Mirror response theorem: the Sp-atoms do not damp these waves | 6.3 | proved, and numerical |
 | Bare gravitons carry spin charge; the forward residue changes sign with relative helicity | 7.1 | numerical (tree level) |
 | Horizon entanglement entropy S = 4.43 A/a², with no adjustable parameter | 8.2 | numerical (exact condensate) |
 | G = c³a²/(17.7 ħ), ℓ_P = 0.238 a, a ≈ 4.2 ℓ_P | 8.3 | follows from the line above via Bekenstein–Hawking |
-| The atoms induce no Einstein term at one loop | 8.4 | numerical |
+| The Sp-atoms induce no Einstein term at one loop | 8.4 | numerical |
 | One-loop matter coupling with continuous time gives a preferred-frame term of about 5 × 10⁻⁴ | 11.2 | numerical; stated as an open condition |
 
 ---
@@ -206,7 +208,7 @@ The exact algebraic statements are machine-checked in two proof assistants with 
 
 - **One library of 88 theorems**, with the same names in Lean 4 and Rocq (Coq).
 - **A second pair of files with 11 theorems in each language.** It covers the kernel counts, bounded nonresonance, the mirror lemma, the operator
-  identity for a single atom, the group-valued Bianchi identity in an arbitrary group, and the dispersion algebra of the induced Einstein term.
+  identity for a single Sp-atom, the group-valued Bianchi identity in an arbitrary group, and the dispersion algebra of the induced Einstein term.
 
 All Lean theorems use at most the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Rocq, all 11 theorems of the second pair and
 80 of the 88 are closed under the global context; the rest use only axioms of the real-number library.
@@ -240,4 +242,3 @@ The author checked the derivations, code, and text by hand and takes full respon
 ## License
 
 MIT License. See [`LICENSE`](LICENSE).
-
