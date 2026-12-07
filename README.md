@@ -116,7 +116,8 @@ The paper collects its open problems in one place (Sec. 11.2).
 - **Thermality of the horizon.** Reading entanglement entropy as a black hole's thermodynamic entropy assumes the condensate looks thermal to an
   observer hovering outside the horizon. That is a definite calculation that has not yet been done.
 - **Other assumptions.** The closure condition above is assumed, not yet derived. The four tints are a choice supported by, but not derived
-  from, the model. The tint force must not act at long range, or it would conflict with cosmology.
+  from, the model. The gauge bosons of tint, which we call tieons (by analogy with gluons), must not act at long range, or they would conflict with
+  cosmology. Tieons are not photons: "photon" here always means the particle of light.
 
 The model does not single out general relativity at the smallest scales. Which theory of gravity holds at accessible curvatures (general
 relativity, or one of its curvature-squared extensions such as Starobinsky's) is left to observation.
@@ -220,10 +221,12 @@ formal theorem to the statement it supports. Spectra, entropies and continuum li
 
 ## How this work was done
 
-The fundamental ideas of this research were developed at first with paper and pen, then refined with stylus and tablet to a point where a
-substantive research question had been formulated. The author then used Claude (Anthropic; Opus 5.5 and Fable 5.2 models) to assist with
-derivations, numerical code, the Rocq and Lean formalizations, and manuscript preparation, and ChatGPT (OpenAI) to review intermediate results.
-The author checked the derivations, code, and text by hand and takes full responsibility for the content.
+The author began this work with pen and paper, and then stylus and tablet, developing the proposal that spacetime can be modeled as built from
+spacetime atoms (Sp-atoms) `/` and `\` that pair into spacetime molecules (Sp-molecules) `X = /\`, and working out their basic algebra and calculus
+into a well-posed research question. ChatGPT Pro (OpenAI) and Claude Opus 5.5 and Claude Fable 5.2 (Anthropic) were then used to assist with drafting
+the text, literature research, numerical calculations, and the formalization of proofs in Lean and Rocq. The author guided every step, checked every
+word of the text by hand, verified that the formal proofs compile and that the companion notebook reproduces the results, and takes full
+responsibility for every part of this work.
 
 ---
 

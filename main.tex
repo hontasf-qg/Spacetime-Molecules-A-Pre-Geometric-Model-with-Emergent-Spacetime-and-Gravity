@@ -57,8 +57,7 @@
 
 \title[Spacetime Molecules and the Superfluid Continuum]{Spacetime Molecules and the Superfluid Continuum: Gravitation and Observational Predictions}
 
-\author*[1]{\fnm{Hontas F.} \sur{Farmer}~\\
-\orcidlink[0000-0003-1510-7786]{0000-0003-1510-7786}}\email{hfarmer@csu.edu}
+\author*[1]{\fnm{Hontas F.} \sur{Farmer}~\orcidlink{0000-0003-1510-7786}}\email{hfarmer@csu.edu}
 
 \affil*[1]{\orgdiv{Department of Chemistry, Physics and Engineering}, \orgname{Chicago State University}, \orgaddress{\city{Chicago}, \postcode{60628}, \state{Illinois}, \country{USA}}}
 
@@ -83,8 +82,8 @@ about one spinor pair per bond. We derive observational consequences and state w
 %% ======================================================================
 
 General relativity tells us how geometry responds to energy, but it is silent on two questions that any account of what spacetime is made of has
-to answer. What is a gravitational wave a wave \emph{of}? And why does Newton's constant have the value it has, making gravity by far the weakest
-interaction? For a fluid the analogous questions have answers: a sound wave is a collective oscillation of molecules, and the speed of sound is set by
+to answer. What is a gravitational wave a wave \emph{of}? Why does Newton's constant have the value it does? Why is gravity so weak compared to the other
+fundamental forces? For a fluid the analogous questions have answers: a sound wave is a collective oscillation of molecules, and the speed of sound is set by
 how they bind. This paper studies a model in which both gravitational questions have definite answers, and works out what those answers predict.
 
 The primitive objects are two-component spinors, which Penrose argued are more basic than vectors \cite{PenroseRindler1984,Penrose1967,Penrose1971},
@@ -92,7 +91,8 @@ and the dynamics is a Wheeler--DeWitt constraint \cite{DeWitt1967,Wheeler1968}. 
 left-handed $\Lat$ and right-handed $\Rat$, attached to abstract patches with no ambient space. We call them \emph{spacetime atoms}, or
 \emph{Sp-atoms} for short, and a bound pair of one left and one right Sp-atom, $\Mol=\Lat\Rat$, a \emph{spacetime molecule}, or \emph{Sp-molecule}. The
 prefix marks that these are constituents of spacetime itself: the analogy with chemistry is one of structure, not of substance. Each Sp-atom also
-carries an internal label, \emph{tint}, gauged by a local $U(4)$. Everything else is derived under a short list of stated assumptions, and every
+carries an internal label, \emph{tint}, gauged by a local $U(4)$; the gauge bosons of tint, carried by the links, we call \emph{tieons}, by analogy
+with gluons. Everything else is derived under a short list of stated assumptions, and every
 derivation is checked numerically or by computer algebra in a companion notebook (Online Resource~1); the exact algebraic statements are also checked in
 the proof assistants Lean~4 and Rocq. The main results are these.
 \begin{enumerate}
@@ -148,7 +148,8 @@ Jacobson's thermodynamic derivation of Einstein's equation suggests \cite{Jacobs
 We use Carroll's conventions \cite{Carroll2019}: signature $(-,+,+,+)$, frame indices $a,b$, unprimed and primed spinor indices $A,A'$, tints
 $\alpha,\beta$, patches $i,j$, $\epsilon_{01}=+1$, and $\hbar=c=1$ unless SI units are stated. Statements are tagged by how they are established:
 \vtag{P} proved in the text, \vtag{R}/\vtag{L} machine-checked in Rocq/Lean~4, \vtag{S} computer algebra and \vtag{N} numerics in Online Resource~1, whose
-sections carry the numbers of the sections of this article.
+sections carry the numbers of the sections of this article. \emph{Photon} always means the electromagnetic photon, which enters only with matter
+(Sec.~\ref{sec:limits}); tieons are not photons.
 
 %% ======================================================================
 \section{Postulates and the mirror map}\label{sec:postulates}
@@ -496,7 +497,7 @@ coupling. \vtag{N}
 \end{result}
 The second variation of the one-loop effective action about this state is the random-phase approximation for the constraint (Appendix~\ref{app:rpa}).
 With frozen links the tensor channel lies in a gapless continuum, as for the $J=2$ modes of helium-3 B \cite{Volovik2009}. With fluctuating links but
-without closure there are eight massless transverse modes at $\omega=2\sin(q/2)$, protected by mirror antisymmetry but carrying closure defects
+without closure there are eight massless transverse modes at $\omega=2\sin(q/2)$ (six spin-connection modes and two tieon modes), protected by mirror antisymmetry but carrying closure defects
 comparable to their connection: \emph{torsion} waves (\nb{6.1}). The Sp-atoms alone give spin waves but no rigidity of shape.
 
 \subsection{Closure fixes the connection}\label{sec:closure}
@@ -540,7 +541,7 @@ for both TT polarizations and the breathing mode: the Sp-atom bubble vanishes an
 \end{result}
 
 These are graviton candidates: massless helicity-2 waves of the geometry, tint neutral as the Weinberg--Witten theorem requires \cite{WeinbergWitten1980}.
-They share the light cone of the tint gauge bosons, so everything that propagates on links travels at one speed, set by the adjacency of the graph.
+They share the light cone of the tieons, so everything that propagates on links travels at one speed, set by the adjacency of the graph.
 Neither sector produces a potential for uniform strain, and since $|d(k_1+k_2)|<|d(k_1)|+|d(k_2)|$ a link mode cannot decay into two (\nb{9.1}).
 
 \subsection{Why the Sp-atoms do not damp the waves}\label{sec:response}
@@ -626,7 +627,7 @@ exact lattice form}\label{fig:residue}
 \subsection{Screening by the stiffness of the condensate}\label{sec:screening}
 
 The superfluid's resistance to bending is an Einstein--Cartan term, and in a background tetrad it is a mass for the frame-rotation field: the tetrad acts
-as a Higgs field for local frame rotations \cite{StelleWest1980,Kibble1961,Hehl1976}, as a Cooper-pair condensate gives the photon a mass. The spin force
+as a Higgs field for local frame rotations \cite{StelleWest1980,Kibble1961,Hehl1976}, as a Cooper-pair condensate gives the photon a mass inside a superconductor. The spin force
 is confined to a penetration depth $1/m_\omega$, and what survives at long range is the coupling to energy. As in Fermi's theory,
 \begin{equation}
 G=\frac{\zeta g^2}{8\pi m_\omega^2},
@@ -705,7 +706,7 @@ relativity, Starobinsky's $R+R^2/6M^2$, and scalar--tensor extensions with a hea
 The Sp-atoms do not induce the stiffness, as they would in Sakharov's induced gravity \cite{Sakharov2000,Visser2002}. About the exact condensate the
 response to a frame twist splits into a pure rotation of the tetrad, absorbed by the auxiliary field, and a hopping current that mirror symmetry screens
 to within $2\times10^{-11}$ of the bare term at every frequency and momentum computed (\nb{8.4}). Mirror-asymmetric stationary states remain screened, and
-boost link variables couple only to the tint gauge field. Newton's constant is therefore neither a coupling in the microscopic action nor a one-loop
+boost link variables couple only to the tieon field. Newton's constant is therefore neither a coupling in the microscopic action nor a one-loop
 correction to it: it is a property of the state, the entanglement per unit area of the vacuum.
 
 %% ======================================================================
@@ -714,7 +715,7 @@ correction to it: it is a property of the state, the entanglement per unit area 
 
 \subsection{Predictions of the model}\label{sec:predictions}
 
-\emph{One light cone for link excitations.} The tensor and breathing modes and the tint gauge bosons travel on the light cone of the links
+\emph{One light cone for link excitations.} The tensor and breathing modes and the tieons travel on the light cone of the links
 (Proposition~\ref{prop:linkspec}).
 
 \emph{A breathing polarization,} ungapped at one loop (Result~\ref{res:tensor}). Multi-detector polarization tests favor tensor over purely scalar signals
@@ -752,15 +753,16 @@ $0.23$\,s for a GW150914-like remnant and about an hour for a $10^6M_\odot$ LISA
 \subsection{Conditions from existing data}\label{sec:conditions}
 
 \emph{Speed of gravity.} GW170817 bounds the difference between the speeds of gravity and light to $[-3\times10^{-15},+7\times10^{-16}]$
-\cite{GW170817GRB}. If light travels on the link cone this requires $\sigma^2\lesssim(1$--$6)\times10^{-15}$: a nearly rigid ground state. A cubic
+\cite{GW170817GRB}. Matter coupled only through the emergent tetrad, the electromagnetic field included, propagates on the link light cone at tree
+level (Sec.~\ref{sec:limits}); the bound then requires $\sigma^2\lesssim(1$--$6)\times10^{-15}$: a nearly rigid ground state. A cubic
 network gives a speed shift $v_0+A[S(\hat n)-\tfrac35]$; twenty multimessenger events at 100\,Mpc would reach $\sigma_A\sim4\times10^{-16}$ (\nb{9.2}).
 
-\emph{Dispersion of light.} If photons are link excitations, $E_{{\rm QG},2}=\sqrt{12/S}\,\hbar c/a=1.0$--$1.7\times10^{19}$\,GeV, about seven orders of
+\emph{Dispersion of light.} A photon regulated by the patch network, as in Sec.~\ref{sec:limits}, inherits the lattice dispersion, with $E_{{\rm QG},2}=\sqrt{12/S}\,\hbar c/a=1.0$--$1.7\times10^{19}$\,GeV, about seven orders of
 magnitude above the LHAASO bound from GRB 221009A \cite{LHAASO2024,Vasileiou2013}.
 
-\emph{Spin force} must be screened \cite{Heckel2008}; Eq.~\eqref{eq:consistency} confines it to about one patch. \emph{Tint} must not be a long-range
-force: sixteen massless tint bosons would add $\Delta N_{\rm eff}\approx0.86$ \cite{Planck2018params}, so tint must confine, acquire a gap, or decouple
-early.
+\emph{Spin force} must be screened \cite{Heckel2008}; Eq.~\eqref{eq:consistency} confines it to about one patch. \emph{Tieons} must not mediate a long-range
+force: sixteen massless tieons would add $\Delta N_{\rm eff}\approx0.86$ \cite{Planck2018params}, so they must confine, acquire a mass, or decouple
+early. Because tieons are not photons, this condition places no requirement on light.
 
 \subsection{Predictions inherited from the low-energy theory}\label{sec:inherited}
 
@@ -776,14 +778,14 @@ Statement & Observation and status\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Predictions of the model}}\\
 Horizon entropy $4.43\,A/a^2$; $\ell_P=0.238\,a$ & fixes $a=4.2\,\ell_P$ from measured $G$\\
-All link excitations share one light cone & GW170817, if light is on the link cone \cite{GW170817GRB}\\
+All link excitations share one light cone & GW170817, for photons on the link cone \cite{GW170817GRB}\\
 Breathing polarization, ungapped at one loop & polarization tests \cite{GW170814,GWTC3TGR}; detector coupling open\\
 Speed shift $\tfrac12C\sigma^2$, anisotropic, polarization dependent & $\sigma^2\lesssim10^{-15}$ (conditional); sky-dependent test\\
 Lattice dispersion, $E_{{\rm QG},2}\simeq10^{19}$\,GeV & seven orders above the LHAASO bound \cite{LHAASO2024}\\
 Echoes if the horizon is a surface & delay $\simeq0.23$\,s (GW150914-like); hours for LISA sources\\
 \multicolumn{2}{@{}l}{\emph{Conditions}}\\
 Spin force screened & torsion pendulums \cite{Heckel2008}; screening length $\simeq1.2\,a$\\
-Tint confined, gapped or decoupled & $\Delta N_{\rm eff}$ \cite{Planck2018params}\\
+Tieons confined, massive or decoupled & $\Delta N_{\rm eff}$ \cite{Planck2018params}\\
 Matter coupled without seeing the rest frame & Sec.~\ref{sec:limits}; bounds in \cite{KosteleckyRussell2011}\\
 \multicolumn{2}{@{}l}{\emph{Inherited, if an $R^2$ term is present}}\\
 Scalaron range $\sqrt{6\beta/\alpha}$ & $\lesssim8\times10^{-5}$\,m \cite{Lee2020,Berry2011}\\
@@ -809,12 +811,9 @@ axioms, and all but eight Rocq theorems are closed under the global context, the
 formal statement follows from its definitions, not that it says what the article says; the notebook maps each formal statement to its proposition.
 Spectra, entropies and continuum limits are numerical.
 
-\subsection{Research methods and use of large language models}\label{sec:llm}
+\subsection{Use of AI tools}\label{sec:llm}
 
-The fundamental ideas of this research were developed at first with paper and pen, then refined with stylus and tablet to a point where a substantive
-research question had been formulated. The author then used Claude (Anthropic; Opus~5.5 and Fable~5.2 models) to assist with derivations, numerical code,
-the Rocq and Lean formalizations, and manuscript preparation, and ChatGPT (OpenAI) to review intermediate results. The author checked the derivations,
-code, and text by hand and takes full responsibility for the content.
+The use of large language models in this work is described in the AI disclosure statement at the end of the article.
 
 %% ======================================================================
 \section{Discussion}\label{sec:discussion}
@@ -843,7 +842,7 @@ dispersion is Planck suppressed; and the displacement corrections require only a
 cutoff generically feeds into low-energy operators \cite{Collins2004}, and the model realizes this: coupling a Dirac field and a complex scalar only
 through the emergent tetrad, with time continuous along $u^\mu$, one-loop QED regenerates $\varepsilon_\gamma(u^\mu F_{\mu\nu})^2$ with
 $\varepsilon_\gamma\simeq0.0117\,e^2$, finite as the cutoff is removed, and a Yukawa scalar acquires a different coefficient, $0.0174\,g^2$ (\nb{11}). For
-the photon this is a speed shift $\delta c_\gamma/c\simeq5\times10^{-4}$, an isotropic Standard-Model-Extension coefficient $|\tilde\kappa_{\rm tr}|$ of
+the electromagnetic photon this is a speed shift $\delta c_\gamma/c\simeq5\times10^{-4}$, an isotropic Standard-Model-Extension coefficient $|\tilde\kappa_{\rm tr}|$ of
 that size, eleven orders of magnitude above the bounds \cite{KosteleckyRussell2011,GW170817GRB}. With time on the same footing as space (equal spacings)
 the same loop gives exactly zero by hypercubic symmetry, and matter built from the model's own mirror-paired Sp-atoms has no such term but also no running
 of the fine-structure constant. Matter must therefore be coupled without dimension-four preferred-frame operators. Three routes are open: treating time
@@ -875,7 +874,7 @@ are needed before absolute frequencies and mode norms become observables (\nb{6.
 algebra \cite{HKT1976} remain missing; they would also remove the breathing mode, as the Hamiltonian constraint does in general relativity
 \cite{Isham1993,Kiefer2012}.
 
-\emph{Tint and scope.} The fate of the tint $U(1)$ must be settled with the $\Delta N_{\rm eff}$ condition, and $\Nt=4$ remains a choice. The spectra use
+\emph{Tieons and scope.} The fate of the tieons must be settled with the $\Delta N_{\rm eff}$ condition, and $\Nt=4$ remains a choice. The spectra use
 one reference state, one loop, and periodic cubic graphs up to $14^3$; random and rewiring networks remain to be studied.
 
 %% ======================================================================
@@ -914,6 +913,13 @@ are also available at \url{https://github.com/hontasf-qg/Spacetime-Molecules-A-P
 \noindent\textbf{Code availability.} The code, including the Lean~4 and Rocq sources, is contained in Online Resource~1 and in the repository above.
 
 \noindent\textbf{Author contribution.} H.~F.~Farmer is the sole author: conceptualization, derivations, software, formal verification, and writing.
+
+\noindent\textbf{AI disclosure.} The author began this work with pen and paper, and then stylus and tablet, developing the proposal that spacetime can
+be modeled as built from spacetime atoms (Sp-atoms) $\Lat$ and $\Rat$ that pair into spacetime molecules (Sp-molecules) $\Mol=\Lat\Rat$, and working
+out their basic algebra and calculus into a well-posed research question. ChatGPT Pro (OpenAI) and Claude Opus~5.5 and Claude Fable~5.2 (Anthropic)
+were then used to assist with drafting the text, literature research, numerical calculations, and the formalization of proofs in Lean and Rocq. The
+author guided every step, checked every word of the text by hand, verified that the formal proofs compile and that the companion notebook reproduces
+the results, and takes full responsibility for every part of this work.
 
 \begin{appendices}
 
