@@ -1,0 +1,1124 @@
+%% ======================================================================
+%%  Spacetime Molecules and the Superfluid Continuum:
+%%  Gravitation and Observational Predictions
+%%  H. F. Farmer -- submission to Foundations of Physics
+%%  Springer Nature LaTeX template (sn-jnl.cls, v3.1), numbered Math & Physical Sciences reference style.
+%%  Files: main.tex, references.bib, Fig1.pdf ... Fig5.pdf (written by the companion notebook),
+%%         sn-jnl.cls and sn-mathphys-num.bst from the Springer Nature template package.
+%%  Online Resource 1: spacetime_molecules_notebook.ipynb (sections numbered as in this article).
+%%  Compile: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%% ======================================================================
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}[theorem]{Proposition}%
+\theoremstyle{thmstylethree}%
+\newtheorem{postulate}{Postulate}%
+\newtheorem{assumption}{Assumption}%
+\newtheorem{definition}{Definition}%
+\newtheorem{result}{Result}%
+\newtheorem{conjecture}{Conjecture}%
+
+\raggedbottom
+\makeatletter\@ifundefined{UrlBreaks}{}{\g@addto@macro\UrlBreaks{\do\-}}\makeatother
+
+\newcommand{\Lat}{\ensuremath{/}}
+\newcommand{\Rat}{\ensuremath{\backslash}}
+\newcommand{\Mol}{\ensuremath{X}}
+\newcommand{\ket}[1]{\ensuremath{|#1\rangle}}
+\newcommand{\bra}[1]{\ensuremath{\langle #1|}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Hc}{\hat{H}}
+\newcommand{\Tc}{\hat{T}}
+\newcommand{\Vc}{\hat{V}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SLC}{SL(2,\mathbb{C})}
+\newcommand{\SU}{SU(2)}
+\newcommand{\Nt}{N_t}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\vtag}[1]{\textsf{\small[#1]}}
+\newcommand{\nb}[1]{\S#1}
+
+\begin{document}
+
+\title[Spacetime Molecules and the Superfluid Continuum]{Spacetime Molecules and the Superfluid Continuum: Gravitation and Observational Predictions}
+
+\author*[1]{\fnm{Hontas F.} \sur{Farmer}}\email{hfarmer@csu.edu}
+
+\affil*[1]{\orgdiv{Department of Chemistry, Physics and Engineering}, \orgname{Chicago State University}, \orgaddress{\city{Chicago}, \postcode{60628}, \state{Illinois}, \country{USA}}}
+
+\abstract{What is a gravitational wave a wave of, and what sets the strength of gravity? We study a pre-geometric model in which both
+questions have definite answers. Its degrees of freedom are fermionic two-component spinors, spacetime atoms of two mirror species, on abstract patches
+with no ambient space; each carries an internal gauge label, tint, and physical states obey a Wheeler--DeWitt constraint. One atom of each species
+forms a spacetime molecule, which is a null vector: the null cone arises already at the scale of a single molecule, built from spinor pairings, not
+assumed. Mirror symmetry forces the constraint to be odd under exchange of the species; it is then solved exactly, and its physical states are
+molecular states and phase-coherent condensates: spacetime is a molecular superfluid. Link holonomies give torsion and curvature, and requiring transported edges to close yields
+two massless tensor modes and a breathing mode, so a gravitational wave is a ripple in how neighboring atoms pair. These waves carry spin
+charge and alone define no Newton constant. A horizon cuts bond molecules, and the entanglement of the exact condensate
+across it obeys an area law with no adjustable parameter, $S=4.43\,A/a^2$ for patch size $a$. Equating this with the Bekenstein--Hawking entropy gives
+$G=c^3a^2/(17.7\,\hbar)$: a patch of space is about four Planck lengths across, and gravity is weak because spacetime is entangled across any surface by
+about one spinor pair per bond. We derive observational consequences and state what remains open, notably the preferred frame.}
+
+\keywords{pre-geometry, emergent spacetime, quantum gravity, superfluid vacuum, black-hole entropy, Newton's constant}
+
+\maketitle
+
+%% ======================================================================
+\section{Introduction}\label{sec:intro}
+%% ======================================================================
+
+General relativity tells us how geometry responds to energy, but it is silent on two questions that any account of what spacetime is made of has
+to answer. What is a gravitational wave a wave \emph{of}? And why does Newton's constant have the value it has, so that gravity is by far the
+weakest interaction? For a fluid the analogous questions have answers. A sound wave is a collective oscillation of molecules, and the speed of sound
+is a property of the molecules and of how they bind. This paper studies a model of pre-geometric constituents in which both gravitational questions
+receive definite answers, and it works out what those answers predict.
+
+The primitive objects of the model are two-component spinors, the objects that Penrose argued are more basic than vectors
+\cite{PenroseRindler1984,Penrose1967,Penrose1971}, and its dynamics is a Wheeler--DeWitt constraint \cite{DeWitt1967,Wheeler1968}. Two postulates
+define it (Sec.~\ref{sec:postulates}). The degrees of freedom are fermionic spinors of two mirror species, left-handed $\Lat$ and right-handed $\Rat$,
+which we call \emph{spacetime atoms}, or atoms for short. They are attached to abstract patches with no ambient space, and physical states obey a
+local constraint. Each atom also carries an internal label, \emph{tint}, gauged by a local $U(4)$. A left and a right atom together form a bosonic
+\emph{spacetime molecule} $\Mol=\Lat\Rat$, or molecule for short. The names follow the chemical analogy: these are constituents of spacetime, not of
+matter in spacetime. Everything else is derived, under a short list of stated assumptions, and each derivation is checked numerically or by computer algebra in a companion notebook
+(Online Resource~1), with the exact algebraic statements also checked in the proof assistants Lean~4 and Rocq.
+
+The main results, in the order in which they are derived, are these.
+\begin{enumerate}
+\item \emph{The null cone arises at the scale of a single spacetime molecule} (Sec.~\ref{sec:lightcone}). A spacetime molecule is a null vector, so
+the null cone is present already for one pair of atoms, before there is any notion of space or distance. For any number of tints the molecules on a
+patch obey $M^{ab}-T^aT^b=\Omega^2\eta^{ab}$, so every patch carries the Minkowski light cone and a single conformal factor, which measures how
+strongly the atoms pair. Shape, curvature and waves must therefore live in the relations between patches.
+\item \emph{Spacetime is a molecular superfluid} (Sec.~\ref{sec:constraint}). Within local quadratic constraints, the mirror symmetry forces the
+constraint to be odd under exchange of the species. It is then solved exactly: its physical states are molecular states and phase-coherent
+molecular condensates, and the zero-point constants of the two species cancel.
+\item \emph{A gravitational wave is a pairing wave} (Secs.~\ref{sec:geometry}--\ref{sec:waves}). Link holonomies give curvature and closure defects
+give torsion. Requiring transported edges to close fixes the connection from the tetrad in closed form and yields two massless tensor modes and a
+breathing mode on the light cone of the links: traveling ripples in how neighboring atoms pair. An exact response theorem, a consequence of the same
+mirror symmetry, explains why the atoms do not damp them.
+\item \emph{Bare gravitons carry spin, not mass} (Sec.~\ref{sec:spin}). The forward scattering amplitude of the network's tensor modes changes sign with
+relative helicity: the link sector contains a strong spin force and no Newton constant. A stiffness of the condensate, an Einstein--Cartan term,
+screens that force and supplies the coupling to energy.
+\item \emph{Newton's constant is fixed by horizon entanglement} (Sec.~\ref{sec:entropy}). A horizon cuts bond molecules. The entanglement entropy of the
+exactly known condensate across a flat cut obeys an area law with no adjustable parameter, $S=4.43\,A/a^2$. Bekenstein and Hawking's $S=A/4G$ then
+gives $G=c^3a^2/(17.7\,\hbar)$, $\ell_P=0.238\,a$. The same number fixes the stiffness that screens the spin force at a value of order one.
+\item \emph{Observational consequences} (Sec.~\ref{sec:obs}). All link excitations share one light cone; the breathing polarization is not gapped at
+one loop; displacement fluctuations of the network shift the speed of gravitational waves anisotropically and differently for different
+polarizations; the quadratic dispersion scale of the links is $1$--$2\times10^{19}$\,GeV; and if the condensate has a surface at the horizon,
+gravitational-wave echoes follow.
+\end{enumerate}
+Section~\ref{sec:discussion} collects what these results say about the nature of spacetime and of $G$, and then what remains open. The most serious
+open problem is the preferred frame that any condensate carries; we state precisely what it requires of a matter sector.
+
+\subsection{Relation to other programs}\label{sec:relation}
+
+Many programs build geometry from something more primitive
+\cite{Sakharov2000,Visser2002,Adler1982,Akama1978,AkamaCMT1978,Wetterich2004,Wetterich2011,Diakonov2011,VladimirovDiakonov2012,Volovik2022,Volovik2024,SinhaSivaramSudarshan1976,Volovik2009,Barcelo2011,Penrose1971,Rovelli2004,Thiemann2007,BLMS1987,AJL2004,GielenOritiSindoni2013,KMS2008,GuWen2012,Xu2006}.
+We state where the present model departs from the closest of them; the differences are the reason for studying it, and they are not offered as
+improvements judged by the standards of those programs.
+
+\emph{Spin networks and loop quantum gravity} \cite{Penrose1971,Rovelli2004,Thiemann2007}. Penrose's combinatorial spacetime builds directions from
+spin-$\tfrac12$ combinatorics, and spin-network states carry $\SU$ representations on the edges of a graph, with geometry read off from flux
+operators. Here the labels are fermionic Weyl-spinor \emph{modes} on patches, of two mirror chiralities; $\SU$ appears only as the transport between
+patches. The light cone and the tetrad are bilinears of atoms of opposite chirality, the dynamics is a single Wheeler--DeWitt constraint that is solved
+exactly for fixed links, and its physical states are paired. A tint gauge symmetry, with no counterpart in loop gravity, decides the channel in which
+the tetrad enters. For black holes, loop gravity reproduces the Bekenstein--Hawking coefficient by choosing the Barbero--Immirzi parameter when it
+counts horizon punctures \cite{Rovelli1996,ABCK1998}. Here the entropy is the entanglement of a condensate across a cut; its coefficient per unit area
+is computed, and the matching fixes the patch size in Planck units.
+
+\emph{Group-field-theory condensates} \cite{GielenOritiSindoni2013}. The idea that macroscopic spacetime is a condensate of quanta of geometry is
+closest in spirit. The difference lies in the constituents: here they are fermions of two chiralities that condense in pairs, and the tetrad is the
+pairing (Cooper-channel) field.
+
+\emph{Composite tetrads} \cite{Akama1978,Wetterich2004,Wetterich2011,Diakonov2011,VladimirovDiakonov2012,ObukhovHehl2012,Volovik2022,Volovik2024}.
+Metrics and tetrads built from fermion bilinears go back to Akama and were developed by Wetterich, Diakonov, and Volovik, for whom the tetrad is the
+order parameter of a symmetry-breaking transition. There the composite metric is an expectation value that is nonzero only in a broken phase, and the
+Lorentzian signature is imposed or obtained by continuation from Euclidean signature. Here the light-cone identity holds for every configuration of
+commuting atoms and the signature is that of the determinant on Hermitian $2\times2$ matrices; the condensate supplies scale and, through the bonds,
+shape.
+
+\emph{Superfluid vacua and analog gravity} \cite{SinhaSivaramSudarshan1976,Zloshchastiev2020,Volovik2009,Barcelo2011}. That the vacuum might be a
+superfluid of fermion pairs is old, but in those models the pairs live in a pre-existing space. Here each elementary pair is a spacetime molecule that
+already carries the null cone, and there is no space for it to live in.
+
+\emph{Causal sets and induced gravity} \cite{BLMS1987,BombelliHensonSorkin2009,Sakharov2000,Jacobson1995}. Causal sets reconcile discreteness with
+Lorentz invariance by random sprinkling; the network here has finite valency and a rest frame, and Sec.~\ref{sec:limits} returns to what that
+implies. Sakharov's induced gravity obtains $G$ from matter loops; we find that the atoms do not induce an Einstein term at one loop, and that $G$
+instead follows from horizon entanglement, as Jacobson's thermodynamic derivation of Einstein's equation suggests.
+
+\subsection{Conventions}\label{sec:conventions}
+
+We use Carroll's conventions \cite{Carroll2019}: signature $(-,+,+,+)$, $\eta_{ab}={\rm diag}(-1,1,1,1)$, frame indices $a,b$. Capital Latin letters
+$A,A'$ are unprimed and primed spinor indices, Greek $\alpha,\beta$ label tints, and $i,j$ label patches; $\epsilon_{01}=+1$ and $\hbar=c=1$ unless
+SI units are stated. Statements are tagged by how they are established: \vtag{P} proved in the text, \vtag{R}/\vtag{L} machine-checked in
+Rocq/Lean~4, \vtag{S} computer algebra and \vtag{N} numerics in Online Resource~1. The notebook's sections carry the numbers of the sections of this
+article.
+
+%% ======================================================================
+\section{Postulates and the mirror map}\label{sec:postulates}
+%% ======================================================================
+
+\subsection{Two postulates}\label{sec:twopostulates}
+
+\begin{postulate}[Atoms]\label{post:atoms}
+There is no ambient space. The degrees of freedom are fermionic spinor atoms (spacetime atoms) of two species attached to abstract patches whose adjacency is purely
+combinatorial. Left atoms $\Lat$ carry a two-component spinor on which $\SLC$ acts, preserving the antisymmetric pairing $\epsilon_{AB}$; right atoms
+$\Rat$ are their mirror images (complex conjugates). Physical states are annihilated by a Wheeler--DeWitt constraint built from neighboring atoms, and
+the mirror map $\Lat\leftrightarrow\Rat$ maps the space of physical states to itself.
+\end{postulate}
+
+\begin{postulate}[Tint]\label{post:tint}
+Each atom carries an internal label, tint, on which a local $U(\Nt)$ acts, $\Lat$ atoms in the fundamental representation and $\Rat$ atoms in its
+conjugate, as the mirror map requires. Tint is a gauge label: physical states are tint singlets up to flux carried by the links. We take $\Nt=4$;
+Sec.~\ref{sec:curvmol} gives the results that support this value.
+\end{postulate}
+
+Postulate~\ref{post:atoms} packs in five ingredients, each of which does work below: spinor structure, Fermi statistics, the mirror pairing,
+locality, and the Wheeler--DeWitt principle, that there is no external time.
+
+\paragraph{What is postulated and what emerges.} We call the model \emph{pre-geometric} in a precise sense: at the base level there is no manifold,
+no metric, no coordinates, and no space in which the patches sit. A patch is an index; adjacency is a graph. A spinor is a label in a fibre
+$\mathbb C^2$ at each patch, acted on by $\SLC$, not a section of a spin bundle over a manifold. \emph{Emergent} means that every geometric quantity
+used below is a function of the state of the atoms and links: the light cone and the conformal factor at a patch (kinematic, Sec.~\ref{sec:lightcone}),
+the tetrad as the expectation value of bond molecules, the connection and the curvature (Sec.~\ref{sec:geometry}), gravitational waves as collective
+modes (Sec.~\ref{sec:waves}), and the strength of gravity as a property of the entanglement of the state (Sec.~\ref{sec:entropy}). Comparing with a
+continuum geometry requires a map from the graph to coordinates, used only to read off continuum limits. The existence of spinor fields in the emergent
+continuum is then not an extra assumption. By Geroch's theorem a noncompact spacetime admits a spinor structure exactly when it admits a global
+orthonormal tetrad \cite{Geroch1968}, and the condensate supplies one wherever the bond-molecule tetrad is nondegenerate. Figure~\ref{fig:overview}
+summarizes the chain from atoms to gravity and the status of each step.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig1.pdf}
+\caption{From atoms to gravity. (a) Two mirror species of fermionic spinor atoms with a $U(4)$ tint label; the mirror map forces a mirror-odd
+constraint whose physical states are molecules and condensates (Sec.~\ref{sec:constraint}). (b) A spacetime molecule $\Mol=\Lat\Rat$ is null: the null cone
+arises at the scale of a single molecule, and every patch carries it (Sec.~\ref{sec:lightcone}). (c) Holonomies and closure defects give curvature and torsion; tint places the tetrad in the pairing
+channel (Sec.~\ref{sec:geometry}). (d) Closed links carry two tensor modes and a breathing mode, undamped by the atoms (Sec.~\ref{sec:waves}).
+(e) Bare gravitons carry spin charge; a condensate stiffness screens it (Sec.~\ref{sec:spin}). (f) Horizon entanglement fixes $G$ in units of the patch
+size (Sec.~\ref{sec:entropy}). Shading and hatching mark the status of each step: postulate or assumption, derived, derived under a stated condition,
+open}\label{fig:overview}
+\end{figure}
+
+\subsection{The mirror map is antiunitary}\label{sec:mirror}
+
+Each patch $i$ carries fermionic modes $a_{iA\alpha}$ ($\Lat$) and $b_{iA'\alpha}$ ($\Rat$) obeying canonical anticommutation relations
+\cite{JordanWigner1928}; spin-$\frac12$ atoms are fermions, as spin--statistics requires once Lorentz invariance emerges \cite{Pauli1940}.
+Postulate~\ref{post:atoms} calls right atoms the complex conjugates of left atoms. On the Fock space this is implemented as follows.
+\begin{definition}[Mirror map]\label{def:mirror}
+Let $S$ exchange the modes, $Sa_mS^\dagger=b_m$, $Sb_mS^\dagger=a_m$, and let $K$ be complex conjugation in the occupation basis. The mirror map is the
+antiunitary $\Theta=SK$, with $\Theta^2=\one$.
+\end{definition}
+The antiunitary form is needed: the unitary exchange alone maps the family of constraints of Sec.~\ref{sec:constraint} out of itself as soon as a link
+holonomy is nontrivial (\nb{2.2}).
+
+\subsection{Assumptions}\label{sec:assumptions}
+
+\begin{assumption}[Quantum framework]\label{ass:qm}
+States form the fermionic Fock space of the atoms with its inner product.
+\end{assumption}
+Only $\SU\subset\SLC$ preserves the anticommutation relations: a boost $g$ acting as $a\to ga$ gives $\{(ga)_A,(ga)^\dagger_B\}=(gg^\dagger)_{AB}$. The
+Fock inner product therefore selects the compact subgroup for transport between patches, as in the real Ashtekar--Barbero formulation
+\cite{Barbero1995,Holst1996}, and boosts are a covariance of commuting spinors rather than a unitary gauge symmetry (\nb{2.3}).
+\begin{assumption}[Cells]\label{ass:cells}
+Patches, links, faces (closed loops of links), and 3-cells (closed surfaces of faces) form a cell complex.
+\end{assumption}
+\begin{assumption}[Closure]\label{ass:closure}
+Transported edge vectors close around every face (the links are torsion free), and a bond molecule seen from either end describes the same edge
+(edge reversal).
+\end{assumption}
+\begin{assumption}[Modeling choices]\label{ass:choices}
+The lowest interaction is the molecule--molecule binding in its orientation-odd form; links are single; the bond term is Lorentz invariant.
+\end{assumption}
+Assumption~\ref{ass:closure} is the one with physical content beyond the postulates. Section~\ref{sec:waves} shows what it does, and
+Conjecture~\ref{conj:closure} (Sec.~\ref{sec:limits}) states when it would follow from the dynamics.
+
+%% ======================================================================
+\section{The null cone of a spacetime molecule}\label{sec:lightcone}
+%% ======================================================================
+
+\subsection{A spacetime molecule is null}\label{sec:null}
+
+At a patch, left atoms span a two-dimensional complex space with the pairing $\omega(\psi,\phi)=\epsilon_{AB}\psi^A\phi^B$, preserved by $\SLC$;
+right atoms span the conjugate space. A spacetime molecule is $\Mol^{AA'}=\Lat^A\Rat^{A'}$. Identifying Hermitian $2\times2$ matrices with an internal Minkowski
+space, $\Mol^{AA'}=\tfrac{1}{\sqrt2}\Mol^a(\sigma_a)^{AA'}$ with $\sigma_a=(\one,\vec\sigma)$, one finds
+\begin{equation}
+\eta_{ab}\Mol^aY^b=-\epsilon_{AB}\epsilon_{A'B'}\Mol^{AA'}Y^{BB'},\qquad \det\Mol=-\tfrac12\eta_{ab}\Mol^a\Mol^b .
+\label{eq:etaeps}
+\end{equation}
+The Minkowski inner product is therefore not an input. It is the unique bilinear form on molecules built from the atom pairing, and its signature is
+that of the determinant.
+
+\begin{proposition}[Molecules]\label{prop:null}
+(a) A two-atom composite transforms as a Lorentz vector if and only if the atoms have opposite handedness. (b) For any left atom $\xi$, the elementary
+molecule $\ell^{AA'}=\xi^A\bar\xi^{A'}$ is a real, future-directed null vector, invariant under $\xi\to e^{i\chi}\xi$. \vtag{P, R, L, S}
+\end{proposition}
+\begin{proof}
+(a) $(\tfrac12,0)\otimes(0,\tfrac12)=(\tfrac12,\tfrac12)$, while $(\tfrac12,0)\otimes(\tfrac12,0)=(0,0)\oplus(1,0)$. (b) $\ell$ is Hermitian of rank
+one, so $\det\ell=0$, and $\tr\ell>0$.
+\end{proof}
+
+Every elementary spacetime molecule is a null vector: the null cone is present already at the scale of a single molecule, before any notion of
+space or distance exists. Timelike and spacelike directions appear only for combinations of molecules.
+
+\subsection{The tint-invariant metric}\label{sec:tintmetric}
+
+Let a patch carry left atoms $\lambda_\alpha$ ($\alpha=1,\dots,\Nt$) with mirror partners $\bar\lambda_\alpha$, and molecules
+$\Mol_{\alpha\beta}^{AA'}=\lambda^A_\alpha\bar\lambda^{A'}_\beta$. Under $U(\Nt)$ the \emph{tint-neutral molecule} $T=\sum_\alpha\Mol_{\alpha\alpha}$ and
+the tensor $M^{ab}=\sum_{\alpha\beta}\Mol^a_{\alpha\beta}\Mol^b_{\beta\alpha}$ are invariant. Write $\omega_{\alpha\beta}=\omega(\lambda_\alpha,\lambda_\beta)$.
+
+\begin{proposition}[Tint-invariant metric]\label{prop:tintmetric}
+For every configuration of atoms
+\begin{equation}
+M^{ab}-T^aT^b=\Omega^2\eta^{ab},\qquad \Omega^2=\det T=\sum_{\alpha<\beta}|\omega_{\alpha\beta}|^2 .
+\label{eq:tintmetric}
+\end{equation}
+Hence $\eta_{ab}T^aT^b=-2\Omega^2\le0$: the tint-neutral molecule is timelike (null only if all atoms are parallel), and the metric read off from
+Eq.~\eqref{eq:tintmetric} is nondegenerate exactly when $\Omega^2>0$. For $\Nt=2$ the four molecules $\Mol_{11},\Mol_{22},\Mol_{12},\Mol_{21}$ form a
+Newman--Penrose null tetrad \cite{NewmanPenrose1962}. \vtag{P, R, L, N}
+\end{proposition}
+\begin{proof}
+For each pair $\alpha<\beta$ the dyad identity $\psi^A\phi^B-\phi^A\psi^B=\omega(\psi,\phi)\epsilon^{AB}$ turns
+$\Mol_{\alpha\beta}\Mol_{\beta\alpha}+\Mol_{\beta\alpha}\Mol_{\alpha\beta}-\Mol_{\alpha\alpha}\Mol_{\beta\beta}-\Mol_{\beta\beta}\Mol_{\alpha\alpha}$ into
+$-|\omega_{\alpha\beta}|^2\epsilon^{AB}\epsilon^{A'B'}=|\omega_{\alpha\beta}|^2\eta^{ab}$; summing over pairs gives Eq.~\eqref{eq:tintmetric}. The value
+of $\det T$ is the Cauchy--Binet formula.
+\end{proof}
+
+The only geometric datum a single patch carries is the conformal factor $\Omega^2$, which measures how strongly its atoms pair. The light cone is
+rigid; shape, curvature and gravitational waves must live in the relations between patches. The tint-neutral molecule singles out a time direction at
+each patch, and local Lorentz transformations are re-pairings of atoms; left atoms see only the self-dual half of a Lorentz transformation
+\cite{PenroseRindler1984,Plebanski1977}.
+
+\subsection{Commuting spinors and fermionic atoms}\label{sec:operators}
+
+Propositions~\ref{prop:null} and~\ref{prop:tintmetric} concern c-number spinors. For fermionic operators the molecule $\hat\Mol_{AA'}=a_Ab_{A'}$ on one
+patch with one tint obeys
+\begin{equation}
+\hat\Mol_{00'}\hat\Mol_{11'}-\hat\Mol_{01'}\hat\Mol_{10'}=-\tfrac12\big(\epsilon^{AB}a_Aa_B\big)\big(\epsilon^{A'B'}b_{A'}b_{B'}\big),
+\label{eq:opdet}
+\end{equation}
+which annihilates every state with at most one left or one right atom on the patch: on that sector a single molecule is null as an operator identity.
+The vector identity itself does not lift to operators. For $N^a=a^\dagger\sigma^aa$ the anticommutation relations give
+\begin{equation}
+\eta_{ab}N^aN^b=2N^0-8\,n_\uparrow n_\downarrow ,
+\label{eq:NN}
+\end{equation}
+so a single atom has $\eta(N,N)=+2$ \vtag{R, L, N}. When two same-handed atoms are present, Eq.~\eqref{eq:opdet} is the product of their spin-singlet
+pair operators: the operator counterpart of $\Omega^2$, in which each occupied mode plays the role of one classical atom. The light-cone identities
+therefore hold for coherent-state spinors and mean fields, which is how the tetrad enters below (\nb{3.3}).
+
+\subsection{Curvature molecules and four tints}\label{sec:curvmol}
+
+In spinor form the Riemann tensor splits into the Weyl spinor $\Psi_{ABCD}$, the trace-free Ricci spinor $\Phi_{ABA'B'}$, and the scalar
+$R$ \cite{PenroseRindler1984}. The smallest groups of atoms with these quantum numbers are fixed by Fermi statistics: a wave function of $n$
+same-handed atoms is antisymmetric in the combined (spin, tint) label, so by the dual Cauchy identity \cite{Macdonald1995,FultonHarris1991} a spin
+Young diagram $\mu$ is paired with the conjugate tint diagram $\mu'$.
+
+\begin{proposition}[Curvature molecules]\label{prop:weylmol}
+(a) Two left atoms in the spin-1 state are antisymmetric in tint, so a trace-free Ricci configuration needs four atoms and $\Nt\ge2$. (b) Four left
+atoms in the spin-2 state have tint content $\Lambda^4\mathbb C^{\Nt}$, of dimension $\binom{\Nt}{4}$: empty for $\Nt<4$, an $SU(4)$ singlet for
+$\Nt=4$, a nontrivial multiplet for $\Nt>4$; at $\Nt=4$ the 70 four-atom states decompose as $5\cdot\mathbf1+3\cdot\mathbf{15}+1\cdot\mathbf{20}'$.
+(c) Every $U(\Nt)$-singlet state of the atoms on one patch has equal left and right spin, $j_L=j_R$, for every $\Nt$. \vtag{P, R, L, N}
+\end{proposition}
+\begin{proof}
+(a) Spin $\mu=(2)$ pairs with tint $\mu'=(1,1)$. (b) $\mu=(4)$ pairs with $\mu'=(1,1,1,1)$; the decomposition is confirmed with spin and $SU(4)$
+Casimirs on the full Fock space. (c) Right atoms carry $S_{\nu'}$ of the conjugate tint representation; by Schur's lemma
+$S_{\mu'}\otimes\overline{S_{\nu'}}$ contains a singlet only for $\mu=\nu$, hence $j_L=j_R$.
+\end{proof}
+
+Weyl curvature therefore first appears with four tints, and $\Nt=4$ is the only value for which the helicity-carrying half of the Weyl molecule is an
+$SU(4)$ singlet. By part (c), however, no single-patch tint singlet carries Weyl content $(2,0)$: curvature that obeys the geometric identities is
+carried by link holonomies (Sec.~\ref{sec:geometry}), which are tint neutral for any $\Nt$. The four-tint threshold supports, but does not derive,
+$\Nt=4$ (\nb{3.4}).
+
+%% ======================================================================
+\section{The constraint and the molecular superfluid}\label{sec:constraint}
+%% ======================================================================
+
+\subsection{Why the constraint is mirror odd}\label{sec:mirrorodd}
+
+A constraint built from two non-negative parts, $(\Tc+\Vc)\ket\Psi=0$ with $\Tc,\Vc\ge0$, forces $\Tc\ket\Psi=\Vc\ket\Psi=0$, since
+$0=\|\Tc^{1/2}\Psi\|^2+\|\Vc^{1/2}\Psi\|^2$. A network of ordinary oscillators thus admits no state in which binding and transfer balance
+nontrivially. Each link $\langle ij\rangle$ carries a transporter $W_{ij}=U_{ij}\otimes V_{ij}$, with $U_{ij}\in\SU$ for spin and $V_{ij}\in U(\Nt)$ for
+tint, and $W_{ji}=W_{ij}^{-1}$. The gauge-covariant bond operator $\hat B^\Lat_{ij}=(a_i-W_{ij}a_j)^\dagger(a_i-W_{ij}a_j)\ge0$ vanishes only when the
+atom at $i$ agrees with the atom transported from $j$; $\hat B^\Rat_{ij}$ is defined with $b$ and $\bar W_{ij}$. The local quadratic constraints allowed
+by the symmetries (Sec.~\ref{sec:pairing}) are $\Hc(c_\Lat,c_\Rat)=c_\Lat\,a^\dagger ha+c_\Rat\,b^\dagger\bar hb$ with $h=\epsilon_0\one+J\Delta_W$, where
+$\Delta_W$ is the connection Laplacian, $(\Delta_W)_{ii}=z_i\one$, $(\Delta_W)_{ij}=-W_{ij}$, and $z_i$ is the coordination number.
+
+\begin{proposition}[Mirror oddness]\label{prop:mirrorodd}
+Let $h>0$. If $\ker\Hc(c_\Lat,c_\Rat)$ contains a nonvacuum state and is mapped to itself by $\Theta$, then $c_\Rat=-c_\Lat$. Conversely
+$\Theta\Hc(c,-c)\Theta^{-1}=-\Hc(c,-c)$, and its kernel is nontrivial and mirror invariant. \vtag{P, R, L, N}
+\end{proposition}
+\begin{proof}
+In normal modes ($hu_k=\epsilon_ku_k$, $c_k=u_k^\dagger a$, $d_k=u_k^Tb$, so that $\Theta c_k\Theta^{-1}=d_k$) a Fock state with occupied sets
+$(S_\Lat,S_\Rat)$ has eigenvalue $c_\Lat E(S_\Lat)+c_\Rat E(S_\Rat)$ with $E(S)=\sum_{k\in S}\epsilon_k$, and $\Theta$ maps it to $(S_\Rat,S_\Lat)$. A
+mirror-invariant kernel containing $(S_\Lat,S_\Rat)\neq(\emptyset,\emptyset)$ contains its mirror; adding the two conditions gives
+$(c_\Lat+c_\Rat)[E(S_\Lat)+E(S_\Rat)]=0$.
+\end{proof}
+
+No genericity assumption is needed. Outside the quadratic class the conclusion fails ($\Hc^2$ is mirror even with the same kernel as $\Hc$), so there
+mirror oddness would be a choice (\nb{4.1}). Within the class, the indefinite, mirror-antisymmetric structure is what the mirror pairing of
+Postulate~\ref{post:atoms} requires once there are physical states at all. We set $c_\Lat=-c_\Rat=1$:
+\begin{equation}
+\Hc=\epsilon_0\sum_i\hat D_i+J\sum_{\langle ij\rangle}\big(\hat B^\Lat_{ij}-\hat B^\Rat_{ij}\big)=a^\dagger ha-b^\dagger\bar hb ,\qquad \hat D_i=\hat N_{\Lat i}-\hat N_{\Rat i}.
+\label{eq:H}
+\end{equation}
+Expanding the bonds splits $\Hc=\Tc+\Vc$ into a binding $\Vc=\sum_i(\epsilon_0+Jz_i)\hat D_i$, diagonal in the occupation basis, and a transfer
+$\Tc=-J\sum_{\langle ij\rangle}[a_i^\dagger W_{ij}a_j-b_i^\dagger\bar W_{ij}b_j+{\rm h.c.}]$. The bond that binds neighbors is the channel along which
+configurations change, and physical states satisfy the balance $\Tc\ket\Psi=-\Vc\ket\Psi$. Each sector is stable, $a^\dagger ha\ge\epsilon_0\hat N_\Lat$,
+so all indefiniteness lies in the relative sign of the two species.
+
+\subsection{Exact solution}\label{sec:exact}
+
+With normal modes as above,
+\begin{equation}
+\Hc=\sum_k\epsilon_k\big(c_k^\dagger c_k-d_k^\dagger d_k\big).
+\label{eq:Hdiag}
+\end{equation}
+
+\begin{theorem}[Physical states]\label{thm:kernel}
+Let $E(m,n)=\sum_k\epsilon_k(m_k-n_k)$ for normal-mode occupations $m_k,n_k\in\{0,1\}$, and $\Mol^\dagger_k=c_k^\dagger d_k^\dagger$.
+(a) $\ker\Hc$ is spanned by the Fock states with $E=0$.
+(b) Every multi-molecule state $\Mol^\dagger_{k_1}\cdots\Mol^\dagger_{k_r}\ket0$ with distinct modes solves $\Hc\ket\Psi=0$.
+(c) $\dim\ker\Hc=\sum_EN(E)^2$, with $N(E)$ the number of mode subsets of total energy $E$. If the distinct levels $\lambda$ (degeneracy $g_\lambda$) are
+boundedly nonresonant, i.e.\ $\sum_\lambda r_\lambda\epsilon_\lambda=0$ with integers $|r_\lambda|\le g_\lambda$ implies $r=0$, then $\ker\Hc$ is the
+molecular Fock space, of dimension $\prod_\lambda\binom{2g_\lambda}{g_\lambda}$.
+(d) Every BCS-type condensate $\prod_k(u_k+v_k\Mol^\dagger_k)\ket0$ is a physical state.
+(e) With antisymmetric ordering the zero-point constants of the two species cancel mode by mode, for every connection. \vtag{P, R, L, N}
+\end{theorem}
+\begin{proof}
+(a) Eq.~\eqref{eq:Hdiag} is diagonal with eigenvalue $E$. (b) $\Mol^\dagger_k$ raises $m_k$ and $n_k$ together. (c) Bounded nonresonance forces equal
+occupations of each level in the two sectors; choosing $p$ of $g_\lambda$ modes in each gives $\sum_p\binom{g_\lambda}{p}^2=\binom{2g_\lambda}{g_\lambda}$.
+(d) Each factor commutes with $\Hc$. (e) $\tfrac12(c^\dagger c-cc^\dagger)=c^\dagger c-\tfrac12$, and $-\tfrac12\tr h+\tfrac12\tr\bar h=0$.
+\end{proof}
+
+Under bounded nonresonance the atoms are confined into $\Lat\Rat$ pairs and unpaired atoms are unphysical. A weaker hypothesis does not suffice with
+degeneracy: for levels 1 and 2, each doubly degenerate, the kernel has 44 states of which 36 are balanced level by level, as three independent counts
+and both proof assistants confirm. On a four-patch graph (a triangle with a pendant patch, random $\SU$ links, $\epsilon_0=1$, $J=0.3$, $\Nt=1$) the
+full $2^{16}$-dimensional Fock space has 1296 physical states, separated from the rest of the spectrum by gaps, and none with $N_\Lat\neq N_\Rat$
+(\nb{4.2}). The zero-point cancellation removes any additive constant from the constraint; it is not yet a statement about gravitating vacuum energy,
+which needs the coupling to a dynamical geometry. The molecules are hard-core bosons, $[\Mol_k,\Mol^\dagger_l]=\delta_{kl}(1-n^c_k-n^d_k)$ and
+$(\Mol^\dagger_k)^2=0$: Anderson's pseudospin algebra of Cooper pairs \cite{Anderson1958}. Dilute molecules obey the oscillator algebra, with the
+Pauli principle of the atoms as the leading correction.
+
+\subsection{Condensates: a molecular superfluid}\label{sec:superfluid}
+
+The condensates of Theorem~\ref{thm:kernel}(d) are superpositions of different molecule numbers with a definite phase; the molecule number $U(1)_M$
+(both species with the same phase) is a global symmetry that they break. The bilinears $\Pi_{lm}=b_la_m$ obey $[\Hc,\Pi]=\bar h\Pi-\Pi h^T$, so in every
+normalizable physical state
+\begin{equation}
+[\bar h,\pi]=0,\qquad \pi=\langle\Pi\rangle ,
+\label{eq:fieldeq}
+\end{equation}
+the balance $\Tc=-\Vc$ written for the order parameter. If $\pi$ is site local, $\pi_{ij}=\delta_{ij}\ell_i$, then $\ell_i$ commutes with the holonomy of
+every cycle through $i$, and when two such holonomies do not commute $\ell_i\propto\one$: the site-local order parameter is the timelike normal $T$ of
+Proposition~\ref{prop:tintmetric}, and null directions must be carried by bond molecules $\langle b_la_m\rangle$ with $l\neq m$.
+
+At long wavelengths the network is therefore a molecular superfluid: fermionic constituents bind into bosonic pairs that obey the oscillator algebra
+when dilute, and their phase-coherent condensates are physical states, the sequence realized in ultracold Fermi gases \cite{Greiner2003,Zwierlein2005}.
+The constraint does not select which condensate is realized; because $U(1)_M$ commutes with it, number states and condensates are equally physical,
+and a gauge-invariant pair correlator takes values of both signs on the physical states (\nb{4.3}). A molecule-phase twist acts on the atoms as a
+tint holonomy and changes the number of physical states discontinuously (1296 to 396 on the four-patch graph), so the superfluid's stiffness is not a
+property of the constraint alone. It is a property of the dynamics, and Secs.~\ref{sec:spin} and~\ref{sec:entropy} show what fixes it.
+
+%% ======================================================================
+\section{Geometry and dynamics from links}\label{sec:geometry}
+%% ======================================================================
+
+\subsection{Torsion, curvature, and the Bianchi identity}\label{sec:cartan}
+
+The pre-geometry supplies a frame at each patch, a transporter $\Lambda_{ij}=\Lambda(U_{ij})$ on each link, and an edge vector $e^a(ij)$ carried by bond
+molecules $\Lat_i(\bar U_{ij}\Rat_j)$. Comparing with a continuum geometry through $\Lambda_{x,x+h\hat\mu}=\exp[h\omega_\mu]$ and $e^a(x,\mu)=he^a{}_\mu$,
+the closure defect of an elementary plaquette and its holonomy are
+\begin{align}
+\mathcal T^a(x;\mu\nu)&=\big[e(x,\mu)+\Lambda_{x,x+\hat\mu}e(x{+}\hat\mu,\nu)\big]^a-(\mu\leftrightarrow\nu)=h^2T^a{}_{\mu\nu}(x)+O(h^3),\label{eq:closure}\\
+\Lambda_p(x;\mu\nu)&=\one+h^2R_{\mu\nu}(x)+O(h^3),\label{eq:holonomy}
+\end{align}
+with Carroll's torsion $T^a=\dd e^a+\omega^a{}_b\wedge e^b$ and curvature $R^a{}_b=\dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b$. Torsion is the
+failure of transported edges to close; curvature is the net rotation of an atom's frame around a closed loop of patches.
+
+\begin{proposition}[Bianchi identity]\label{prop:bianchi}
+For a tetrahedron with link elements $g_{ij}$ in any group, $g_{ji}=g_{ij}^{-1}$, and face holonomies $h_{ijk}=g_{ij}g_{jk}g_{ki}$,
+\begin{equation}
+h_{012}\,h_{023}\,h_{031}=g_{01}\,h_{123}\,g_{01}^{-1},
+\label{eq:bianchi}
+\end{equation}
+whose continuum limit is $D_{[\lambda}F_{\mu\nu]}=0$, with no dynamics involved. \vtag{P, R, L, N}
+\end{proposition}
+The Abelian statement $\partial\partial=0$ of the cell complex, Wheeler's ``boundary of a boundary'' \cite{MTW1973}, is not enough for non-commuting
+links: the untransported product of face holonomies differs from $\one$ (\nb{5.1}). The first Bianchi identity, whose algebraic content splits the
+Riemann tensor into Weyl and Ricci parts, needs $T=0$, that is, closure.
+
+\subsection{No intrinsic scale}\label{sec:scale}
+
+Since $\ker(\lambda\Hc)=\ker\Hc$ for $\lambda\neq0$, physical states depend only on $J/\epsilon_0$ and the links. Any continuum action derived from
+physical states can therefore contain dimensionful couplings only through a dynamically generated scale. In four dimensions $\int\sqrt{-g}R^2$ and
+$\int\sqrt{-g}C^2$ are dimensionless, while the Einstein--Hilbert and cosmological terms need $1/G$ and $\Lambda/G$: curvature-squared actions are the
+natural continuum target, and a linear term must be generated \cite{AlvarezGaume2016,Stelle1977}.
+
+\begin{proposition}[Quadratic actions]\label{prop:stelle}
+(a) For $f(R)=\alpha R+\beta R^2$ the scalaron mass is $m_f^2=\alpha/6\beta$, independent of the background; for $\alpha=0$ it is massless and
+$\gamma_{\rm PPN}=\tfrac12$, excluded by the Cassini bound \cite{Bertotti2003}. (b) $R+c\,R_{abcd}R^{abcd}$ has $m_0^2=1/2c$ and $m_2^2=-1/4c$: for
+every $c\neq0$ one massive mode is a tachyon. (c) If $aR^2+bS^2+cC^2+d\,C\tilde C$, with $S^2$ the trace-free Ricci square, is non-negative for all
+curvature data, then $b=c=d=0$ and $a\ge0$. \vtag{P, R, L, S}
+\end{proposition}
+\begin{proof}
+(a) $m_f^2=\tfrac13(f'/f''-\bar R)$ \cite{SotiriouFaraoni2010}. (b) Modulo the Euler density $R_{abcd}R^{abcd}\simeq4R_{ab}R^{ab}-R^2$; use Stelle's
+masses \cite{Stelle1978}. (c) In Lorentzian signature $S^2$, $C^2$ and $C\tilde C$ are indefinite (for example $C^2=8(|E|^2-|B|^2)$ in terms of the
+electric and magnetic Weyl parts) and take every value independently at $R=0$.
+\end{proof}
+Part (c) concerns a Lagrangian, and positivity of a Hamiltonian does not imply it; under that condition it selects $+\beta R^2$, which with a linear term
+is Starobinsky's $R+R^2/6M^2$ \cite{Starobinsky1980}.
+
+\subsection{The tetrad is a pairing field}\label{sec:pairing}
+
+The local group at each patch is $G_i=\SU_{\rm spin}\times U(4)_{\rm tint}$, with $U(4)=[SU(4)\times U(1)]/\mathbb Z_4$. The $U(1)$ factor multiplies $a$
+by $e^{i\phi}$ and $b$ by $e^{-i\phi}$; its charge is $\hat D_i$, and neutrality under it is the balance $N_\Lat=N_\Rat$ of every molecular state.
+
+\begin{proposition}[The tetrad must pair]\label{prop:pairing}
+The bilinears invariant under $\prod_iG_i$ are $a^\dagger a$ and $b^\dagger b$ on patches, $a_i^\dagger W_{ij}a_j$ and $b_i^\dagger\bar W_{ij}b_j$ on
+links, and the pairing $a_{iA\alpha}(\bar W_{ij}b_j)_{A'\alpha}$ with its adjoint. The chirality-mixing hopping $a^\dagger(e\cdot\sigma)b$ is not invariant
+for any $\Nt$: it changes $\hat D$ by two units. \vtag{P, R, L, N}
+\end{proposition}
+The tetrad must therefore enter in the Cooper channel, as a pairing of a $\Lat$ atom with a $\Rat$ atom on a neighboring patch, which preserves $\hat D$
+and tint and breaks only $U(1)_M$, already broken by the condensate. In the MacDowell--Mansouri formulation of gravity \cite{MacDowellMansouri1977,Wise2010}
+the tetrad is the off-diagonal block of a single connection mixing the two chiralities; read as hopping, that block would not commute with
+$\sum_i\hat D_i$, and the tint symmetry places it in the pairing channel instead. The lowest pairing interaction is the binding of a bond molecule to
+itself. With $\Mol^{AA'}_{ij}=\sum_\alpha a_{iA\alpha}(\bar W_{ij}b_j)_{A'\alpha}$, Lorentz invariance fixes it as
+$\kappa_{ij}\eta_{ab}\bar\Mol^a_{ij}\Mol^b_{ij}$. On an unoriented graph this binding is mirror \emph{even}; its mirror-odd form needs an arrow on every
+link, $\kappa_{ij}=-\kappa_{ji}$ (Table~\ref{tab:mirror}). An orientation is then a direction of information flow on each link.
+
+\begin{table}[t]
+\caption{Mirror parity of candidate interactions and the number of physical states that survive on two patches ($\Nt=1$, full $2^8$-dimensional
+Fock space, random $\SU$ link, $\epsilon_0=1$, $J=0.3$, couplings $0.37$; \nb{5.3})}\label{tab:mirror}
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lcc@{}}
+\toprule
+Interaction & Parity & Physical states\\
+\midrule
+none [Eq.~\eqref{eq:H}] & odd & 36\\
+molecule binding $\kappa\,\eta\bar\Mol\Mol$, unoriented & even & 8\\
+molecule binding, oriented ($\kappa_{ji}=-\kappa_{ij}$) & odd & 30\\
+density--density $\lambda\sum(n^\Lat_in^\Lat_j-n^\Rat_in^\Rat_j)$ & odd & 30\\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Lagrangian, dynamical links, and time}\label{sec:lagrangian}
+
+We make the links dynamical by the standard procedure of writing the simplest Lagrangian consistent with the symmetries \cite{PeskinSchroeder1995}. The
+atoms obey anticommutation relations, so their Legendre transform is linear in velocities, and a system whose Hamiltonian is a constraint carries it
+with a Lagrange multiplier, the lapse $N(\tau)$. Links get the Kogut--Susskind kinetic and plaquette terms \cite{KogutSusskind1975,Wilson1974}, with
+factors $1/N$ and $N$ forced by reparametrization invariance, so the link energy enters the \emph{same} constraint as the atoms. Linearizing the binding
+by an auxiliary field $Y$ on each oriented link \cite{Hubbard1959,Stratonovich1957},
+\begin{equation}
+\begin{split}
+L={}&\sum_i\big[a_i^\dagger iD_\tau a_i+b_i^\dagger iD_\tau b_i\big]+\sum_{\langle ij\rangle}\frac{\tr|D_\tau W_{ij}|^2}{2g^2N}-N\,\Hc[a,b;W]\\
+&-N\sum_{i\to j}\Big[\bar Y_{ij,a}\Mol^a_{ij}+Y_{ij,a}\bar\Mol^a_{ij}-\frac{\eta^{ab}\bar Y_{ij,a}Y_{ij,b}}{\kappa_{ij}}\Big]+\frac{N}{g^2}\sum_p{\rm Re}\tr W_p .
+\end{split}
+\label{eq:L}
+\end{equation}
+The couplings $J/\epsilon_0$, $\kappa/\epsilon_0$ and $g^2$ are pure numbers. Varying the time components of the gauge fields gives Gauss's law for spin
+and tint, Noether's theorem made local. The stationary point of $Y$ is $Y_a=\kappa_{ij}\eta_{ab}\langle\Mol^b\rangle$: the expectation value of the bond
+molecule, which is the edge vector of Sec.~\ref{sec:cartan}, the tetrad. The fermion part of the constraint becomes a Bogoliubov--de Gennes problem.
+Because $\tau$ is unphysical, the meaningful partition function integrates over the lapse and projects onto physical states \cite{ALMMT1995,Teitelboim1982};
+on an isolated patch it counts $\binom{\Nt+2}{2}$ tint- and spin-singlet states, 15 at $\Nt=4$ (\nb{5.3}).
+
+All frequencies below are conjugate to $\tau$ in the gauge $N=1$. Rescaling the lapse leaves every physical state unchanged and rescales every such
+frequency (\nb{5.4}); dimensionless ratios measured in the same $\tau$, such as the ratio of tensor and link speeds, are what the calculations below
+determine.
+
+%% ======================================================================
+\section{Gravitational waves as pairing waves}\label{sec:waves}
+%% ======================================================================
+
+This section shows that a massless spin-2 wave of the geometry is a traveling ripple in how neighboring atoms pair across their bonds
+(Fig.~\ref{fig:picture}b), and that closure is what makes it rigid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig2.pdf}
+\caption{The physical picture. (a) Bond molecules, each one $\Lat$ atom (blue half) paired with one $\Rat$ atom (orange half) on the next patch, are the
+edges of space. A horizon (dashed) cuts some of them (shaded); the two atoms of each cut molecule are entangled across it, and that entanglement is the
+horizon's entropy (Sec.~\ref{sec:entropy}). (b) A gravitational wave, plus polarization: line width shows pairing strength, which oscillates in
+antiphase between the two bond directions as the wave passes}\label{fig:picture}
+\end{figure}
+
+\subsection{What the atoms alone give}\label{sec:atomsalone}
+
+On the periodic cubic graph with flat links take the spacelike tetrad $Y^i_{x\to x+\hat\mu}=y\delta^i_\mu$ with $Y_{x+\hat\mu\to x}=-Y_{x\to x+\hat\mu}$.
+Per momentum the Bogoliubov--de Gennes matrix has the lattice Balian--Werthamer structure of helium-3 B \cite{BalianWerthamer1963,Leggett1975,VollhardtWolfle1990}.
+\begin{result}[Self-consistent condensate]\label{res:saddle}
+Occupying at each momentum one upper and one lower quasiparticle gives an exact physical state. With the occupied doublet members built from spinors
+along $\pm\hat n\times\hat m$, where $\hat n=\sin\mathbf k/|\sin\mathbf k|$ and $\hat m$ is $\cos\mathbf k$ projected perpendicular to $\hat n$, the
+condensate is isotropic, $\langle\Mol^i_\mu\rangle=\alpha\delta^i_\mu$ with $\alpha=-0.2421$, and the gap equations hold with $\kappa=y/\alpha$, forward
+and backward being consistent only because $\kappa_{ji}=-\kappa_{ij}$. Its occupied orbitals do not depend on $y$, $J$ or $\epsilon_0$. \vtag{N}
+\end{result}
+The second variation of the one-loop effective action about this state is the random-phase approximation for the constraint (Appendix~\ref{app:rpa})
+\cite{Anderson1958}. With frozen links the tensor channel lies inside a gapless particle--hole continuum, with no isolated tensor pole, as for the
+massive $J=2$ modes of helium-3 B \cite{Volovik2009}. With fluctuating links but without closure, the coupled operator has eight massless transverse
+modes at $\omega=2\sin(q/2)$: six spin-connection polarizations, including helicity $\pm2$, and the two of the tint photon. They are protected by mirror
+antisymmetry, but they are \emph{torsion} waves: their closure defect is $0.9$--$1.3$ times that of their connection alone, where a geometric wave would
+give zero (\nb{6.1}). The atoms alone give a medium with spin waves but no rigidity of shape.
+
+\subsection{Closure fixes the connection}\label{sec:closure}
+
+The graph is a spatial slice with $\SU$ links, so closure is Eq.~\eqref{eq:closure} on spatial edge vectors, nine conditions per site. Linearize about
+$e(x,\mu)=y\hat e_\mu$ with flat links, write the link rotation as $\theta_\mu(x)$, and take a transverse-traceless (TT) perturbation
+$\delta e^i{}_\mu e^{i\mathbf q\cdot\mathbf x}$ with $\mathbf q=q\hat z$.
+
+\begin{proposition}[Closure connection and link action]\label{prop:closure}
+(a) Linearized closure determines the connection uniquely,
+\begin{equation}
+\theta_\mu=\frac{e^{iq}-1}{y}\,\hat z\times\delta\mathbf e_\mu ,
+\label{eq:closureconn}
+\end{equation}
+the lattice Levi-Civita connection of the perturbed tetrad. (b) The Kogut--Susskind link action evaluated on it is, for every TT polarization,
+\begin{equation}
+K(\omega,q)=\frac{d^2}{y^2}\big(d^2-\omega^2\big)|\delta e|^2,\qquad d=2\sin\frac q2 ,
+\label{eq:Klink}
+\end{equation}
+in units in which free link waves travel at $\omega=d$: the geometric tensor mode is massless and travels on the light cone of the links.
+\vtag{P, R, L, S}
+\end{proposition}
+\begin{proof}
+(a) The homogeneous linearized system ($\delta e=0$) has only $\theta=0$, and Eq.~\eqref{eq:closureconn} solves all nine equations. (b) With
+$p=e^{iq}-1$, $|p|^2=d^2$; the kinetic term is $\omega^2\sum|\theta|^2=\omega^2(d^2/y^2)|\delta e|^2$, and the only field strengths are $F_{z\mu}=p\,\theta_\mu$,
+so the magnetic term is $d^2\sum|\theta|^2$.
+\end{proof}
+
+Edge reversal, the statement that a bond molecule seen from its other end is the same edge, together with the gap equation again requires
+$\kappa_{ji}=-\kappa_{ij}$: the orientation demanded by mirror parity and the orientation demanded by the geometry of edges are the same.
+
+\begin{proposition}[Constrained link spectrum]\label{prop:linkspec}
+About flat links and any uniform tetrad, strained or not, the closure-constrained quadratic link Hamiltonian has at each lattice momentum $k\neq0$ three
+gauge zero modes and three physical modes, all at $\omega=|d(k)|$ with $|d|^2=\sum_\mu4\sin^2(k_\mu/2)$. For $\mathbf k\parallel\hat z$ these are the two
+TT polarizations and a transverse breathing mode, $\delta e\propto{\rm diag}(1,1,0)$, of helicity 0. \vtag{P, R, L, N}
+\end{proposition}
+\begin{proof}
+For each spin component the magnetic form obeys $\sum_{\mu<\nu}|p_\mu\theta_\nu-p_\nu\theta_\mu|^2=|p|^2|\theta|^2-|\sum_\mu p_\mu\bar\theta_\mu|^2$, so it
+equals $|d|^2|\theta|^2$ on the complement of the gauge directions $\theta_\mu=p_\mu\lambda$; the image of closure is gauge covariant and contains them.
+\end{proof}
+
+\begin{result}[Massless geometric modes]\label{res:tensor}
+With closure and edge reversal (33 independent constraints per site, the $\SU$ and tint gauge directions remaining exact zero modes) at $L=10$, $y=0.2$,
+the one-loop effective action on the constraint surface equals Eq.~\eqref{eq:Klink} for both TT polarizations and for the breathing mode: the
+atomic bubble vanishes in all three channels and the seagull cancels the auxiliary-field Hessian exactly (\nb{6.1}). \vtag{N}
+\end{result}
+
+These are graviton candidates: massless helicity-2 waves of the geometry itself, the tetrad primary and the connection its Levi-Civita connection.
+They are fluctuations of bond molecules, each one $\Lat$ and one $\Rat$ atom, so they are tint neutral, as the Weinberg--Witten theorem requires if
+Lorentz invariance emerges together with a conserved tint current \cite{WeinbergWitten1980}. Because Eq.~\eqref{eq:closureconn} is a transverse
+link wave slaved to the tetrad, the geometric tensor mode shares the light cone of the tint gauge bosons: everything that propagates on links
+travels at one speed, set by the adjacency of the graph and independent of the tetrad. Two further structural facts hold at the next order. Neither
+sector produces a potential for uniform strain, which would otherwise gap the tensor modes; and since $|d(k_1+k_2)|<|d(k_1)|+|d(k_2)|$, a mode on the
+link light cone cannot decay into two link modes (\nb{9.1}).
+
+\subsection{Why the atoms do not damp the waves}\label{sec:response}
+
+\begin{theorem}[Mirror response]\label{thm:response}
+Let $\ket0$ be a physical state with $\Theta\ket0=\ket0$ and $V$ Hermitian with $\Theta V\Theta^{-1}=sV$, $s=\pm1$. Then for every complex $z$
+\begin{equation}
+\chi_{VV}(z)=\sum_n|\bra nV\ket0|^2\Big[\frac1{z-E_n}-\frac1{z+E_n}\Big]=0,
+\label{eq:response}
+\end{equation}
+and $\bra0V\ket0=0$ for $s=-1$. Responses between operators of opposite parity need not vanish. \vtag{P, N}
+\end{theorem}
+\begin{proof}
+$\Theta\Hc\Theta^{-1}=-\Hc$ maps eigenstates of eigenvalue $E_n$ to eigenvalue $-E_n$ with $|\bra{\Theta n}V\ket0|=|\bra nV\ket0|$; the two members of each
+pair cancel, and states with $E_n=0$ contribute nothing.
+\end{proof}
+In an exact many-body test the even--even and odd--odd responses vanish to $10^{-13}$ at complex frequencies, while the cross response does not, and a
+physical state that is not mirror invariant has a nonzero response (\nb{6.3}). A response matrix with vanishing diagonal parity blocks has eigenvalues
+in $\pm$ pairs, which is what the atoms' kernel on the cubic graph shows, also at imaginary frequency. The mirror pairing that forces the constraint to
+be odd is thus also what keeps the atoms from damping the geometric waves.
+
+\subsection{The missing Newtonian limit}\label{sec:newton}
+
+With $h\sim\delta e/y$ the metric perturbation, Eq.~\eqref{eq:Klink} reads $K=d^2(d^2-\omega^2)|h|^2$. For a TT plane wave the linearized Riemann
+tensor splits into a rotation sector, the field strength of the compact $\SU$ part of the Lorentz connection, and a boost sector:
+\begin{equation}
+R^{ij}{}_{\mu\nu}R_{ij}{}^{\mu\nu}=2q^2(q^2-\omega^2)|h|^2,\qquad 2R^{0i}{}_{\mu\nu}R_{0i}{}^{\mu\nu}=-2\omega^2(q^2-\omega^2)|h|^2,
+\label{eq:sectors}
+\end{equation}
+whose sum is $R_{abcd}R^{abcd}=2(q^2-\omega^2)^2|h|^2$. Equation~\eqref{eq:Klink} is exactly the rotation sector: the Kogut--Susskind action of $\SU$
+links contains only that sector, a direct consequence of the compact subgroup selected by Assumption~\ref{ass:qm}. There is no term $(d^2-\omega^2)$
+with a $q$-independent coefficient, so the static kernel is $\propto q^4$ and the potential between static sources grows like $-r/8\pi$ instead of
+falling like $1/4\pi r$ (Fig.~\ref{fig:ir}). The link sector by itself has no Newtonian limit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{Fig3.pdf}
+\caption{Static potential on a $64^3$ periodic lattice for the closure-constrained link kernel $1/d^4$ (circles; fitted linear coefficient
+$-1.02/8\pi$) and with an induced linear curvature term, kernel $1/d^2$ (squares), after removing fitted periodic-box terms. Lines: $-r/8\pi$ (solid)
+and $1/4\pi r$ (dashed)}\label{fig:ir}
+\end{figure}
+
+\begin{proposition}[What a linear term must contain]\label{prop:induced}
+The rotation-sector Einstein--Cartan term built from $\SU$ holonomies and spatial edges, $\sqrt h\,{}^{(3)}\!R$, contributes $\propto q^2A^2$ per TT
+wave of amplitude $A$ and contains no time derivative; added to Eq.~\eqref{eq:Klink} with coefficient $m$ it gives $\omega^2=q^2+my^2$, a massive tensor.
+A massless tensor with a $1/r$ potential needs the boost sector $R^{0i}{}_{\mu\nu}$ of the linear term. An Einstein term $M^2(q^2-\omega^2)$ gives
+$K=(q^2-\omega^2)(M^2+q^2/y^2)$: a single pole at $\omega=q$ with residue $1/M^2$ for $q\ll My$, and the static potential
+$(1-e^{-Myr})/(4\pi M^2r)$. \vtag{P, R, L, S}
+\end{proposition}
+
+Every candidate low-energy theory with a Newtonian limit, general relativity, Starobinsky's model, $f(R)$ and scalar--tensor gravity, contains such a
+linear term, and its coefficient is $1/16\pi G$. Where does it come from, and what fixes its size? The next two sections answer this in two steps.
+First, the scattering of the network's own tensor modes shows what the missing term does physically (Sec.~\ref{sec:spin}). Second, the entanglement of
+the condensate across a horizon fixes its size (Sec.~\ref{sec:entropy}).
+
+\subsection{Physical picture}\label{sec:picture}
+
+A bond molecule, a $\Lat$ atom on one patch paired with a $\Rat$ atom on the next, is an edge vector of the geometry. The massless tensor mode is a
+coherent oscillation of these pairings: for the plus polarization, bonds along one direction pair a little more strongly while bonds along the
+perpendicular direction pair a little less, and half a period later the roles reverse; the cross polarization does the same along the diagonals
+(Fig.~\ref{fig:picture}b). The links that transport spin follow the pairings, because closure makes them the Levi-Civita connection of the edges.
+The mirrors of an interferometer ride that ripple.
+
+Length is not a property of an atom: a patch's conformal factor counts how strongly its atoms pair. Two, four or eight atoms do not yet have enough of
+anything for distance, and so for a wave, to mean much, just as a few water molecules have no surface. Water waves need a constraint that ties
+neighbors together (incompressibility) and a restoring force (gravity or surface tension). Without the constraint one finds the jostling continuum of
+Sec.~\ref{sec:atomsalone}, with spin waves that do not move the geometry. Closure plays the role of incompressibility: it makes neighboring patches
+move coherently, and once it is imposed, shape waves appear. The restoring force that sets their coupling to energy at long wavelengths is the linear
+term of Proposition~\ref{prop:induced}, the stiffness of the superfluid.
+
+%% ======================================================================
+\section{Gravitons carry spin, and the condensate screens it}\label{sec:spin}
+%% ======================================================================
+
+\subsection{The forward scattering residue}\label{sec:residue}
+
+What makes a massless spin-2 wave a graviton is how it interacts. Newton's constant can be defined without any action principle through scattering:
+the amplitude for two gravitons has a forward pole $8\pi G\,s^2/(-t)$ whose residue is the same for every polarization \cite{DeWitt1967c,Sannan1986},
+and the same $G$ governs the coupling of a massless spin-2 field to every form of energy \cite{Weinberg1964}. We computed this residue for the
+network's tensor modes at tree level from the full nonlinear Kogut--Susskind action of the closure-constrained links. For two waves along
+$\hat{\mathbf k}_1$ and $\hat{\mathbf k}_2$ with helicities $h_{1,2}=\pm1$ (in units of two),
+\begin{equation}
+\lim_{Q\to0}Q^2\mathcal M=g^2E_1E_2\,h_1h_2\big[-8\,\hat{\mathbf k}_1\!\cdot\hat{\mathbf k}_2+4v^2\cos2\theta_{12}\big],
+\label{eq:residue}
+\end{equation}
+where $Q$ is the momentum transfer, $g$ the dimensionless link coupling, $v$ the group velocity and $\theta_{12}$ the angle between the waves
+(\nb{7.1}). The first term is a Coulomb force, the second the exchange of closure modes. The amplitude scales as $h_1h_2E_1E_2$, not as $E_1^2E_2^2$,
+and it changes sign with the relative helicity (Fig.~\ref{fig:residue}). The reason is simple: the links rotate local frames, so a circularly
+polarized quantum carries one unit of frame-rotation charge, $h\hat{\mathbf k}$; linear polarizations and the breathing mode are neutral, and the
+polarization-averaged residue vanishes. The bare link sector thus contains a strong spin force and no Newton constant, which is the scattering
+counterpart of the missing Newtonian limit of Sec.~\ref{sec:newton}. Left unscreened, that force would exceed gravity by about $10^{79}g^2$ for
+gravitational waves at 100\,Hz, and if spinning matter felt it, torsion-pendulum tests with spin-polarized bodies would have seen it \cite{Heckel2008}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{Fig4.pdf}
+\caption{Forward graviton--graviton residue of the link sector, head-on, across the Brillouin zone, in units of $g^2E^4$. General relativity would give
+the constant $128\pi G$ for every helicity. The link sector gives $\pm(12/E^2-1)$, with the sign set by the relative helicity: a spin force, not
+gravity. Symbols: computed amplitudes; lines: the exact lattice form}\label{fig:residue}
+\end{figure}
+
+\subsection{Screening by the stiffness of the condensate}\label{sec:screening}
+
+The superfluid supplies a remedy. Its resistance to bending is an Einstein--Cartan term, and in a background tetrad that term is a mass for the
+frame-rotation field: the tetrad acts as a Higgs field for local frame rotations \cite{StelleWest1980,Kibble1961,Hehl1976}, much as the Cooper-pair
+condensate of a superconductor gives the photon a mass. The spin force is then confined to a penetration depth $1/m_\omega$, and what survives at long
+range is the coupling to energy that the same term supplies. As in Fermi's theory of the weak interaction,
+\begin{equation}
+G=\frac{\zeta g^2}{8\pi m_\omega^2},
+\label{eq:fermi}
+\end{equation}
+with $\zeta$ a dimensionless coefficient of order one (\nb{7.2}). Gravity is weak because the condensate is stiff \cite{Sakharov2000,Volovik2009}. On its
+own, Eq.~\eqref{eq:fermi} does not give a number: neither $\zeta$ nor $m_\omega$ follows from the scattering calculation. What fixes them is a black hole.
+
+%% ======================================================================
+\section{Horizon entropy and Newton's constant}\label{sec:entropy}
+%% ======================================================================
+
+\subsection{Black holes in molecular spacetime}\label{sec:bh}
+
+Once there is a coupling to energy, compact matter collapses. In this picture a black hole is a region where the network is concentrated toward the
+center, not destroyed. In isotropic coordinates the Schwarzschild solution has spatial slices that are pure conformal factors,
+$\dd s^2=-N^2\dd t^2+\psi^4\dd\mathbf x^2$ with $\psi=1+r_s/4\rho$, and a conformal factor is exactly the one geometric datum a single patch carries
+(Sec.~\ref{sec:tintmetric}). With a fixed proper volume $a^3$ per patch, the number of patches per coordinate cell grows as $\psi^6$ toward the center,
+and this profile satisfies closure exactly (\nb{8.1}). The horizon is where the lapse vanishes. Seen by infalling observers it is where the inflowing
+network, the ``river'' of Hamilton and Lisle \cite{HamiltonLisle2008}, reaches the speed of light. It forms when the enclosed energy is compact enough,
+$2GM/R=1$, not when the network reaches a critical density: the mean density inside the horizon of M87* is below that of air. For any astrophysical
+black hole the horizon is flat on the scale of a patch, $\kappa a\sim10^{-40}$, so its entropy is the entropy per unit area of a flat cut through the
+condensate, times the area. If instead the condensate melted where the local Unruh temperature reaches the pairing gap, a surface would sit a proper
+distance $\ell\simeq a/2\pi$ above the horizon and gravitational-wave echoes would follow (Sec.~\ref{sec:obs}). We work with the smooth horizon.
+
+\subsection{The entanglement of a horizon}\label{sec:cut}
+
+A horizon divides the network into an inside and an outside, and the molecules it cuts have one atom on each side (Fig.~\ref{fig:picture}a). The entropy
+of the black hole, seen from outside, is the entanglement entropy of the condensate across that surface \cite{Bombelli1986,Srednicki1993}; that the
+leading entanglement entropy of a large region in a quantum theory of gravity is the Bekenstein--Hawking entropy has been argued on general grounds by
+Bianchi and Myers \cite{BianchiMyers2014}. The natural
+first guess is a count: if every cut molecule contributed one entangled pair per tint, the entropy would be $\ln2$ per tint per cut bond. For the
+model's condensate the entropy can instead be computed exactly. The condensate of Result~\ref{res:saddle} is a Slater determinant of local Nambu
+fermions $\Psi_x=(a_x,b_x^\dagger)$, so the entanglement of a region follows from the eigenvalues of its restricted correlation matrix \cite{Peschel2003}.
+We cut the lattice by planes of eight orientations and solved each problem exactly, with the momenta along the plane conserved (\nb{8.2}).
+
+\begin{result}[Area law]\label{res:entropy}
+The entropy per unit area of a planar cut saturates once the region is a few dozen patches thick: there is an area law. A plane perpendicular to a lattice
+axis cuts one bond per $a^2$ and carries $1.21$ per $a^2$ per tint, while a plane perpendicular to a body diagonal cuts $\sqrt3$ times as many bonds but
+carries less, $0.94$. Averaged over orientations, as it is for a black hole, the entropy per unit area per tint is $\bar\sigma=1.107$. The four tints
+are identical copies, so
+\begin{equation}
+S=4\,\bar\sigma\,\frac{A}{a^2}=4.43\,\frac{A}{a^2}.
+\label{eq:entropy}
+\end{equation}
+No parameter is adjusted: the occupied orbitals of the condensate do not depend on any coupling. \vtag{N}
+\end{result}
+
+The entanglement is not carried one cut bond at a time; it spreads over several bonds near the surface (Fig.~\ref{fig:entropy}b). On average a plane cuts
+$1.5$ bonds per $a^2$, so each cut bond carries $2.95$ nats, $0.74$ per tint. The first guess of one $\ln2=0.69$ per tint per cut bond is right on
+average to within 7\%, although it fails orientation by orientation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig5.pdf}
+\caption{Entanglement of the condensate across a planar horizon, one tint. (a) Area law: entropy per unit area of a (100) plane against the thickness of
+the region, after extrapolation in the transverse grid. (b) Entropy per unit area for eight orientations of the plane (labels are Miller indices)
+against the number of bonds the plane cuts per unit area. Dashed line: what a fixed entropy per cut bond would give. Solid line: the orientation
+average $\bar\sigma$ used in Eq.~\eqref{eq:entropy}}\label{fig:entropy}
+\end{figure}
+
+\subsection{Newton's constant}\label{sec:G}
+
+Equating Eq.~\eqref{eq:entropy} with the Bekenstein--Hawking entropy $S=A/4G$ \cite{Bekenstein1973,Hawking1975} gives
+\begin{equation}
+G=\frac{a^2}{4\cdot4\bar\sigma}=\frac{c^3a^2}{17.7\,\hbar},\qquad \ell_P=\frac{a}{\sqrt{17.7}}=0.238\,a .
+\label{eq:G}
+\end{equation}
+The model has one length, so what it computes is a dimensionless ratio: $\ell_P/a=0.238$. The value of $a$ is not predicted. Read the other way, the
+measured $G$ says that one patch of space is $4.2$ Planck lengths across, $a\simeq6.8\times10^{-35}$\,m, with an energy scale
+$\hbar c/a\simeq2.9\times10^{18}$\,GeV (\nb{8.3}).
+
+The same number fixes the stiffness. The Einstein coefficient required is $M_*^2a^2=a^2/8\pi G=0.705$, and Eq.~\eqref{eq:fermi} then gives
+\begin{equation}
+\frac{\zeta g^2}{(m_\omega a)^2}=\frac{2\pi}{4\bar\sigma}=1.42 .
+\label{eq:consistency}
+\end{equation}
+For $\zeta g^2\simeq1$ the spin force of Sec.~\ref{sec:residue} is screened within about one patch, $1/m_\omega\simeq1.2\,a$. This is the order-one
+stiffness the screening picture needed, now fixed by the entropy rather than assumed.
+
+\subsection{Einstein's equation as an equation of state}\label{sec:jacobson}
+
+There is a deeper reason why matching the entropy fixes gravity. Jacobson showed that if every local causal horizon carries an entropy proportional to its
+area, $\eta$ per unit area, and heat crossing it obeys $\delta Q=T\,\dd S$ at the Unruh temperature, then Einstein's equations follow as an equation of
+state, with $1/4G=\eta$ \cite{Jacobson1995,Unruh1976}. Here $\eta=4.43/a^2$ is computed from the microscopic state: the strength of gravity is set by
+how much the spacetime condensate is entangled across a surface. A constant entropy per area gives general relativity at long wavelengths;
+higher-curvature terms such as Starobinsky's $R^2$ correspond to an entropy density that depends on curvature \cite{Eling2006}, which here would enter at
+relative order $a^2R$ and whose coefficient the flat-cut calculation does not determine. Combined with Proposition~\ref{prop:stelle}, the network excludes
+pure $R^2$ gravity and a Stelle-type Riemann-squared channel on its own, and it is compatible with general relativity, with Starobinsky's
+$R+R^2/6M^2$ and with scalar--tensor extensions whose scalar is heavy or screened. Which of these describes nature at accessible curvatures is decided by
+observation (Sec.~\ref{sec:obs}).
+
+The thermodynamic reading is supported by what the atoms do not do. If the stiffness were induced by the atoms, as in Sakharov's induced gravity
+\cite{Sakharov2000,Visser2002}, their one-loop response would give the frame-rotation field a mass and the graviton an Einstein term. About the exact
+condensate it gives neither (\nb{8.4}). The response to a frame twist splits into a part that is exactly a rotation of the tetrad, which the auxiliary
+tetrad absorbs at no cost, and a hopping current that the mirror symmetry screens identically, at every frequency and momentum computed, to
+within $2\times10^{-11}$ of the bare term. The cancellation survives the two natural escape routes: mirror-asymmetric states that are true stationary states
+remain screened, and those that break the screening are not stationary; boost (non-compact) link variables couple only to the tint gauge field, never to
+the trace of the extrinsic curvature that an Einstein term needs. Newton's constant is therefore not a coupling in the microscopic action, nor a one-loop
+correction to it. It is a property of the state: the entanglement per unit area of the vacuum.
+
+%% ======================================================================
+\section{Observational consequences}\label{sec:obs}
+%% ======================================================================
+
+The model makes predictions of its own, inherits further predictions from whichever low-energy theory is realized, and must meet conditions set by
+existing data.
+
+\subsection{Predictions of the model}\label{sec:predictions}
+
+\emph{One light cone for link excitations.} The geometric tensor and breathing modes travel on the light cone of the links, set by the adjacency of the
+graph and independent of the tetrad (Proposition~\ref{prop:linkspec}); the tint gauge bosons share it.
+
+\emph{A breathing polarization.} A helicity-0 mode with the tensor link action and no gap at one loop: its diagonal atomic response vanishes like that of
+the tensor modes (Result~\ref{res:tensor}). Polarization tests with three or more detectors favor tensor over purely scalar signals
+\cite{GW170814,GWTC3TGR}; the strength with which the breathing mode couples to detectors depends on the matter sector, so these tests bear directly on
+the model once that coupling is fixed.
+
+\emph{Lattice dispersion.} With spacing $a$, $v_{\rm ph}=1-a^2k^2S(\hat n)/24$ and $v_{\rm gr}=1-a^2k^2S(\hat n)/8$ with $S=\sum_\mu n_\mu^4\in[\tfrac13,1]$.
+With $a=4.2\,\ell_P$ the correction is below $10^{-80}$ at 100\,Hz: unobservable in gravitational waves.
+
+\emph{Displacement-induced speed corrections.} At flat links closure leaves the lattice displacements $\delta e(x,\mu)=\xi(x+\hat\mu)-\xi(x)$ without link
+energy; a displaced background satisfies closure exactly and shifts the constrained link spectrum. For a white, isotropically polarized ensemble of
+frozen displacements,
+\begin{equation}
+\frac{\delta\omega^2}{\omega^2}=C(\hat q,\lambda)\,\sigma^2+O(\sigma^4),\qquad \sigma^2=\frac{\langle(\Delta_\mu\xi_i)^2\rangle}{y^2},
+\label{eq:Cdef}
+\end{equation}
+with order-one coefficients that depend on direction and polarization (Table~\ref{tab:displacement}). The two linear tensor polarizations split along
+$[001]$ and $[110]$ but not along the threefold $[111]$ axis, and the breathing mode shifts differently; along $[001]$ the tensor coefficient is
+$1.31$, $1.48$, $1.54$ on momentum grids of $8^3$, $12^3$ and $16^3$. Two independent formulations, in real space and in a momentum basis, agree to
+$10^{-4}$, and the quadratic law holds to 3\% at $\sigma^2=0.01$ (\nb{9.1}). Unlike the lattice dispersion, this effect is not suppressed by $ka$: it is
+the model's most specific signature.
+
+\begin{table}[t]
+\caption{Coefficient $C(\hat q,\lambda)$ of Eq.~\eqref{eq:Cdef} for a white displacement ensemble on an $8^3$ momentum grid ($q=2\pi\hat n/8$): the two
+linear-polarization eigenvalues of the tensor block and the breathing mode (\nb{9.1})}\label{tab:displacement}
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lccc@{}}
+\toprule
+Direction & Tensor (lower) & Tensor (upper) & Breathing\\
+\midrule
+$[001]$ & $1.277$ & $1.341$ & $1.500$\\
+$[110]$ & $0.705$ & $0.710$ & $0.775$\\
+$[111]$ & $0.236$ & $0.236$ & $0.254$\\
+\botrule
+\end{tabular*}
+\end{table}
+
+\emph{Horizons.} With the smooth horizon used in Sec.~\ref{sec:entropy}, black holes are those of the low-energy theory. If instead the condensate has a
+surface a proper distance $a/2\pi$ above the horizon, gravitational-wave echoes follow with delay $\simeq8GM\ln(4GM/\ell)$
+\cite{Cardoso2016}: about $0.23$\,s after the merger for a remnant like that of GW150914, and about an hour for a $10^6$ solar-mass source in the LISA
+band (\nb{8.1}). The delay depends on the patch size only logarithmically.
+
+\subsection{Conditions from existing data}\label{sec:conditions}
+
+\emph{Speed of gravity.} GW170817 and GRB~170817A bound the fractional difference between the speeds of gravity and light to
+$[-3\times10^{-15},+7\times10^{-16}]$ \cite{GW170817GRB}. If light travels on the bare link light cone, the bound requires
+$\sigma^2\lesssim(1$--$6)\times10^{-15}$ for the coefficients of Table~\ref{tab:displacement}: the undisturbed network must be very stiff, as in the
+picture of a nearly rigid superfluid ground state. For a cubic realization the speed shift has the form $v_0+A[S(\hat n)-\tfrac35]$, and multimessenger
+events at different sky positions measure $A$ separately from $v_0$; twenty events at 100\,Mpc with emission delays uniform in $[0,10]$\,s would reach
+$\sigma_A\sim4\times10^{-16}$ (\nb{9.2}). Statistically isotropic adjacency would give $A=0$.
+
+\emph{Dispersion of light.} If photons are link excitations, as the tint photon is, they inherit the lattice dispersion. In the convention used for
+gamma-ray time-of-flight tests, $v=1-\tfrac{3}{2}(E/E_{{\rm QG},2})^2$, it corresponds to $E_{{\rm QG},2}=\sqrt{12/S}\,\hbar c/a=1.0$--$1.7\times10^{19}$\,GeV
+for $a=4.2\,\ell_P$, about seven orders of magnitude above the LHAASO bound from GRB 221009A, $E_{{\rm QG},2}>6\times10^{-8}E_{\rm Pl}$
+\cite{LHAASO2024,Vasileiou2013}.
+
+\emph{Spin force.} Torsion-pendulum tests with spin-polarized bodies \cite{Heckel2008} require the spin force of Sec.~\ref{sec:residue} to be screened;
+Eq.~\eqref{eq:consistency} confines it to about one patch.
+
+\emph{Tint must not be a long-range force.} Sixteen massless tint vector bosons decoupling above the electroweak scale with only Standard-Model species
+in equilibrium would contribute $\Delta N_{\rm eff}\approx0.86$, against $N_{\rm eff}=2.99\pm0.17$ \cite{Planck2018params}: tint must confine, acquire a
+gap, or decouple much earlier.
+
+\subsection{Predictions inherited from the low-energy theory}\label{sec:inherited}
+
+If an $R^2$ term is present, it adds a Yukawa potential of strength $\tfrac13$ and range $\sqrt{6\beta/\alpha}$; torsion-balance tests give
+$\sqrt{6\beta/\alpha}\lesssim8\times10^{-5}$\,m \cite{Lee2020,Berry2011}, so the scalaron is not excited at LIGO or LISA frequencies. If the $R^2$ term
+drives inflation, $n_s\simeq1-2/N$ and $r\simeq12/N^2$, i.e.\ $n_s=0.960$--$0.967$ and $r=0.0048$--$0.0033$ for $N=50$--$60$ e-folds
+\cite{Starobinsky1980,Planck2018}; cosmic-microwave-background data give $n_s=0.9682\pm0.0032$, and adding DESI baryon-acoustic-oscillation data shifts it
+to $0.9728\pm0.0029$, in tension with Starobinsky inflation \cite{Balkenhol2026}; LiteBIRD targets $\delta r<0.001$ \cite{LiteBIRD2023}. These
+measurements distinguish the compatible low-energy theories of Sec.~\ref{sec:jacobson}. Table~\ref{tab:obs} collects the three kinds of statement.
+
+\begin{table}[t]
+\caption{Predictions and observational conditions (\nb{9})}\label{tab:obs}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\toprule
+Statement & Observation and status\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Predictions of the model}}\\
+Horizon entropy $4.43\,A/a^2$; $\ell_P=0.238\,a$ & fixes $a=4.2\,\ell_P$ from measured $G$\\
+All link excitations share one light cone & GW170817, if light is on the link cone \cite{GW170817GRB}\\
+Breathing polarization, ungapped at one loop & polarization tests \cite{GW170814,GWTC3TGR}; detector coupling open\\
+Speed shift $\tfrac12C\sigma^2$, anisotropic, polarization dependent & $\sigma^2\lesssim10^{-15}$ (conditional); sky-dependent test\\
+Lattice dispersion, $E_{{\rm QG},2}\simeq10^{19}$\,GeV & seven orders above the LHAASO bound \cite{LHAASO2024}\\
+Echoes if the horizon is a surface & delay $\simeq0.23$\,s (GW150914-like); hours for LISA sources\\
+\multicolumn{2}{@{}l}{\emph{Conditions}}\\
+Spin force screened & torsion pendulums \cite{Heckel2008}; screening length $\simeq1.2\,a$\\
+Tint confined, gapped or decoupled & $\Delta N_{\rm eff}$ \cite{Planck2018params}\\
+Matter sector without preferred-frame operators & Sec.~\ref{sec:limits}; bounds in \cite{KosteleckyRussell2011}\\
+\multicolumn{2}{@{}l}{\emph{Inherited, if an $R^2$ term is present}}\\
+Scalaron range $\sqrt{6\beta/\alpha}$ & $\lesssim8\times10^{-5}$\,m \cite{Lee2020,Berry2011}\\
+$R^2$ inflation & $r=0.003$--$0.005$; $n_s$ tension \cite{Balkenhol2026}\\
+\botrule
+\end{tabular*}
+\end{table}
+
+%% ======================================================================
+\section{Methods}\label{sec:methods}
+%% ======================================================================
+
+\subsection{Companion notebook and formal verification}\label{sec:formal}
+
+Every computation, number and figure of this article is produced by the single companion notebook (Online Resource~1), whose sections carry the numbers of
+the sections of the article. Each statement used here is recorded as an assertion with its type (exact, symbolic, numerical, regression, independent
+reproduction, formal) and outcome; the summary at the end of the notebook lists every check, and in the publication run all of them pass. Regression
+checks are designed to fail on overbroad versions of the claims: degenerate-level kernels, mirror oddness outside the quadratic class, the operator form
+of the null identity, the untransported Bianchi product, and windowed spectral statistics.
+
+The exact algebraic statements are machine-checked in two proof assistants with independent kernels and different encodings, Lean~4 \cite{Lean4} and
+Rocq (Coq) \cite{Rocq}. One library of 88 theorems, with the same names in both languages, covers Propositions~\ref{prop:null}--\ref{prop:pairing},
+\ref{prop:closure}, \ref{prop:linkspec} and Theorem~\ref{thm:kernel}; a second pair of files, eleven theorems in each language, covers the kernel counts
+of Theorem~\ref{thm:kernel} by exhaustive evaluation, bounded nonresonance for any number of levels, the mirror lemma of Proposition~\ref{prop:mirrorodd},
+Eq.~\eqref{eq:NN} on explicit Jordan--Wigner matrices, the group-valued Bianchi identity~\eqref{eq:bianchi} in an arbitrary group, and the dispersion
+algebra of Proposition~\ref{prop:induced}. The sources are embedded in the notebook and compile with Lean~4.22.0 (core library) and Coq~8.18.0 (standard
+library). Every Rocq theorem of the second pair and 80 of the 88 earlier ones are closed under the global context, the rest using only axioms of the
+real-number library; the Lean theorems use at most \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A proof assistant certifies that a
+formal statement follows from its definitions, not that it says what the article says; the notebook maps each formal statement to its proposition. The
+normal-mode reduction, representation theory beyond dimension counts, continuum limits and all spectra and entropies are numerical, not formal.
+
+\subsection{Research methods and use of large language models}\label{sec:llm}
+
+The fundamental ideas of this research were developed at first with paper and pen, then refined with stylus and tablet to a point where a substantive
+research question had been formulated. The author then used Claude (Anthropic; Opus~5.5 and Fable~5.2 models) to assist with derivations, numerical code,
+the Rocq and Lean formalizations, and manuscript preparation, and ChatGPT (OpenAI) to review intermediate results. The author checked the derivations,
+code, and text by hand and takes full responsibility for the content.
+
+%% ======================================================================
+\section{Discussion}\label{sec:discussion}
+%% ======================================================================
+
+\subsection{What the model says about spacetime and Newton's constant}\label{sec:meaning}
+
+The two questions of the introduction have definite answers in this model. A gravitational wave is a wave of pairing: a traveling ripple in how strongly
+left- and right-handed atoms on neighboring patches pair across their bonds, made rigid by the closure of the links and left undamped by the same mirror
+symmetry that shapes the constraint. And the strength of gravity is a property of the vacuum's entanglement. Bekenstein and Hawking's coefficient, read
+microscopically, says that spacetime is entangled across any surface by about one spinor pair per tint per bond; the measured value of $G$ then says how
+large a bond is, about four Planck lengths. In this reading the Planck length is not the size of anything. It is a derived combination,
+$\ell_P=a/\sqrt{4\Nt\bar\sigma}$, of the patch size and of how much a patch is entangled with its neighbors, and gravity is weak because that
+entanglement is spread over many bonds.
+
+The word ``superfluid'' has a definite meaning here. The physical states of the constraint are molecular states and phase-coherent molecular condensates
+(Theorem~\ref{thm:kernel}); the metric at a patch measures how strongly its atoms pair (Proposition~\ref{prop:tintmetric}); the tetrad is a pairing
+field (Proposition~\ref{prop:pairing}); its collective shape modes are the graviton candidates (Sec.~\ref{sec:waves}); and its resistance to bending, the
+stiffness that screens the spin force and couples gravitons to energy, is fixed by the entanglement of the condensate (Sec.~\ref{sec:G}). The fluid
+analogy of Sec.~\ref{sec:picture} becomes quantitative: closure is incompressibility, the Einstein term is the restoring force, and the horizon entropy is
+what sets its size.
+
+None of this singles out general relativity at the smallest scales. Jacobson's argument with a constant entropy per area gives Einstein's equation at long
+wavelengths, and curvature-dependent corrections are allowed at relative order $a^2R$. The model thus answers what $G$ is without dictating which theory of
+gravity holds at accessible curvatures; that is for observation, and Sec.~\ref{sec:obs} lists the measurements that decide.
+
+\subsection{Limitations and open problems}\label{sec:limits}
+
+The results above rest on stated assumptions and on calculations of stated scope. We collect here what they do not yet establish, beginning with the
+problem we regard as the most serious.
+
+\emph{The preferred frame and matter.} A condensate has a rest frame $u^\mu$. The gravitational sector meets the observational bounds that follow: all link
+excitations share one light cone at tree level, so the analog of the Einstein--aether coefficient that GW170817 constrains vanishes \cite{JacobsonMattingly2001};
+the lattice dispersion is Planck suppressed; and the displacement corrections require only a stiff ground state. The matter sector is different. Collins
+et al.\ showed that Lorentz violation at the cutoff generically feeds into low-energy operators without suppression \cite{Collins2004}, and the model
+realizes this. We coupled a Dirac field and a complex scalar to the condensate only through the emergent tetrad, so that at tree level they share the link
+light cone, with time running continuously along $u^\mu$ and the patch network as the spatial regulator. One-loop QED then regenerates the operator
+$\varepsilon_\gamma(u^\mu F_{\mu\nu})^2$ with $\varepsilon_\gamma\simeq0.0117\,e^2$, finite as the cutoff is removed; a Yukawa scalar acquires a different
+coefficient, $0.0174\,g^2$, so the effect is species dependent, and its value depends on the ultraviolet completion (\nb{11}). For the photon this is a
+speed shift $\delta c_\gamma/c\simeq5\times10^{-4}$. In the language of the Standard-Model Extension it is an isotropic photon coefficient
+$|\tilde\kappa_{\rm tr}|$ of that size, with matter fields acquiring isotropic $c$-type coefficients; the tabulated bounds on such coefficients
+\cite{KosteleckyRussell2011}, and GW170817 for photons against gravitons, lie at the $10^{-15}$ level or below, eleven orders of magnitude away. Two
+controls locate the cause. The same loop computed with time on the same footing as space, a four-dimensional lattice with equal spacings, gives exactly zero
+by hypercubic symmetry, and the coefficient grows monotonically to the continuous-time value as the temporal spacing shrinks. And matter built from the
+model's own mirror-paired atoms has no such term, but only because the mirror response theorem then removes all vacuum polarization, including the measured
+running of the fine-structure constant. Any matter sector of the model must therefore avoid preferred-frame operators at dimension four. Three routes
+are open: treating time on the same footing as space at the molecular level, so that a molecule is an event rather than a point of space evolving in time;
+a protecting symmetry, as supersymmetry pushes Lorentz violation to dimension five and higher \cite{GrootNibbelinkPospelov2005}; or tuning each species'
+bare speed to about one part in $10^{11}$, which we regard as unattractive. The first route meets a theorem of Bombelli, Henson and Sorkin: no
+finite-valency graph can be associated with a Poisson sprinkling of Minkowski space in a Lorentz-invariant way \cite{BombelliHensonSorkin2009}. A
+Lorentz-invariant molecular network would therefore need links that form and break, with no fixed valency, rather than the fixed cubic graph used here.
+
+\emph{The assumptions behind $G$.} Identifying the entanglement entropy with the thermodynamic entropy requires the condensate restricted to one side of a
+horizon to be thermal at the Unruh--Hawking temperature with respect to its own dynamics, the Bisognano--Wichmann property
+\cite{BisognanoWichmann1976}; this is a direct calculation on the same state, not yet done. The entropy per area of the cubic-graph condensate varies by
+24\% with orientation, giving $\ell_P/a$ between $0.227$ and $0.258$; an exact condensate of the same kind on an isotropic network does not exist, because
+its exactness relies on translation symmetry. Only the atoms' entanglement is counted; fluctuations of the links themselves would add to the area
+coefficient and lower $\ell_P/a$ somewhat. Finally, Eq.~\eqref{eq:consistency} fixes how stiff the condensate must be, but the spin force is screened only
+if that stiffness appears in the dynamics of the links. With the tetrad an auxiliary field it does not appear at one loop, so the screening must come from
+tetrad dynamics beyond that order, without ghosts; Proposition~\ref{prop:induced} adds that it must contain the boost sector.
+
+\emph{Closure.} Assumption~\ref{ass:closure} is imposed on classical fluctuations. Einstein--Cartan theory with a curvature-squared connection action has
+propagating torsion whose masses are set by the ratio of the linear to the quadratic coefficient, with ghost- and tachyon-free choices \cite{SezginvN1980}.
+This suggests the following.
+\begin{conjecture}[Closure is a low-energy consequence]\label{conj:closure}
+If the dynamics supplies an Einstein term with coefficient $M^2$, the torsional modes of the connection acquire masses of order $M$ in link units, and
+below that scale the spectrum reduces to the closure-constrained spectrum of Sec.~\ref{sec:closure}.
+\end{conjecture}
+With Eq.~\eqref{eq:consistency} that scale is about one patch, so closure would hold at all accessible wavelengths. Edge reversal identifies two
+independent auxiliary fields and may need a separate argument, and both conditions must still be shown first class with respect to the constraint, or
+treated as second class \cite{HenneauxTeitelboim1992}.
+
+\emph{Dynamical links and the problem of time.} The Kogut--Susskind link energy is mirror even. On a tree, Gauss's law reduces one edge exactly and leaves
+$\ker\Hc_{\rm atom}\cap\ker C_2$ (10 states to 5 at $\Nt=1$, 72 to 9 at $\Nt=2$), and on a minimal loop with a dynamical $U(1)$ link no exact kernel
+survives at any gauge-invariant cutoff (\nb{5.4}). Physical states with dynamical links therefore need an infinite-volume or continuous-spectrum definition,
+or a mirror-odd link sector. All frequencies are conjugate to the parameter of one global constraint; a clock sector, a physical inner product and
+relational observables \cite{Rovelli1991,PageWootters1983,Dittrich2007} are needed before absolute frequencies and the norms of the tensor modes become
+observables, and the auxiliary one-loop spectra carry weight of both signs (\nb{6.2}). Local constraints with a closing hypersurface-deformation algebra
+\cite{HKT1976} remain the missing ingredient for diffeomorphism invariance, and they are also what would remove the breathing mode, as the Hamiltonian
+constraint does in general relativity \cite{Isham1993,Kiefer2012}.
+
+\emph{Tint and curvature.} The fate of the tint $U(1)$ and of the massless tint waves must be settled together with the $\Delta N_{\rm eff}$ condition, and
+$\Nt=4$ remains a choice supported by Proposition~\ref{prop:weylmol}. Curvature appears both as link holonomy and as the quantum numbers of atomic
+configurations on a patch; by Proposition~\ref{prop:weylmol}(c) the relation must involve links or flux dressing.
+
+\emph{Numerical scope.} The spectra use one reference state, one loop, and periodic cubic graphs up to $14^3$; displacement ensembles use momentum grids up
+to $16^3$. Random and dynamically rewiring networks, which the first route above calls for, remain to be studied.
+
+%% ======================================================================
+\section{Conclusions}\label{sec:conclusions}
+%% ======================================================================
+
+Two postulates, fermionic spacetime atoms of two mirror species bound by a Wheeler--DeWitt constraint and a local $U(4)$ tint symmetry, together with
+standard quantum mechanics, a cell structure and closure, yield a null cone already at the scale of a single spacetime molecule, and hence at every patch, an exactly solvable constraint whose physical states are
+molecular condensates, Cartan geometry with a group-valued Bianchi identity, and massless geometric spin-2 waves together with a breathing mode. A
+gravitational wave in this model is a traveling ripple in how neighboring atoms are paired. On their own these waves carry spin and define no Newton
+constant; the stiffness of the condensate screens the spin force and couples them to energy, and the entanglement of the condensate across a horizon fixes
+that stiffness. The horizon entropy comes out as $4.43$ per patch area with no adjustable parameter, and Bekenstein and Hawking's formula then makes a patch
+about four Planck lengths across. Newton's constant is a property of the vacuum's entanglement, and gravity is weak because spacetime is entangled across
+any surface by about one spinor pair per bond. The model's own observational handles are the breathing polarization and the anisotropic,
+polarization-dependent speed corrections from displacement fluctuations of the network; multimessenger and polarization measurements with
+LIGO--Virgo--KAGRA and LISA are the way to test them. The open problem that decides whether the picture can include matter is the preferred frame of the
+condensate, and Sec.~\ref{sec:limits} states what a matter sector must do to survive it.
+
+\backmatter
+
+\bmhead{Supplementary information}
+Online Resource~1 is the Jupyter notebook \texttt{spacetime\_molecules\_notebook.ipynb}. Its sections carry the numbers of the sections of this article; it
+recomputes every number, writes every figure (\texttt{Fig1.pdf}--\texttt{Fig5.pdf}), and embeds and compiles the Lean~4 and Rocq sources of the formal proofs.
+
+\bmhead{Author information}
+ORCID: 0000-0003-1510-7786.
+
+\section*{Declarations}
+
+\textbf{Funding.} No funding was received for conducting this study.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare that are relevant to the content of this article.
+
+\noindent\textbf{Ethics approval and consent.} Not applicable.
+
+\noindent\textbf{Data availability.} No observational or experimental data were generated. All numerical results are produced by Online Resource~1 and
+are also available at \url{https://github.com/hontasf-qg/Spacetime-Molecules-A-Pre-Geometric-Model-with-Emergent-Spacetime-and-Gravity}.
+
+\noindent\textbf{Code availability.} The code, including the Lean~4 and Rocq sources, is contained in Online Resource~1 and in the repository above.
+
+\noindent\textbf{Author contribution.} H.~F.~Farmer is the sole author: conceptualization, derivations, software, formal verification, and writing.
+
+\begin{appendices}
+
+\section{Spinor identities}\label{app:spinors}
+
+$\epsilon_{AB}$ with $\epsilon_{01}=1$ equals $i\sigma_y$; $L^T\epsilon L=\epsilon$ for $L\in\SLC$, and $\sigma_y\bar U\sigma_y=U$ for $U\in\SU$. For any
+$2\times2$ matrix, $\epsilon_{AB}\epsilon_{A'B'}\Mol^{AA'}\Mol^{BB'}=2\det\Mol$, and $\det(\tfrac{1}{\sqrt2}\Mol^a\sigma_a)=\tfrac12[(\Mol^0)^2-|\vec\Mol|^2]$,
+which gives Eq.~\eqref{eq:etaeps}. $L$ acts on molecules by $\Mol\to L\Mol L^\dagger$, and $\Lambda^a{}_b=\tfrac12\tr(\sigma_aL\sigma_bL^\dagger)$ is the
+double cover $\SLC\to SO^+(1,3)$. The dyad identity $\psi^A\phi^B-\phi^A\psi^B=\omega(\psi,\phi)\epsilon^{AB}$ is the only identity used in
+Proposition~\ref{prop:tintmetric}.
+
+\section{The fluctuation operator}\label{app:rpa}
+
+Integrating out the atoms at fixed $(W,Y)$ gives the one-loop effective action $\Gamma[W,Y]=S_B-\tfrac i2\Tr\ln\mathcal D$, whose second variation in a
+physical reference state is $\cK(\omega,q)=M_B(q)+\langle\partial^2\Hc\rangle+\chi(\omega,q)-m\omega^2$: the bare auxiliary-field term and the magnetic
+link term in $M_B$, the diamagnetic (seagull) term, the retarded fermion bubble $\chi$, and the link inertia $m$. Every vertex comes from one Nambu bond
+matrix: with $\Psi_x=(a_x,b_x^\dagger)$,
+\begin{equation}
+\Hc_{\rm bond}=\Psi_x^\dagger T\Psi_{x+\hat\mu}+{\rm h.c.},\qquad
+T=\begin{pmatrix}-JW&-Y_f^\dagger W\\-WY_b&-JW\end{pmatrix},
+\label{eq:Tbond}
+\end{equation}
+with $Y_{f,b}$ the forward and backward bond fields written as $Y^a\sigma_a/\sqrt2$; vertices are first derivatives of $T$ and seagulls second
+derivatives. The fields per site are $Y_f$ and $Y_b$ (48 real), the spin connection $\theta^r_\mu$ (9), and the tint $U(1)$ phase (3). Constraints are
+imposed by projecting $\cK$ onto a basis $P$ of the linearized constraint surface, $P^\dagger\cK P$.
+
+\end{appendices}
+
+\bibliography{references}
+
+\end{document}
